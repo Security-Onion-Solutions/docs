@@ -4,7 +4,7 @@
 
 ![Image](images/39_grid.png)
 
-Starting at the top of the page, there is a `Grid EPS` value in the upper-right corner that shows the sum of all `Consumption EPS` measurements in the entire Grid. Below that you will find a list of all nodes in your grid.
+Starting at the top of the page, there is a `Grid EPS` value in the upper-right corner that shows the sum of the `Consumption EPS` of search nodes, managersearch and standalone nodes. Receivers are left out so events aren't counted twice, and heavynodes don't report `Consumption EPS`. Below that you will find a list of all nodes in your grid.
 
 !!! WARNING
     
@@ -158,7 +158,7 @@ The `Inbound Monitor Traffic` field shows the throughput of inbound bytes reachi
 
 ### Dropped Monitor Traffic
 
-The `Dropped Monitor Traffic` field shows the throughput of inbound bytes intended for the sensor's monitoring interface but are instead dropped, typically due to insufficient network capacity.
+The `Dropped Monitor Traffic` field shows the rate of inbound packets dropped by the monitoring interface, in packets per second, typically due to insufficient network capacity. Only standalone, eval, sensor, and heavy nodes have a monitoring interface; other nodes show 0.
 
 ### Inbound Mgmt Traffic
 
@@ -219,27 +219,33 @@ If historical metrics are not enabled on any node in the grid (e.g., `telegraf.o
 
 ### Metrics Dashboard & Graphs
 
-When viewing the **Metrics** tab, Security Onion displays a responsive dashboard containing up to **26 distinct metric panels** covering operating system resources, ingest pipelines, detection engines, Docker containers, and messaging queues:
+When viewing the **Metrics** tab, Security Onion displays a responsive dashboard containing up to **32 distinct metric panels** covering operating system resources, ingest pipelines, detection engines, Docker containers, and messaging queues:
 
 | Category | Panel Title | Metric Key | Description |
 |---|---|---|---|
 | **Host OS & System** | **CPU Usage** | `cpu` | Percentage of CPU utilized across all cores (`cpu_used`), tracking active workload versus idle time. |
 | | **Memory Usage** | `memory` | System RAM utilization percentage (`memory_used`). |
 | | **Load Average** | `load` | System load averages over 1-minute (`load1`), 5-minute (`load5`), and 15-minute (`load15`) intervals. |
+| | **Processes by State** | `processes` | Running, blocked and zombie processes. |
+| | **Total Processes** | `processes_total` | Total and sleeping processes. |
 | | **Swap Usage** | `swap` | System swap space utilization percentage (`swap_used`). |
 | | **I/O Wait** | `io_wait` | Percentage of CPU time spent waiting for outstanding disk or network I/O requests (`io_wait`). |
 | | **System Uptime** | `system_uptime` | Total operating system uptime in days and seconds (`system_uptime`). |
 | | **Disk Usage** | `disk` | Partition utilization percentage for the root OS filesystem (`/`) and the NSM data partition (`/nsm`). |
+| | **Disk Read** | `disk_read` | Bytes per second read from each disk. |
+| | **Disk Write** | `disk_write` | Bytes per second written to each disk. |
+| | **Disk Busy Time** | `disk_busy` | Percentage of time each disk was busy. |
 | | **Network Traffic** | `net` | Throughput in bits per second for Management In (`traffic_man_in`), Management Out (`traffic_man_out`), and Monitor In (`traffic_mon_in`). |
-| | **Monitor Packet Drops** | `net_drops` | Packet drops observed on monitoring capture interfaces (`traffic_mon_drops`). |
+| | **Monitor Packet Drops** | `net_drops` | Rate of inbound packets dropped on the monitoring interface, in packets per second. |
 | | **PCAP Retention** | `pcap_retention` | Age and retention window of packet capture buffers stored on disk in days (`pcap_retention`). |
-| **Pipeline & Ingestion** | **Grid / Consumption EPS** | `eps` | Events per second consumed across ingest components (`consumption_eps`). |
-| | **Logstash EPS** | `logstash_eps` | Inbound event throughput received by Logstash pipelines (`logstash_eps`). |
+| **Pipeline & Ingestion** | **Grid / Consumption EPS** | `eps` | Average events per second consumed by each node, receivers included (`consumption_eps`). |
+| | **Logstash Event Receive Rate** | `logstash_eps` | Events per second received by each Logstash pipeline. |
+| | **Logstash Event Send Rate** | `logstash_out` | Events per second sent by each Logstash pipeline. |
 | | **Elasticsearch Storage Size** | `elasticsearch_size` | Total disk storage consumed by Elasticsearch indices (`elasticsearch_size`). |
 | | **Elasticsearch Document Count** | `elasticsearch_docs` | Total number of indexed documents across all Elasticsearch indices (`elasticsearch_docs`). |
 | | **Elasticsearch Ingest Time** | `elastic_ingest_time` | Average document indexing latency in milliseconds (`elastic_ingest_time`). |
 | | **Redis Queue Size** | `redis_queue` | Number of unparsed events queued in Redis awaiting pipeline processing (`redis_queue`). |
-| **Detection Engines** | **Packet Loss** | `loss` | Packet drop rates reported by Suricata (`suricata_loss`) and Zeek (`zeek_loss`). |
+| **Detection Engines** | **Packet Loss** | `loss` | Percentage of packets dropped, as reported by Suricata (`suricata_loss`) and Zeek (`zeek_loss`). |
 | | **Zeek Capture Loss** | `capture_loss` | Percentage of packet capture loss reported by Zeek (`zeek_capture_loss`). |
 | **Container Infrastructure**| **Container Uptime** | `container_uptime` | Running duration and uptime across Docker containers (`container_uptime`). |
 | | **Container CPU Usage** | `container_cpu` | Percentage of host CPU consumed by individual Docker containers (`container_cpu`). |
@@ -298,7 +304,7 @@ While both Security Onion Community Edition and Security Onion Pro include the c
 | **Alarm Rule Management** | Full access to create, edit, enable/disable, and delete alarm rules | Full access to create, edit, enable/disable, and delete alarm rules |
 | **Grid Tab Alarm Exclamation Icon** | Displayed on the **Alarms** tab header (`fa-exclamation`) when one or more alarms are active | Displayed on the **Alarms** tab header (`fa-exclamation`) when one or more alarms are active |
 | **Grid Attention / Unhealthy State** | Active alarms flag the grid as unhealthy (`isGridUnhealthy`), triggering global status attention | Active alarms flag the grid as unhealthy (`isGridUnhealthy`), triggering global status attention |
-| **Live State Table & Chips** | Status column shows red error chip (`fa-triangle-exclamation`), current breached value, and target node | Status column shows red error chip (`fa-triangle-exclamation`), current breached value, and target node |
+| **Live State Table & Chips** | Status column shows red error chip (`fa-triangle-exclamation`), current breached value (possibly rounded), and target node | Status column shows red error chip (`fa-triangle-exclamation`), current breached value (possibly rounded), and target node |
 | **Live Real-Time Updates** | Alarm state transitions and deletions update live in open browser sessions without requiring a page refresh | Alarm state transitions and deletions update live in open browser sessions without requiring a page refresh |
 | **In-App SOC Notification Bell** | Not available | Real-time pop-up notifications under the SOC top-bar bell panel (`🔴 <Alarm Name>`) with direct pivot link to the affected node's Metrics view |
 | **External Destination Routing** | Not available | Deliver alarms to external channels: Email (SMTP), Slack webhooks, Matrix Hookshot, and generic HTTP REST webhooks |
@@ -374,12 +380,11 @@ Numeric metrics evaluate quantitative hardware, network, and pipeline measuremen
   - `redis_queue`: Queued events in Redis
   - `pcap_retention`: Buffer retention in days
   - `eps`: Consumption and production EPS
-  - `logstash_eps`: Inbound event throughput received by Logstash
   - `failed_events`: Pipeline event failure counts
   - `loss`: Packet drop rates reported by Suricata and Zeek
   - `capture_loss`: Packet capture loss percentage reported by Zeek
   - `net`: Management In/Out and Monitor In throughput in Mbps
-  - `net_drops`: Monitoring interface drop throughput
+  - `net_drops`: Monitoring interface drops in packets per second
   - `container_cpu`: Container CPU usage percentage
   - `container_mem`: Container memory usage percentage
   - `container_net_in`: Container inbound network throughput in bits
@@ -394,7 +399,7 @@ Numeric metrics evaluate quantitative hardware, network, and pipeline measuremen
   - `<=`: Less than or equal to
   - `==`: Equal to
   - `!=`: Not equal to
-- **Threshold Input & Validation**: A numeric text field. The UI displays persistent unit hints corresponding to the metric (`%`, `Seconds`, `Days`, `GB`, `Mbps`, `Bits`). Both integers and floating-point decimal numbers (e.g., `80`, `95.5`) are valid. Non-numeric text is rejected.
+- **Threshold Input & Validation**: A numeric text field. The UI displays persistent unit hints corresponding to the metric (`%`, `Seconds`, `Days`, `GB`, `Mbps`, `Bits`, `packets/s`). Both integers and floating-point decimal numbers (e.g., `80`, `95.5`) are valid. Non-numeric text is rejected. Monitor drops (`net_drops`) thresholds are in packets per second.
 
 #### 2. Boolean Metrics (`bool`)
 
@@ -408,7 +413,8 @@ Boolean metrics evaluate binary operational states and feature toggles:
 - **Available Operators**:
   - `==`: Is (equal)
   - `!=`: Is not (not equal)
-- **Threshold Input & Validation**: Rendered as a select dropdown with options `true` and `false`. The backend also accepts `1` and `0`. Freeform strings or numbers other than `0` and `1` are rejected.
+- **Threshold Input & Validation**: Rendered as a select dropdown with options `true` and `false`. The backend also accepts `1` and `0` and stores them as `true` and `false`. Freeform strings or numbers other than `0` and `1` are rejected.
+- **Operator Validation**: Only `==` and `!=` are accepted for boolean metrics. An existing alarm that uses another operator can't be saved until its operator is changed to `==` or `!=`, though it can still be deleted.
 
 #### 3. String Metrics (`string`)
 
