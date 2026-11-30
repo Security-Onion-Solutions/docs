@@ -350,6 +350,8 @@ To modify an existing alarm:
 3. Modify any of the alarm parameters in the dialog.
 4. Click **Save**. The updated rule is stored in system configuration and takes effect on the next background evaluation pass.
 
+Saving an alarm resets its state, even if nothing changed. If the alarm is still over its threshold, it fires and notifies again on the next evaluation. If it was active, the save clears it without sending a cleared notification.
+
 #### Removing an Alarm
 
 To delete an alarm:
@@ -358,6 +360,45 @@ To delete an alarm:
 2. Click the **Trash** (Delete) icon in the **Actions** column for the alarm you wish to remove.
 3. In the confirmation dialog, confirm the deletion.
 4. Deleting an alarm removes the definition from configuration, purges any tracked live evaluation states, and updates all open operator browser sessions immediately without requiring a page refresh.
+
+### Adding Example Alarms
+
+Security Onion includes a set of example alarms for common grid conditions. Users with sufficient permissions (see [RBAC](rbac.md)) can add them in one step instead of building each alarm by hand.
+
+There are two ways to open the example list:
+
+- When the **Alarms** tab has no alarms, click the **Add example alarms** button in the empty table.
+- At any time, click the gear icon to open the Grid page's **Options** dialog and click **Add example alarms**. This switches to the **Alarms** tab and opens the example list.
+
+To add the examples:
+
+1. Open the example list using one of the buttons above.
+2. Tick the examples you want to add. Every example applies to all nodes.
+3. Click **Add**.
+
+The default examples are:
+
+| Name | Condition | Severity |
+|---|---|---|
+| Root Disk Usage | Root partition usage above 95% | critical |
+| NSM Disk Usage | NSM partition usage above 95% | critical |
+| Low PCAP Retention | PCAP retention below 1 day | critical |
+| Suricata Packet Loss | Suricata packet loss above 5% | critical |
+| Zeek Packet Loss | Zeek packet loss above 5% | critical |
+| Low Monitor Traffic | Inbound monitor traffic below 5 Mbps | critical |
+
+Each example triggers as soon as its condition is met (a duration of `0` seconds) and has a cleared severity of `info`.
+
+!!! NOTE
+    
+    **Low PCAP Retention** fires on a new sensor during its first day, and after its PCAP has been cleared, until the oldest PCAP file is a day old. On a new grid, you may want to leave it unticked and add it later.
+
+Things to know about the example list:
+
+- Added examples are ordinary alarms. You can edit, disable, or delete them like any other alarm, and changing them doesn't affect the example list.
+- An example whose name is already used by an existing alarm is unticked and marked **Already exists**. You can still tick it. When you click **Add**, a confirmation lists the duplicate names, and clicking **Add Anyway** adds them as additional alarms.
+- If an example can't be added, the list stays open with an error and the failed examples ticked, so you can fix them and try again. Examples that were added successfully now show **Already exists**.
+- The examples come from the `exampleAlarms` setting on the [Configuration](configuration.md) page (under `soc` > `config` > `server` > `client` > `grid`, with **Show advanced settings** enabled). Each entry is an alarm definition. Changing an entry doesn't change alarms that were already added. If you set `exampleAlarms` to an empty list, both **Add example alarms** buttons are hidden.
 
 ### Metric Types and Threshold Behaviors
 
@@ -433,6 +474,15 @@ String metrics evaluate categorical health statuses and text states:
   - `!=`: Does not match
   - `contains`: Substring search
 - **Threshold Input & Validation**: A text input field. Comparisons are performed case-insensitively, allowing values like `fault`, `FAULT`, or `degraded` to match reliably.
+
+#### Nodes That Don't Report a Metric
+
+Not every node reports every metric. For example, a manager doesn't report PCAP retention, packet loss, or monitor traffic. An alarm isn't evaluated on a node that hasn't reported the alarm's metric since SOC started, so an alarm that applies to all nodes only fires on the nodes that report its metric.
+
+- `node_status`, `connection_status`, and `process_status` are always evaluated on every node.
+- A node that stops reporting a metric keeps its last value, and alarms on that metric continue to evaluate against it.
+- After SOC restarts, a node is evaluated again once it reports the metric.
+- If an alarm was already active on a node that doesn't report its metric, it stays active until the alarm is edited and saved. Saving an alarm resets its state (see [Updating an Alarm](#updating-an-alarm)).
 
 ### Additional Pro Destination Fields
 
