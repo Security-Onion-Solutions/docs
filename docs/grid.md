@@ -361,22 +361,22 @@ To delete an alarm:
 3. In the confirmation dialog, confirm the deletion.
 4. Deleting an alarm removes the definition from configuration, purges any tracked live evaluation states, and updates all open operator browser sessions immediately without requiring a page refresh.
 
-### Adding Example Alarms
+### Adding Recommended Alarms
 
-Security Onion includes a set of example alarms for common grid conditions. Users with sufficient permissions (see [RBAC](rbac.md)) can add them in one step instead of building each alarm by hand.
+Security Onion includes a set of recommended alarms for common grid conditions. Users with sufficient permissions (see [RBAC](rbac.md)) can add them in one step instead of building each alarm by hand.
 
-There are two ways to open the example list:
+There are two ways to open the recommended alarms list:
 
-- When the **Alarms** tab has no alarms, click the **Add example alarms** button in the empty table.
-- At any time, click the gear icon to open the Grid page's **Options** dialog and click **Add example alarms**. This switches to the **Alarms** tab and opens the example list.
+- When the **Alarms** tab has no alarms, click the **Add Recommended Alarms** button in the empty table.
+- At any time, click the gear icon to open the Grid page's **Options** dialog and click **Add Recommended Alarms**. This switches to the **Alarms** tab and opens the recommended alarms list.
 
-To add the examples:
+To add the recommended alarms:
 
-1. Open the example list using one of the buttons above.
-2. Tick the examples you want to add. Every example applies to all nodes.
+1. Open the recommended alarms list using one of the buttons above.
+2. Tick the recommended alarms you want to add. Every recommended alarm applies to all nodes.
 3. Click **Add**.
 
-The default examples are:
+The default recommended alarms are:
 
 | Name | Condition | Severity |
 |---|---|---|
@@ -387,18 +387,18 @@ The default examples are:
 | Zeek Packet Loss | Zeek packet loss above 5% | critical |
 | Low Monitor Traffic | Inbound monitor traffic below 5 Mbps | critical |
 
-Each example triggers as soon as its condition is met (a duration of `0` seconds) and has a cleared severity of `info`.
+Each recommended alarm triggers as soon as its condition is met (a duration of `0` seconds) and has a cleared severity of `info`.
 
 !!! NOTE
     
     **Low PCAP Retention** fires on a new sensor during its first day, and after its PCAP has been cleared, until the oldest PCAP file is a day old. On a new grid, you may want to leave it unticked and add it later.
 
-Things to know about the example list:
+Things to know about the recommended alarms list:
 
-- Added examples are ordinary alarms. You can edit, disable, or delete them like any other alarm, and changing them doesn't affect the example list.
-- An example whose name is already used by an existing alarm is unticked and marked **Already exists**. You can still tick it. When you click **Add**, a confirmation lists the duplicate names, and clicking **Add Anyway** adds them as additional alarms.
-- If an example can't be added, the list stays open with an error and the failed examples ticked, so you can fix them and try again. Examples that were added successfully now show **Already exists**.
-- The examples come from the `exampleAlarms` setting on the [Configuration](configuration.md) page (under `soc` > `config` > `server` > `client` > `grid`, with **Show advanced settings** enabled). Each entry is an alarm definition. Changing an entry doesn't change alarms that were already added. If you set `exampleAlarms` to an empty list, both **Add example alarms** buttons are hidden.
+- Added recommended alarms are ordinary alarms. You can edit, disable, or delete them like any other alarm, and changing them doesn't affect the recommended alarms list.
+- A recommended alarm whose name is already used by an existing alarm is unticked and marked **Already exists**. You can still tick it. When you click **Add**, a confirmation lists the duplicate names, and clicking **Add Anyway** adds them as additional alarms.
+- If a recommended alarm can't be added, the list stays open with an error and the failed recommended alarms ticked, so you can fix them and try again. Recommended alarms that were added successfully now show **Already exists**.
+- The recommended alarms come from the `recommendedAlarms` setting on the [Configuration](configuration.md) page (under `soc` > `config` > `server` > `client` > `grid`, with **Show advanced settings** enabled). Each entry is an alarm definition. Changing an entry doesn't change alarms that were already added. If you set `recommendedAlarms` to an empty list, both **Add Recommended Alarms** buttons are hidden.
 
 ### Metric Types and Threshold Behaviors
 
