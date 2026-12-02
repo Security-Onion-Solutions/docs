@@ -61,10 +61,20 @@ The backend(s) Telegraf writes metrics to is configured under [Administration](a
 | Value | Behavior |
 |-------|----------|
 | `INFLUXDB` | Telegraf writes only to [InfluxDB](influxdb.md). |
-| `POSTGRES` | Telegraf writes only to PostgreSQL (`so_telegraf` database) and collects only the metrics Security Onion uses. |
-| `BOTH` | Telegraf dual-writes to both (useful during migration validation) and collects the full set of metrics. |
+| `POSTGRES` | Telegraf writes only to PostgreSQL (`so_telegraf` database) and collects only the metrics Security Onion uses. InfluxDB is removed from the manager and all of its data is deleted. |
+| `BOTH` | Telegraf dual-writes to both (useful during migration validation) and collects the full set of metrics. InfluxDB keeps running with its data. |
 
 If you rely on Telegraf metrics beyond what Security Onion uses, set `telegraf.output` to `BOTH`.
+
+InfluxDB will be removed in a future release of Security Onion, so every grid should move its metrics to `POSTGRES`. Existing InfluxDB metrics are not copied to PostgreSQL. [soup](soup.md) asks whether to switch when you upgrade.
+
+!!! warning
+
+    Saving `POSTGRES` deletes InfluxDB from the manager within a minute or two: its container is removed, and everything in `/nsm/influxdb` and `/opt/so/conf/influxdb` is deleted, including its metrics, dashboards and alarm checks. This can't be undone. If you want to keep any of that data, export it before you save the change.
+
+    Changing the output back to `INFLUXDB` or `BOTH` afterwards is not supported. InfluxDB would start again, but empty.
+
+InfluxDB's alarm checks are not carried over to PostgreSQL. To get alarms for your grid's PostgreSQL metrics, see [Adding Recommended Alarms](grid.md#adding-recommended-alarms) on the Grid page.
 
 ## Firewall
 
@@ -239,6 +249,44 @@ PostgreSQL server logs land at `/opt/so/log/postgres/`. For container-level issu
 ```bash
 sudo docker logs so-postgres
 ```
+
+## Troubleshooting
+
+### Telegraf state fails because of missing credentials
+
+When `telegraf.output` is `POSTGRES`, a node needs its own PostgreSQL credentials before Telegraf can write metrics. If they are missing from the node's pillar, the Telegraf state fails on that node with a message saying that the node's PostgreSQL credentials are missing and how to add them. Telegraf keeps its previous configuration until the credentials exist. When the output is `BOTH`, the same message is shown as a warning and Telegraf keeps writing to InfluxDB.
+
+To fix it, add the node's credentials on the manager, replacing `<minion_id>` with the node's minion ID:
+
+```bash
+sudo so-telegraf-cred add <minion_id>
+```
+
+Then run a highstate on the node:
+
+```bash
+sudo salt-call state.highstate
+```
+
+### SOC settings stop applying
+
+When `telegraf.output` is `POSTGRES` or `BOTH`, SOC switches to its PostgreSQL metrics only after the Telegraf roles in PostgreSQL are set up. If that setup fails, SOC keeps its current configuration, and any SOC setting you save in Configuration does not take effect. The Salt output of the Configuration push or of the manager's highstate shows the PostgreSQL role setup failing.
+
+To fix it:
+
+1. Check whether `so-postgres` is running, and start it if it isn't:
+
+    ```bash
+    sudo so-status
+    sudo so-postgres-start
+    ```
+
+2. Fix the problem in the step that the Salt output names as failed.
+3. Run a highstate on the manager:
+
+    ```bash
+    sudo salt-call state.highstate
+    ```
 
 ## More Information
 

@@ -1,5 +1,9 @@
 # InfluxDB
 
+!!! WARNING
+
+    InfluxDB will be removed in a future release of Security Onion, and grids should move their metrics to [PostgreSQL](postgresql.md). Setting the Telegraf output to `POSTGRES` removes InfluxDB from the manager and deletes all of its data, and this can't be undone. See [Telegraf output selector](postgresql.md#telegraf-output-selector) for details.
+
 [Security Onion Console](security-onion-console.md) includes a link on the sidebar that takes you to InfluxDB.
 
 From <https://github.com/influxdata/influxdb>:
@@ -9,8 +13,6 @@ From <https://github.com/influxdata/influxdb>:
 ## Authentication
 
 Log into InfluxDB using the same username and password that you use for [SOC](security-onion-console.md).
-
-If you need to reset your InfluxDB password, you can reset your [SOC](security-onion-console.md) password via the [Administration](administration.md) interface which will also update your InfluxDB password.
 
 ## Configuration
 
