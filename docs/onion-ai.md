@@ -124,6 +124,7 @@ The assistant currently runs in the cloud. In order to reference local informati
 - **update_detection_content**: If a detection needs its content updated, the assistant can use this tool to update the content and keep the same metadata, overrides, and enabled status.
 - **update_overrides**: This tool allows the assistant to update existing overrides for detections.
 - **send_notification**: This tool allows the assistant to send a notification to every enabled destination, or only to the destinations you name.
+- **create_schedule**: This tool allows administrators to have the assistant create an [activation schedule](notifications.md#reusable-activation-schedules).
 
 ### Permissions
 
