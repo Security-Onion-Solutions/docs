@@ -363,42 +363,13 @@ To delete an alarm:
 
 ### Adding Recommended Alarms
 
-Security Onion includes a set of recommended alarms for common grid conditions. Users with sufficient permissions (see [RBAC](rbac.md)) can add them in one step instead of building each alarm by hand.
+Security Onion includes a set of recommended alarms for common grid conditions. To add them:
 
-There are two ways to open the recommended alarms list:
-
-- When the **Alarms** tab has no alarms, click the **Add Recommended Alarms** button in the empty table.
-- At any time, click the gear icon to open the Grid page's **Options** dialog and click **Add Recommended Alarms**. This switches to the **Alarms** tab and opens the recommended alarms list.
-
-To add the recommended alarms:
-
-1. Open the recommended alarms list using one of the buttons above.
-2. Tick the recommended alarms you want to add. Every recommended alarm applies to all nodes.
+1. Click **Add Recommended Alarms**. The button appears in the empty **Alarms** tab, and in the Grid page's **Options** dialog (the gear icon).
+2. Select the recommended alarms you want to add.
 3. Click **Add**.
 
-The default recommended alarms are:
-
-| Name | Condition | Severity |
-|---|---|---|
-| Root Disk Usage | Root partition usage above 95% | critical |
-| NSM Disk Usage | NSM partition usage above 95% | critical |
-| Low PCAP Retention | PCAP retention below 1 day | critical |
-| Suricata Packet Loss | Suricata packet loss above 5% | critical |
-| Zeek Packet Loss | Zeek packet loss above 5% | critical |
-| Low Monitor Traffic | Inbound monitor traffic below 5 Mbps | critical |
-
-Each recommended alarm triggers as soon as its condition is met (a duration of `0` seconds) and has a cleared severity of `info`.
-
-!!! NOTE
-    
-    **Low PCAP Retention** fires on a new sensor during its first day, and after its PCAP has been cleared, until the oldest PCAP file is a day old. On a new grid, you may want to leave it unticked and add it later.
-
-Things to know about the recommended alarms list:
-
-- Added recommended alarms are ordinary alarms. You can edit, disable, or delete them like any other alarm, and changing them doesn't affect the recommended alarms list.
-- A recommended alarm whose name is already used by an existing alarm is unticked and marked **Already exists**. You can still tick it. When you click **Add**, a confirmation lists the duplicate names, and clicking **Add Anyway** adds them as additional alarms.
-- If a recommended alarm can't be added, the list stays open with an error and the failed recommended alarms ticked, so you can fix them and try again. Recommended alarms that were added successfully now show **Already exists**.
-- The recommended alarms come from the `recommendedAlarms` setting on the [Configuration](configuration.md) page (under `soc` > `config` > `server` > `client` > `grid`, with **Show advanced settings** enabled). Each entry is an alarm definition. Changing an entry doesn't change alarms that were already added. If you set `recommendedAlarms` to an empty list, both **Add Recommended Alarms** buttons are hidden.
+Added recommended alarms are ordinary alarms. You can edit or delete them like any other alarm.
 
 ### Metric Types and Threshold Behaviors
 
