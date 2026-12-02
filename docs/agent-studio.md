@@ -101,7 +101,7 @@ The **Skills** tab catalogs the tools and capabilities available to agents. Skil
 
 ### Skills Table Overview
 
-- **Skill**: Display name of the skill (e.g., `Hunt`, `Respond`, `Tuning`).
+- **Skill**: Display name of the skill (e.g., `Hunt`, `Respond`, `ManageDetections`).
 - **Tools**: List of individual low-level tool operations included in the skill.
 - **Used By**: Chips showing which agents currently have this skill assigned.
 - **System Indicator**: Identifies built-in skills provided by Security Onion.
