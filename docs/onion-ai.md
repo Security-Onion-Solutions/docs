@@ -168,7 +168,7 @@ When interacting with Onion AI, the top header bar displays real-time status ind
     - **Display**: In agentic mode, this pill displays the currently active agent alongside its assigned model (e.g., `Investigator - Claude Sonnet`). In non-agentic mode, it displays the model's display name.
     - **Clickable Selection**: Clicking the pill opens a dropdown menu displaying the enabled agents in agentic mode, or the available models organized under subheaders by provider or adapter in non-agentic mode. Selecting an agent or model switches the active execution target immediately without needing to open configuration pages or leave the chat session.
 - **Automated Agents**:
-    - **Display**: Visible when agentic automations are enabled and the user holds the `automations/read` permission. It displays a real-time summary of background automated tasks (e.g., `2 running · 1 queued`).
+    - **Display**: Visible when agentic automations are enabled and the user has sufficient permissions (see [RBAC](rbac.md)). It displays a real-time summary of background automated tasks (e.g., `2 running · 1 queued`).
     - **Clickable Navigation**: Clicking this pill navigates directly to [Agent Monitor](agent-monitor.md), providing immediate visibility into active workloads, queues, and task transcripts.
 - **Credits Remaining**:
     - **Display**: For credit-based adapters (such as SOAI), this pill displays the remaining credit balance in real time.

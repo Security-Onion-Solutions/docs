@@ -242,8 +242,7 @@ The available low-level Security Onion privileges are listed in the table below:
 | *config/write* | Update and in some cases duplicate system configuration parameters |
 | *detections/read* | Read all detection related details |
 | *detections/write* | Create and update detections and overrides |
-| *events/read* | Read from Elasticsearch |
-| *events/read* | Read from Elasticsearch |
+| *events/read* | Read from Elasticsearch; expand runs in Agent Monitor |
 | *events/write* | Write to Elasticsearch |
 | *events/ack* | Acknowledge alerts |
 | *Grid/read* | Read information about the grid and its node memberships |
@@ -276,15 +275,15 @@ The available low-level Security Onion privileges are listed in the table below:
 | *memory/write_self* | Create and update own Onion AI memories |
 | *memory/write_global* | Create and update global Onion AI memories |
 | *memory/write_all* | Create and update all Onion AI memories |
-| *assistant/read* | View Onion AI sessions and details in the console; show the Agent Studio screen and its menu entry |
-| *assistant/read_authored* | View own Onion AI conversation history |
+| *assistant/read* | View Onion AI sessions and details in the console; show the Agent Studio screen, its menu entry, and the link to an automation from Agent Monitor |
+| *assistant/read_authored* | View own Onion AI conversation history; open transcripts in Agent Monitor |
 | *assistant/write_authored* | Chat with Onion AI |
 | *assistant/delete_authored* | Delete own Onion AI conversation history |
 | *assistant/read_shared* | View shared Onion AI conversation history |
 | *assistant/read_all* | View all Onion AI conversation history |
 | *assistant/write_all* | Currently unused |
 | *assistant/delete_all* | Currently unused |
-| *automations/read* | View automations and run history |
+| *automations/read* | View automations and run history; show the Agent Monitor screen and its menu entry |
 
 These discrete privileges are then collected into privilege groups as defined below:
 
