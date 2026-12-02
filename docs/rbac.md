@@ -196,6 +196,8 @@ These steps will guide you through an example where we wish to introduce a new r
     sudo so-checkin
     ```
 
+A user who is already signed in may not see role changes in Security Onion Console until they reload the page.
+
 ## Defining Security Onion Roles
 
 There are two ways to define a custom Security Onion role: 
@@ -274,7 +276,7 @@ The available low-level Security Onion privileges are listed in the table below:
 | *memory/write_self* | Create and update own Onion AI memories |
 | *memory/write_global* | Create and update global Onion AI memories |
 | *memory/write_all* | Create and update all Onion AI memories |
-| *assistant/read* | View Onion AI sessions and details |
+| *assistant/read* | View Onion AI sessions and details in the console; show the Agent Studio screen and its menu entry |
 | *assistant/read_authored* | View own Onion AI conversation history |
 | *assistant/write_authored* | Chat with Onion AI |
 | *assistant/delete_authored* | Delete own Onion AI conversation history |
