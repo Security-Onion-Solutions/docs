@@ -2822,7 +2822,7 @@
 <p>This is an enterprise-level feature of Security Onion. Contact Security Onion Solutions, LLC via our website at <a href="https://securityonion.com/pro">https://securityonion.com/pro</a> for more information about purchasing a <a href="../security-onion-pro/">Security Onion Pro</a> license to enable this feature.</p>
 </div>
 <p>Agent Monitor provides real-time visibility into autonomous background AI agents and scheduled automations (such as <a href="../agent-studio/#alert-triage">Alert Triage</a>) executing across the grid.</p>
-<p>This screen is located under the <strong>Administration</strong> menu on the left side of the Security Onion Console when agentic mode is enabled, and requires the <code>automations/read</code> permission, which is granted to the <code>analyst</code>, <code>auditor</code>, and <code>superuser</code> roles. It is also accessible directly from the <strong>Background Agent Activity</strong> pill in <a href="../onion-ai/">Onion AI</a>.</p>
+<p>This screen is located under the <strong>Administration</strong> menu on the left side of the Security Onion Console when agentic mode is enabled, and is available to appropriately permissioned users (see <a href="../rbac/">RBAC</a>). It is also accessible directly from the <strong>Background Agent Activity</strong> pill in <a href="../onion-ai/">Onion AI</a>.</p>
 <h2 id="controls-and-scheduler-status">Controls and Scheduler Status<a class="headerlink" href="#controls-and-scheduler-status" title="Permanent link">¶</a></h2>
 <p>The top toolbar offers quick controls for supervising active execution:</p>
 <ul>
@@ -2884,14 +2884,14 @@
 <li><strong>Attempt</strong>: How many times the item has been claimed for processing.</li>
 <li><strong>In State</strong>: How long the item has remained in its current state.</li>
 <li><strong>Elapsed</strong>: Total time elapsed since the work item was initially created.</li>
-<li><strong>Actions</strong>: Click the <strong>binoculars icon</strong> to open the live execution transcript.</li>
+<li><strong>Actions</strong>: Click the <strong>binoculars icon</strong> to open the live execution transcript, which requires additional permissions (see <a href="../rbac/">RBAC</a>).</li>
 </ul>
 <h3 id="expanded-work-item-inspector">Expanded Work Item Inspector<a class="headerlink" href="#expanded-work-item-inspector" title="Permanent link">¶</a></h3>
 <p>Expanding an in-flight row opens an inspector card with four subtabs:</p>
 <ul>
-<li><strong>Details Subtab</strong>: A key-value summary of the Work Item ID, Run ID, Automation, Group, Status, Attempt, Created and Last Changed timestamps, and any Error. Superusers also get a gear icon to open the automation in Agent Studio.</li>
+<li><strong>Details Subtab</strong>: A key-value summary of the Work Item ID, Run ID, Automation, Group, Status, Attempt, Created and Last Changed timestamps, and any Error. Appropriately permissioned users also get a gear icon to open the automation in Agent Studio (see <a href="../rbac/">RBAC</a>).</li>
 <li><strong>Payload Subtab</strong>: Displays the exact input parameters and raw data supplied to the automation for this work item.</li>
-<li><strong>Attempts Subtab</strong>: Lists every attempt made on this work item, showing the attempt number, session UUID, live status chip, start time, and a binoculars icon to inspect that specific attempt's transcript. Alerts if any attempt was orphaned due to unexpected worker restarts.</li>
+<li><strong>Attempts Subtab</strong>: Lists every attempt made on this work item, showing the attempt number, session UUID, live status chip, start time, and a binoculars icon to inspect that specific attempt's transcript, which requires additional permissions (see <a href="../rbac/">RBAC</a>). Alerts if any attempt was orphaned due to unexpected worker restarts.</li>
 <li><strong>Result Subtab</strong>: Displays the result the agent produced (for Alert Triage, the investigation session ID). Only shown once the item has a result, such as while it is applying.</li>
 </ul>
 <hr/>
@@ -2913,6 +2913,7 @@
 </ul>
 <h3 id="inspecting-a-run">Inspecting a Run<a class="headerlink" href="#inspecting-a-run" title="Permanent link">¶</a></h3>
 <p>Expanding a run shows its <strong>Run ID</strong>, any run error, and the work items it handled. A stopped run also says who stopped it and when <strong>Stop</strong> was pressed, and that its unfinished items went back to the queue without counting as failures. The work items are listed with each item's <strong>Group</strong>, <strong>Outcome</strong>, <strong>Error</strong>, <strong>Attempt</strong>, <strong>Finished</strong>, <strong>Duration</strong>, and a <strong>binoculars icon</strong> to review its transcript.</p>
+<p>Expanding runs and opening transcripts require additional permissions. See <a href="../rbac/">RBAC</a>.</p>
 <p>Expanding a work item opens the same inspector card as In Flight.</p>
 <hr/>
 <h2 id="live-transcript-view">Live Transcript View<a class="headerlink" href="#live-transcript-view" title="Permanent link">¶</a></h2>

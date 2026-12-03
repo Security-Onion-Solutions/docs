@@ -3225,6 +3225,7 @@
 </code></pre></div>
 </li>
 </ol>
+<p>A user who is already signed in may not see role changes in Security Onion Console until they reload the page.</p>
 <h2 id="defining-security-onion-roles">Defining Security Onion Roles<a class="headerlink" href="#defining-security-onion-roles" title="Permanent link">¶</a></h2>
 <p>There are two ways to define a custom Security Onion role: </p>
 <ul>
@@ -3306,11 +3307,7 @@
 </tr>
 <tr>
 <td><em>events/read</em></td>
-<td>Read from Elasticsearch</td>
-</tr>
-<tr>
-<td><em>events/read</em></td>
-<td>Read from Elasticsearch</td>
+<td>Read from Elasticsearch; expand runs in Agent Monitor</td>
 </tr>
 <tr>
 <td><em>events/write</em></td>
@@ -3442,11 +3439,11 @@
 </tr>
 <tr>
 <td><em>assistant/read</em></td>
-<td>View Onion AI sessions and details</td>
+<td>View Onion AI sessions and details, Agent Studio, and Agent Monitor</td>
 </tr>
 <tr>
 <td><em>assistant/read_authored</em></td>
-<td>View own Onion AI conversation history</td>
+<td>View own Onion AI conversation history; open transcripts in Agent Monitor</td>
 </tr>
 <tr>
 <td><em>assistant/write_authored</em></td>
@@ -3474,7 +3471,7 @@
 </tr>
 <tr>
 <td><em>automations/read</em></td>
-<td>View automations and run history</td>
+<td>View automations and run history; view Agent Monitor</td>
 </tr>
 </tbody>
 </table>

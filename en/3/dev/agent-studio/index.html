@@ -2938,7 +2938,7 @@
 <p>This is an enterprise-level feature of Security Onion. Contact Security Onion Solutions, LLC via our website at <a href="https://securityonion.com/pro">https://securityonion.com/pro</a> for more information about purchasing a <a href="../security-onion-pro/">Security Onion Pro</a> license to enable this feature.</p>
 </div>
 <p>Agent Studio is an administrative workspace for managing <a href="../onion-ai/">Onion AI</a> autonomous agents, skills, long-term memories, and background automations.</p>
-<p>This screen is located under the <strong>Administration</strong> menu on the left side of the Security Onion Console and requires the <code>superuser</code> role. It becomes visible when Onion AI and either agentic features or memory are enabled.</p>
+<p>This screen is located under the <strong>Administration</strong> menu on the left side of the Security Onion Console and is available to appropriately permissioned users when Onion AI and either agentic features or memory are enabled. What each user can change (agents, skills, automations, and memories) depends on their permissions. See <a href="../rbac/">RBAC</a>.</p>
 <h2 id="configuration-options-panel">Configuration Options Panel<a class="headerlink" href="#configuration-options-panel" title="Permanent link">¶</a></h2>
 <p>Clicking the <strong>Screwdriver and Wrench Icon</strong> in the top-right toolbar opens the global <strong>Config Settings</strong> panel. This panel controls delegation limits, execution guardrails, and the long-term memory system across the entire grid.</p>
 <h3 id="delegation-guardrails">Delegation Guardrails<a class="headerlink" href="#delegation-guardrails" title="Permanent link">¶</a></h3>
@@ -3286,7 +3286,7 @@
 <h4 id="monitoring-alert-triage">Monitoring Alert Triage<a class="headerlink" href="#monitoring-alert-triage" title="Permanent link">¶</a></h4>
 <p>Besides the <strong>Activity</strong> subtab described above:</p>
 <ul>
-<li><strong><a href="../agent-monitor/">Agent Monitor</a></strong> shows work in progress, run history, agent pool usage, and a live transcript of each investigation. It requires the <code>automations/read</code> permission, which the <code>analyst</code>, <code>auditor</code>, and <code>superuser</code> roles have.</li>
+<li><strong><a href="../agent-monitor/">Agent Monitor</a></strong> shows work in progress, run history, agent pool usage, and a live transcript of each investigation. It is available to appropriately permissioned users. See <a href="../rbac/">RBAC</a>.</li>
 <li>The <strong>Background Agent Activity</strong> pill at the top of <a href="../onion-ai/">Onion AI</a> shows how many automation tasks are running and queued, and links to Agent Monitor.</li>
 <li><strong><a href="../ai-metrics/">AI Metrics</a></strong> shows the tokens and credits used.</li>
 <li>SOC logs to <code>/opt/so/log/soc/sensoroni-server.log</code>. Useful messages include:<ul>
