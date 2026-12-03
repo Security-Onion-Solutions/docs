@@ -60,7 +60,7 @@ If the output is `INFLUXDB` or `BOTH`, `soup` explains that InfluxDB is going aw
 
 `soup` asks again on every version update until the grid is on `POSTGRES`. It doesn't offer `BOTH`, which you can still choose in [Administration](administration.md) --> Configuration --> telegraf --> output.
 
-If any node doesn't have its PostgreSQL credentials yet, `soup` skips the question and lists those nodes at the end of the run. Add the credentials with `so-telegraf-cred add` and the question returns at the next version update.
+On a grid already on 3.1.0 or later, if any node doesn't have its PostgreSQL credentials yet, `soup` skips the question and lists those nodes at the end of the run. Add the credentials with `so-telegraf-cred add` and the question returns at the next version update. Grids upgrading from a release before 3.1.0 are still asked, and if you switch, `soup` creates every node's PostgreSQL credentials during the upgrade.
 
 With `-y`, `soup` doesn't ask and changes nothing. It notes at the end of the run that InfluxDB will be removed in a future release and that setting the output to `POSTGRES` in Configuration switches the grid and deletes InfluxDB's data.
 
@@ -95,6 +95,8 @@ The `--deletes-accepted` option, used together with `-y`, tells an unattended `s
 
 
 	sudo soup -y --deletes-accepted
+
+The `soup` already installed on your grid doesn't know `--deletes-accepted`. If you give the option before `soup` has updated itself, it exits with a usage error. On the first upgrade to this release, run `sudo soup -y` once: `soup` updates itself and then stops at the InfluxDB check. Then run `sudo soup -y --deletes-accepted`.
 
 The option doesn't change any setting. On an `INFLUXDB` or `BOTH` grid it does nothing, and the output stays as it is. Without `-y` it has no effect either: an interactive `soup` still shows the warning and waits for your answer. When the upgrade has deleted InfluxDB, `soup` says so at the end of the run.
 
