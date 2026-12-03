@@ -71,8 +71,6 @@ A grid that was switched to `POSTGRES` before this behavior existed may still ha
 - To go ahead, continue at the prompt.
 - To keep the data, exit `soup` at the prompt. Nothing has been stopped or changed at that point, so you can export what you need and then run `soup` again.
 
-If the manager doesn't have its PostgreSQL credentials yet, the warning says so: InfluxDB stays for now and is deleted at the first highstate after the manager's credentials are added. The messages at the end of the run repeat this.
-
 !!! WARNING
 
     `sudo soup -y` never deletes InfluxDB on its own. On a `POSTGRES` grid that still has InfluxDB, it exits before stopping or changing anything and explains how to proceed. Its exit code is still `0`, so check the output of automated runs.
@@ -82,6 +80,14 @@ To continue, do one of the following:
 - Run `sudo soup` without `-y` and answer the warning.
 - Run `sudo soup -y --deletes-accepted` (see [Accepting deletions in unattended runs](#accepting-deletions-in-unattended-runs)).
 - Remove InfluxDB yourself (see [Removing InfluxDB manually](#removing-influxdb-manually)), then run `sudo soup -y` again.
+
+### POSTGRES grids without manager credentials
+
+On a grid whose output is `POSTGRES`, `soup` exits before it stops or changes anything if the manager doesn't have its Telegraf PostgreSQL credentials. This happens with or without `-y`, and whether or not InfluxDB is still on the manager. Add the manager's credentials, then run `soup` again:
+
+```bash
+sudo so-telegraf-cred add <manager_minion_id>
+```
 
 ### Accepting deletions in unattended runs
 
@@ -96,10 +102,10 @@ The option doesn't change any setting. On an `INFLUXDB` or `BOTH` grid it does n
 
 To remove InfluxDB yourself before an unattended upgrade, run the following on the manager. If you want to keep any of InfluxDB's data, save it first.
 
-1. If the manager doesn't have its PostgreSQL credentials, add them. Otherwise the next highstate starts an empty InfluxDB again and `soup -y` stops again.
+1. Disable InfluxDB in the manager's pillar. Without this, the scheduled highstate of the installed release starts InfluxDB again before `soup` runs:
 
     ```bash
-    sudo so-telegraf-cred add <manager_minion_id>
+    sudo so-yaml.py replace /opt/so/saltstack/local/pillar/minions/<manager_minion_id>.sls influxdb.enabled false
     ```
 
 2. Remove the InfluxDB container:
@@ -187,7 +193,7 @@ This will make `soup` proceed unattended, automatically answering `yes` to any p
 
 	sudo soup -y -f /home/user/securityonion.iso
 
-On a grid whose Telegraf output is `POSTGRES` and that still has InfluxDB, `soup -y` exits without upgrading unless you also give `--deletes-accepted`. See [InfluxDB](#influxdb).
+On a grid whose Telegraf output is `POSTGRES` and that still has InfluxDB, `soup -y` exits without upgrading unless you also give `--deletes-accepted`. On a `POSTGRES` grid whose manager has no Telegraf PostgreSQL credentials, `soup -y` stops as well. See [InfluxDB](#influxdb).
 	
 ## Errors
 

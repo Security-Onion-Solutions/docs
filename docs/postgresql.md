@@ -254,7 +254,13 @@ sudo docker logs so-postgres
 
 ### Telegraf state fails because of missing credentials
 
-When `telegraf.output` is `POSTGRES`, a node needs its own PostgreSQL credentials before Telegraf can write metrics. If they are missing from the node's pillar, the Telegraf state fails on that node with a message saying that the node's PostgreSQL credentials are missing and how to add them. Telegraf keeps its previous configuration until the credentials exist. When the output is `BOTH`, the same message is shown as a warning and Telegraf keeps writing to InfluxDB.
+When `telegraf.output` is `POSTGRES`, a node needs its own PostgreSQL credentials before Telegraf can write metrics. If they are missing from the node's pillar, the Telegraf state fails on that node with this message, where `<minion_id>` is the node's minion ID:
+
+```
+Telegraf Postgres credentials for <minion_id> are missing from the pillar. On the manager, run so-telegraf-cred add <minion_id>, then run a highstate on this node.
+```
+
+Telegraf keeps its previous configuration until the credentials exist. When the output is `BOTH`, the same message is shown as a warning and Telegraf keeps writing to InfluxDB.
 
 To fix it, add the node's credentials on the manager, replacing `<minion_id>` with the node's minion ID:
 
