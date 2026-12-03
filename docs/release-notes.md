@@ -8,7 +8,7 @@ If you are upgrading to Security Onion 3.5 and have grid alarms on Restart Requi
 
 If you are upgrading to Security Onion 3.5 and have a Monitor Packet Drops alarm, then remove that alarm and add it again with a threshold in packets per second. Its unit changed from Mbps to packets per second, and existing thresholds are not converted.
 
-If you are upgrading to Security Onion 3.5 and customized Onion AI skills or agents in the Agent Studio, then review them after the upgrade. The `Tuning` skill is now `ManageDetections`, and `update_custom_report` moved from `Reports` to the new `ManageReports` skill; grant those to any custom agents that need them. `ManageDetections` starts enabled, so if you turned off or edited `Tuning`, make the same change to `ManageDetections` and delete the leftover `Tuning` skill.
+If you are upgrading to Security Onion 3.5 and have a custom Onion AI agent that updates custom reports, then grant it the new `ManageReports` skill in the Agent Studio. The `update_custom_report` tool moved there from the `Reports` skill. The `Tuning` skill is now `ManageDetections`, and your changes to it carry over.
 
 ### Release History
 
