@@ -6,7 +6,7 @@
 
 Agent Studio is an administrative workspace for managing [Onion AI](onion-ai.md) autonomous agents, skills, long-term memories, and background automations.
 
-This screen is located under the **Administration** menu on the left side of the Security Onion Console and requires the `superuser` role. It becomes visible when Onion AI and either agentic features or memory are enabled.
+This screen is located under the **Administration** menu on the left side of the Security Onion Console and is available to appropriately permissioned users when Onion AI and either agentic features or memory are enabled. What each user can change (agents, skills, automations, and memories) depends on their permissions. See [RBAC](rbac.md).
 
 ## Configuration Options Panel
 
@@ -339,7 +339,7 @@ The results are stored on each alert in these fields:
 
 Besides the **Activity** subtab described above:
 
-- **[Agent Monitor](agent-monitor.md)** shows work in progress, run history, agent pool usage, and a live transcript of each investigation. It requires the `automations/read` permission, which the `analyst`, `auditor`, and `superuser` roles have.
+- **[Agent Monitor](agent-monitor.md)** shows work in progress, run history, agent pool usage, and a live transcript of each investigation. It is available to appropriately permissioned users. See [RBAC](rbac.md).
 - The **Background Agent Activity** pill at the top of [Onion AI](onion-ai.md) shows how many automation tasks are running and queued, and links to Agent Monitor.
 - **[AI Metrics](ai-metrics.md)** shows the tokens and credits used.
 - SOC logs to `/opt/so/log/soc/sensoroni-server.log`. Useful messages include:

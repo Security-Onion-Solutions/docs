@@ -6,7 +6,7 @@
 
 Agent Monitor provides real-time visibility into autonomous background AI agents and scheduled automations (such as [Alert Triage](agent-studio.md#alert-triage)) executing across the grid.
 
-This screen is located under the **Administration** menu on the left side of the Security Onion Console when agentic mode is enabled, and requires the `automations/read` permission, which is granted to the `analyst`, `auditor`, and `superuser` roles. It is also accessible directly from the **Background Agent Activity** pill in [Onion AI](onion-ai.md).
+This screen is located under the **Administration** menu on the left side of the Security Onion Console when agentic mode is enabled, and is available to appropriately permissioned users (see [RBAC](rbac.md)). It is also accessible directly from the **Background Agent Activity** pill in [Onion AI](onion-ai.md).
 
 ## Controls and Scheduler Status
 
@@ -80,15 +80,15 @@ Appropriately permissioned users also get a **Stop** button on each card. It ope
 - **Attempt**: How many times the item has been claimed for processing.
 - **In State**: How long the item has remained in its current state.
 - **Elapsed**: Total time elapsed since the work item was initially created.
-- **Actions**: Click the **binoculars icon** to open the live execution transcript.
+- **Actions**: Click the **binoculars icon** to open the live execution transcript, which requires additional permissions (see [RBAC](rbac.md)).
 
 ### Expanded Work Item Inspector
 
 Expanding an in-flight row opens an inspector card with four subtabs:
 
-- **Details Subtab**: A key-value summary of the Work Item ID, Run ID, Automation, Group, Status, Attempt, Created and Last Changed timestamps, and any Error. Superusers also get a gear icon to open the automation in Agent Studio.
+- **Details Subtab**: A key-value summary of the Work Item ID, Run ID, Automation, Group, Status, Attempt, Created and Last Changed timestamps, and any Error. Appropriately permissioned users also get a gear icon to open the automation in Agent Studio (see [RBAC](rbac.md)).
 - **Payload Subtab**: Displays the exact input parameters and raw data supplied to the automation for this work item.
-- **Attempts Subtab**: Lists every attempt made on this work item, showing the attempt number, session UUID, live status chip, start time, and a binoculars icon to inspect that specific attempt's transcript. Alerts if any attempt was orphaned due to unexpected worker restarts.
+- **Attempts Subtab**: Lists every attempt made on this work item, showing the attempt number, session UUID, live status chip, start time, and a binoculars icon to inspect that specific attempt's transcript, which requires additional permissions (see [RBAC](rbac.md)). Alerts if any attempt was orphaned due to unexpected worker restarts.
 - **Result Subtab**: Displays the result the agent produced (for Alert Triage, the investigation session ID). Only shown once the item has a result, such as while it is applying.
 
 ---
@@ -114,6 +114,8 @@ The **Run History** panel lists finished automation runs across the grid.
 ### Inspecting a Run
 
 Expanding a run shows its **Run ID**, any run error, and the work items it handled. A stopped run also says who stopped it and when **Stop** was pressed, and that its unfinished items went back to the queue without counting as failures. The work items are listed with each item's **Group**, **Outcome**, **Error**, **Attempt**, **Finished**, **Duration**, and a **binoculars icon** to review its transcript.
+
+Expanding runs and opening transcripts require additional permissions. See [RBAC](rbac.md).
 
 Expanding a work item opens the same inspector card as In Flight.
 
