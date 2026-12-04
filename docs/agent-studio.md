@@ -101,7 +101,7 @@ The **Skills** tab catalogs the tools and capabilities available to agents. Skil
 
 ### Skills Table Overview
 
-- **Skill**: Display name of the skill (e.g., `Hunt`, `Respond`, `Tuning`).
+- **Skill**: Display name of the skill (e.g., `Hunt`, `Respond`, `ManageDetections`).
 - **Tools**: List of individual low-level tool operations included in the skill.
 - **Used By**: Chips showing which agents currently have this skill assigned.
 - **System Indicator**: Identifies built-in skills provided by Security Onion.
@@ -130,6 +130,14 @@ Expanding a skill row displays an editor card with three subtabs:
 - **Duplicate**: Saves a copy of a custom skill named `<name> (copy)`. System skills cannot be duplicated.
 - **Delete**: Removes a custom skill (built-in system skills cannot be deleted).
 - **Save**: Saves updates made to the skill definition.
+
+### Read and Manage Skills
+
+`ManageDetections`, `ManageReports`, and `ManageSchedules` change configuration, while `Detections`, `Reports`, and `Schedules` only read it, so you can let an agent read configuration without letting it change anything.
+
+### When Onion AI Needs Attention
+
+If Onion AI needs attention, an exclamation mark appears next to **Onion AI** in the menu and on the **Background Agent Activity** pill, and the browser tab shows the attention icon. Check the SOC logs or the **Run History** in Agent Monitor for the cause. If an upgrade couldn't migrate your stored skills and agents, the new built-in skills stay disabled and can't be saved until SOC restarts and the migration succeeds.
 
 ## Memories
 
