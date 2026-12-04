@@ -137,7 +137,7 @@ Expanding a skill row displays an editor card with three subtabs:
 
 ### When Onion AI Needs Attention
 
-If Onion AI needs attention, an exclamation mark appears next to **Onion AI** in the menu and on the **Background Agent Activity** pill, and the browser tab shows the attention icon. Check the SOC logs for the cause. If an upgrade couldn't migrate your stored skills and agents, the new built-in skills stay disabled and can't be saved until SOC restarts and the migration succeeds.
+If Onion AI needs attention, an exclamation mark appears next to **Onion AI** in the menu and on the **Background Agent Activity** pill, and the browser tab shows the attention icon. Check the SOC logs or the **Run History** in Agent Monitor for the cause. If an upgrade couldn't migrate your stored skills and agents, the new built-in skills stay disabled and can't be saved until SOC restarts and the migration succeeds.
 
 ## Memories
 
