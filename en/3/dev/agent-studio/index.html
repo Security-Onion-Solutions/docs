@@ -2502,6 +2502,24 @@
     </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#read-and-manage-skills">
+<span class="md-ellipsis">
+      
+        Read and Manage Skills
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#when-onion-ai-needs-attention">
+<span class="md-ellipsis">
+      
+        When Onion AI Needs Attention
+      
+    </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -2815,6 +2833,24 @@
     </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#read-and-manage-skills">
+<span class="md-ellipsis">
+      
+        Read and Manage Skills
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#when-onion-ai-needs-attention">
+<span class="md-ellipsis">
+      
+        When Onion AI Needs Attention
+      
+    </span>
+</a>
+</li>
 </ul>
 </nav>
 </li>
@@ -3027,7 +3063,7 @@
 <p>The <strong>Skills</strong> tab catalogs the tools and capabilities available to agents. Skills group underlying tool operations (such as event search, case manipulation, detection rule tuning, or alert acknowledgment) with prompt guidance that teaches agents when and how to invoke them.</p>
 <h3 id="skills-table-overview">Skills Table Overview<a class="headerlink" href="#skills-table-overview" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Skill</strong>: Display name of the skill (e.g., <code>Hunt</code>, <code>Respond</code>, <code>Tuning</code>).</li>
+<li><strong>Skill</strong>: Display name of the skill (e.g., <code>Hunt</code>, <code>Respond</code>, <code>ManageDetections</code>).</li>
 <li><strong>Tools</strong>: List of individual low-level tool operations included in the skill.</li>
 <li><strong>Used By</strong>: Chips showing which agents currently have this skill assigned.</li>
 <li><strong>System Indicator</strong>: Identifies built-in skills provided by Security Onion.</li>
@@ -3054,6 +3090,10 @@
 <li><strong>Delete</strong>: Removes a custom skill (built-in system skills cannot be deleted).</li>
 <li><strong>Save</strong>: Saves updates made to the skill definition.</li>
 </ul>
+<h3 id="read-and-manage-skills">Read and Manage Skills<a class="headerlink" href="#read-and-manage-skills" title="Permanent link">¶</a></h3>
+<p><code>ManageDetections</code>, <code>ManageReports</code>, and <code>ManageSchedules</code> change configuration, while <code>Detections</code>, <code>Reports</code>, and <code>Schedules</code> only read it, so you can let an agent read configuration without letting it change anything.</p>
+<h3 id="when-onion-ai-needs-attention">When Onion AI Needs Attention<a class="headerlink" href="#when-onion-ai-needs-attention" title="Permanent link">¶</a></h3>
+<p>If Onion AI needs attention, an exclamation mark appears next to <strong>Onion AI</strong> in the menu and on the <strong>Background Agent Activity</strong> pill, and the browser tab shows the attention icon. Check the SOC logs or the <strong>Run History</strong> in Agent Monitor for the cause. If an upgrade couldn't migrate your stored skills and agents, the new built-in skills stay disabled and can't be saved until SOC restarts and the migration succeeds.</p>
 <h2 id="memories">Memories<a class="headerlink" href="#memories" title="Permanent link">¶</a></h2>
 <p>The <strong>Memory</strong> tab manages the long-term knowledge base that Onion AI references during conversations. Memories capture durable operational knowledge, environment details, analyst preferences, and network topology facts.</p>
 <h3 id="memories-table-overview">Memories Table Overview<a class="headerlink" href="#memories-table-overview" title="Permanent link">¶</a></h3>
