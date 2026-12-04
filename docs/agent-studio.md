@@ -131,6 +131,14 @@ Expanding a skill row displays an editor card with three subtabs:
 - **Delete**: Removes a custom skill (built-in system skills cannot be deleted).
 - **Save**: Saves updates made to the skill definition.
 
+### Read and Manage Skills
+
+`ManageDetections`, `ManageReports`, and `ManageSchedules` change configuration, while `Detections`, `Reports`, and `Schedules` only read it, so you can let an agent read configuration without letting it change anything.
+
+### When Onion AI Needs Attention
+
+If Onion AI needs attention, an exclamation mark appears next to **Onion AI** in the menu and on the **Background Agent Activity** pill, and the browser tab shows the attention icon. Check the SOC logs for the cause. If an upgrade couldn't migrate your stored skills and agents, the new built-in skills stay disabled and can't be saved until SOC restarts and the migration succeeds.
+
 ## Memories
 
 The **Memory** tab manages the long-term knowledge base that Onion AI references during conversations. Memories capture durable operational knowledge, environment details, analyst preferences, and network topology facts.
