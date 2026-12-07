@@ -1883,6 +1883,28 @@
       
     </span>
 </a>
+<nav aria-label="Auto State Apply" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#new-nodes">
+<span class="md-ellipsis">
+      
+        New Nodes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#results">
+<span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#highstate-interval">
@@ -2632,6 +2654,28 @@
       
     </span>
 </a>
+<nav aria-label="Auto State Apply" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#new-nodes">
+<span class="md-ellipsis">
+      
+        New Nodes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#results">
+<span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#highstate-interval">
@@ -2796,17 +2840,24 @@
 </tr>
 <tr>
 <td><code>batch</code></td>
-<td><code>25%</code></td>
+<td><code>10%</code></td>
 <td>How many nodes apply the state at once, either a number such as <code>10</code> or a percentage such as <code>25%</code>.</td>
-</tr>
-<tr>
-<td><code>batch_wait</code></td>
-<td><code>15</code></td>
-<td>How many seconds to wait between each batch of nodes.</td>
 </tr>
 </tbody>
 </table>
 <p>Other than <code>enabled</code>, these are advanced settings, so you will only see them if you click the <code>Options</code> menu at the top of the page and then enable the <code>Show advanced settings</code> option.</p>
+<h3 id="new-nodes">New Nodes<a class="headerlink" href="#new-nodes" title="Permanent link">¶</a></h3>
+<p>When you add a node to the grid, including a hypervisor VM, it only receives these automatic updates after its first full update (highstate) completes. Changes saved before then are applied to the node right after its first highstate, so you may see one extra update right after the first one.</p>
+<p>If a node's first highstate never completes, its updates wait. You can release the node by running the following on it:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>sudo salt-call grains.delkey first_highstate_pending
+</code></pre></div>
+<h3 id="results">Results<a class="headerlink" href="#results" title="Permanent link">¶</a></h3>
+<p>Results are logged on the manager in <code>/opt/so/log/salt/so-push-drainer.log</code>:</p>
+<ul>
+<li><code>push failed</code> (ERROR) means a state failed on a node. The next scheduled highstate retries it.</li>
+<li><code>push result unknown</code> (WARNING) means Salt stopped waiting for the result. The change may still have been applied.</li>
+</ul>
+<p>Pushes wait 45 seconds after salt-master restarts. A node that was still reconnecting can miss a push even when the push is logged as succeeded. It gets the change with its regular highstate, which runs on the <a href="#highstate-interval">Highstate Interval</a>.</p>
 <h2 id="highstate-interval">Highstate Interval<a class="headerlink" href="#highstate-interval" title="Permanent link">¶</a></h2>
 <p>Every node also runs a scheduled highstate as a backstop. The interval is controlled by the <code>highstate_interval_minutes</code> setting at <a href="../administration/">Administration</a> --&gt; Configuration --&gt; salt --&gt; schedule and defaults to <code>120</code> minutes. The minimum value is <code>15</code> minutes. This is an advanced setting, so you will need to enable the <code>Show advanced settings</code> option to see it.</p>
 <h2 id="reverting-to-previous-behavior">Reverting to Previous Behavior<a class="headerlink" href="#reverting-to-previous-behavior" title="Permanent link">¶</a></h2>
@@ -2825,7 +2876,7 @@
 <p>Diagnostic logs can be found in <code>/opt/so/log/salt/</code>.</p>
 <h2 id="known-issues">Known Issues<a class="headerlink" href="#known-issues" title="Permanent link">¶</a></h2>
 <p>You may see the following error in the salt-master log located at <code>/opt/so/log/salt/master</code>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>[ERROR   ][24983] Event iteration failed with exception: 'list' object has no attribute 'items'
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>[ERROR   ][24983] Event iteration failed with exception: 'list' object has no attribute 'items'
 </code></pre></div>
 <p>The root cause of this error is a state trying to run on a minion when another state is already running. This error now occurs in the log due to a change in the exception handling within Salt's event module. Previously, in the case of an exception, the code would just pass. However, the exception is now logged. The error can be ignored as it is not an indication of any issue with the minions.</p>
 <h2 id="more-information">More Information<a class="headerlink" href="#more-information" title="Permanent link">¶</a></h2>
