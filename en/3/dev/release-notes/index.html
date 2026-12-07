@@ -2680,10 +2680,12 @@
 <h3 id="known-issues">Known Issues<a class="headerlink" href="#known-issues" title="Permanent link">¶</a></h3>
 <p>If you are upgrading to Security Onion 3.5 and have grid alarms on Restart Required, GMD, LKS or FPS (<code>os_needs_restart</code>, <code>gmd_enabled</code>, <code>lks_enabled</code>, <code>fps_enabled</code>) whose threshold is <code>1</code> or <code>0</code>, then review those alarms before upgrading. They now evaluate correctly, so they may trigger or clear, and send notifications, right after the upgrade.</p>
 <p>If you are upgrading to Security Onion 3.5 and have a Monitor Packet Drops alarm, then remove that alarm and add it again with a threshold in packets per second. Its unit changed from Mbps to packets per second, and existing thresholds are not converted.</p>
-<p>If you are upgrading to Security Onion 3.5 and have a custom Onion AI agents or skills then the following may apply to your grid: 
-- For custom agents that update custom reports, grant it the new <code>ManageReports</code> skill in the Agent Studio. The <code>update_custom_report</code> tool moved there from the <code>Reports</code> skill. 
-- The <code>Tuning</code> skill is now <code>ManageDetections</code>. 
-- Any custom skills named <code>ManageDetections</code>, <code>ManageReports</code>, <code>Schedules</code>, or <code>ManageSchedules</code> will be deleted during the upgrade; consider renaming prior to upgrading.</p>
+<p>If you are upgrading to Security Onion 3.5 and have custom Onion AI agents or skills then the following may apply to your grid:</p>
+<ul>
+<li>For custom agents that update custom reports, grant it the new <code>ManageReports</code> skill in the Agent Studio. The <code>update_custom_report</code> tool moved there from the <code>Reports</code> skill.</li>
+<li>The <code>Tuning</code> skill is now <code>ManageDetections</code>.</li>
+<li>Any custom skills named <code>ManageDetections</code>, <code>ManageReports</code>, <code>Schedules</code>, or <code>ManageSchedules</code> will be deleted during the upgrade; consider renaming prior to upgrading.</li>
+</ul>
 <p>If Onion AI shows that it needs attention after the upgrade, see <a href="../agent-studio/#when-onion-ai-needs-attention">Agent Studio</a>.</p>
 <h3 id="release-history">Release History<a class="headerlink" href="#release-history" title="Permanent link">¶</a></h3>
 <h2 id="350-20261208-changes">3.5.0 [20261208] Changes<a class="headerlink" href="#350-20261208-changes" title="Permanent link">¶</a></h2>
