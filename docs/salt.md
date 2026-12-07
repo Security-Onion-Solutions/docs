@@ -68,7 +68,7 @@ Other than `enabled`, these are advanced settings, so you will only see them if 
 
 ### New Nodes
 
-When you add a node to the grid, including a hypervisor VM, it only receives these automatic updates after its first full update (highstate) completes. Changes saved before then are applied to the node right after its first highstate, so you may see one extra update right after the first one. This also applies to a manager's changes to itself during setup.
+When you add a node to the grid, including a hypervisor VM, it only receives these automatic updates after its first full update (highstate) completes. Changes saved before then are applied to the node right after its first highstate, so you may see one extra update right after the first one.
 
 If a node's first highstate never completes, its updates wait. You can release the node by running the following on it:
 
@@ -78,7 +78,7 @@ sudo salt-call grains.delkey first_highstate_pending
 
 ### Results
 
-Results are logged in `/opt/so/log/salt/so-push-drainer.log`:
+Results are logged on the manager in `/opt/so/log/salt/so-push-drainer.log`:
 
 - `push failed` (ERROR) means a state failed on a node. The next scheduled highstate retries it.
 - `push result unknown` (WARNING) means Salt stopped waiting for the result. The change may still have been applied.
