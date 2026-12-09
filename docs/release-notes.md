@@ -2,15 +2,81 @@
 
 ### Known Issues
 
-If you are upgrading to Security Onion 3.4 and get a warning that says ``The following node(s) do NOT support the x86-64-v3 CPU instruction set``, then you can safely override the warning and continue with the upgrade. The warning will be removed in the next version.
-
 If you are upgrading to Security Onion 3.5 and have grid alarms on Restart Required, GMD, LKS or FPS (`os_needs_restart`, `gmd_enabled`, `lks_enabled`, `fps_enabled`) whose threshold is `1` or `0`, then review those alarms before upgrading. They now evaluate correctly, so they may trigger or clear, and send notifications, right after the upgrade.
 
 If you are upgrading to Security Onion 3.5 and use the Redis queue, then note that it now runs Valkey, the open source fork of Redis. Queued events carry over automatically. Once so-redis has saved its queue, Redis 7.4 can no longer read it.
 
 If you are upgrading to Security Onion 3.5 and have a Monitor Packet Drops alarm, then remove that alarm and add it again with a threshold in packets per second. Its unit changed from Mbps to packets per second, and existing thresholds are not converted.
 
+If you are upgrading to Security Onion 3.5 and have custom Onion AI agents or skills then the following may apply to your grid:
+
+- For custom agents that update custom reports, grant it the new `ManageReports` skill in the Agent Studio. The `update_custom_report` tool moved there from the `Reports` skill.
+- The `Tuning` skill is now `ManageDetections`.
+- Any custom skills named `ManageDetections`, `ManageReports`, `Schedules`, or `ManageSchedules` will be deleted during the upgrade; consider renaming prior to upgrading.
+
+If Onion AI shows that it needs attention after the upgrade, see [Agent Studio](agent-studio.md#when-onion-ai-needs-attention).
+
 ### Release History
+
+3.5.0 [20261208] Changes
+----------------------
+
+- FEATURE: Add SO-CRATES as an optional installation for Security Onion Desktop <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16375">#16375</a>
+- FEATURE: Provide method to add recommended metric alarms
+- FEATURE: Manual Start/Stop/Retry Automations
+- FEATURE: Add additional metrics graphs on the Grid metrics tab
+- FEATURE: Onion AI Notifications Tools
+- FEATURE: Onion AI Schedule Tools
+- FEATURE: Post-quantum key exchange for nginx
+- FEATURE: Quick save queries to the query lists
+- FIX: 508 AA Item 4.1.3 Status Messages
+- FIX: Add save and cancel buttons inside Configuration list entries
+- FIX: Alarm thresholds of 1/0 never match boolean metrics
+- FIX: Auto-applied pushes fail after a salt-master restart or on a newly added node
+- FIX: Auto-applied SOC setting changes fail when state runs overlap
+- FIX: Auto-applied SOC setting changes fail when state runs overlap <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16272">#16272</a>
+- FIX: Detection alerts stored without parsed event_data due to field type conflicts
+- FIX: Elasticsearch global_overrides settings dropped when so-elasticsearch-ilm-policy-load renders during highstate
+- FIX: Fine-grained Permission Checks on assistant UI views
+- FIX: Grid table monitor-drops cell
+- FIX: Inconsistent Field Mappings in SOC Logs <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16380">#16380</a>
+- FIX: License Checks on Incoming Requests
+- FIX: Move Elastic Agent upgrade artifacts to dedicated Nginx root
+- FIX: Localize additional UI strings
+- FIX: Refactor assistant sessions logic for improved reusability
+- FIX: Onion AI runs tool and skill permission updates
+- FIX: pg_partman maintenance cron never connects, so Postgres metrics are never cleaned up
+- FIX: Postgres metrics double counting and graph errors
+- FIX: Postgres metrics module license feature checks
+- FIX: Improve UpdateNodeMetrics validation
+- FIX: Remove otel only integrations
+- FIX: Remove trailing details from ERROR_ responses
+- FIX: Remove unused localrules firewall portgroup and nginx listener (default manager access only)
+- FIX: Skip leftover ISO docker images when SOVERSION does not match
+- FIX: SOC Configuration Allows Invalid Logstash Heap Values and Prevents Correction
+- FIX: so-elastic-agent-monitor processes 0 agents because it reads .list but the Fleet API returns .items
+- FIX: so-elasticsearch-ilm-policy-load script configuration validation
+- FIX: so-elasticsearch-ilm-policy-load script should wait for Elasticsearch
+- FIX: Split out skills having configuration write permissions into separate write skills
+- FIX: Support Localized Keys for Server-Generated Buttons and Other UI Elements
+- FIX: Update Go Dependencies <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16388">#16388</a>
+- FIX: Update SOC Dependencies
+- FIX: WCAG 2.2 AA SC 2.5.8 - "Target Size"
+- UPGRADE: Base images to Alpine 3.24.4
+- UPGRADE: Base images to Go 1.27.4
+- UPGRADE: Base images to UBI9.9
+- UPGRADE: CyberChef to 11.6.0 <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16421">#16421</a>
+- UPGRADE: Elastic 9.4.10
+- UPGRADE: InfluxDB to 2.10.1
+- UPGRADE: Kafka to 4.4.0
+- UPGRADE: NetworkMiner to 3.2 <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16304">#16304</a>
+- UPGRADE: Nginx to 1.31.10
+- UPGRADE: OpenCanary to 0.9.10
+- UPGRADE: Postgres to 17.12
+- UPGRADE: Redis to 7.4.12
+- UPGRADE: Registry to 3.1.2
+- UPGRADE: Telegraf to 1.40.3
+- UPGRADE: Zeek to 8.0.12
 
 3.4.0 [20261102] Changes
 ------------------------

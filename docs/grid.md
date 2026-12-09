@@ -350,6 +350,8 @@ To modify an existing alarm:
 3. Modify any of the alarm parameters in the dialog.
 4. Click **Save**. The updated rule is stored in system configuration and takes effect on the next background evaluation pass.
 
+Saving an alarm resets its state, even if nothing changed. If the alarm is still over its threshold, it fires and notifies again on the next evaluation. If it was active, the save clears it without sending a cleared notification.
+
 #### Removing an Alarm
 
 To delete an alarm:
@@ -358,6 +360,16 @@ To delete an alarm:
 2. Click the **Trash** (Delete) icon in the **Actions** column for the alarm you wish to remove.
 3. In the confirmation dialog, confirm the deletion.
 4. Deleting an alarm removes the definition from configuration, purges any tracked live evaluation states, and updates all open operator browser sessions immediately without requiring a page refresh.
+
+### Adding Recommended Alarms
+
+Security Onion includes a set of recommended alarms for common grid conditions. To add them:
+
+1. Click **Add Recommended Alarms**. The button appears in the empty **Alarms** tab, and in the Grid page's **Options** dialog (the gear icon).
+2. Select the recommended alarms you want to add.
+3. Click **Add**.
+
+Added recommended alarms are ordinary alarms. You can edit or delete them like any other alarm.
 
 ### Metric Types and Threshold Behaviors
 
@@ -433,6 +445,15 @@ String metrics evaluate categorical health statuses and text states:
   - `!=`: Does not match
   - `contains`: Substring search
 - **Threshold Input & Validation**: A text input field. Comparisons are performed case-insensitively, allowing values like `fault`, `FAULT`, or `degraded` to match reliably.
+
+#### Nodes That Don't Report a Metric
+
+Not every node reports every metric. For example, a manager doesn't report PCAP retention, packet loss, or monitor traffic. An alarm isn't evaluated on a node that hasn't reported the alarm's metric since SOC started, so an alarm that applies to all nodes only fires on the nodes that report its metric.
+
+- `node_status`, `connection_status`, and `process_status` are always evaluated on every node.
+- A node that stops reporting a metric keeps its last value, and alarms on that metric continue to evaluate against it.
+- After SOC restarts, a node is evaluated again once it reports the metric.
+- If an alarm was already active on a node that doesn't report its metric, it stays active until the alarm is edited and saved. Saving an alarm resets its state (see [Updating an Alarm](#updating-an-alarm)).
 
 ### Additional Pro Destination Fields
 

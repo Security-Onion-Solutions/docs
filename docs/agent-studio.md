@@ -6,7 +6,7 @@
 
 Agent Studio is an administrative workspace for managing [Onion AI](onion-ai.md) autonomous agents, skills, long-term memories, and background automations.
 
-This screen is located under the **Administration** menu on the left side of the Security Onion Console and requires the `superuser` role. It becomes visible when Onion AI and either agentic features or memory are enabled.
+This screen is located under the **Administration** menu on the left side of the Security Onion Console and is available to appropriately permissioned users when Onion AI and either agentic features or memory are enabled. What each user can change (agents, skills, automations, and memories) depends on their permissions. See [RBAC](rbac.md).
 
 ## Configuration Options Panel
 
@@ -101,7 +101,7 @@ The **Skills** tab catalogs the tools and capabilities available to agents. Skil
 
 ### Skills Table Overview
 
-- **Skill**: Display name of the skill (e.g., `Hunt`, `Respond`, `Tuning`).
+- **Skill**: Display name of the skill (e.g., `Hunt`, `Respond`, `ManageDetections`).
 - **Tools**: List of individual low-level tool operations included in the skill.
 - **Used By**: Chips showing which agents currently have this skill assigned.
 - **System Indicator**: Identifies built-in skills provided by Security Onion.
@@ -130,6 +130,14 @@ Expanding a skill row displays an editor card with three subtabs:
 - **Duplicate**: Saves a copy of a custom skill named `<name> (copy)`. System skills cannot be duplicated.
 - **Delete**: Removes a custom skill (built-in system skills cannot be deleted).
 - **Save**: Saves updates made to the skill definition.
+
+### Read and Manage Skills
+
+`ManageDetections`, `ManageReports`, and `ManageSchedules` change configuration, while `Detections`, `Reports`, and `Schedules` only read it, so you can let an agent read configuration without letting it change anything.
+
+### When Onion AI Needs Attention
+
+If Onion AI needs attention, an exclamation mark appears next to **Onion AI** in the menu and on the **Background Agent Activity** pill, and the browser tab shows the attention icon. Check the SOC logs or the **Run History** in Agent Monitor for the cause. If an upgrade couldn't migrate your stored skills and agents, the new built-in skills stay disabled and can't be saved until SOC restarts and the migration succeeds.
 
 ## Memories
 
@@ -175,6 +183,8 @@ To manually add a new fact to long-term memory:
 
 The **Automations** tab configures recurring, autonomous agent workflows that execute in the background without requiring user interaction. A scheduler in the Security Onion Console checks which automations are due, creates work items for them, and hands each work item to an agent in its own session. A primary example is the built-in [Alert Triage](#alert-triage) automation.
 
+Turning an automation off also stops its in-flight run. See [Start and Stop](#start-and-stop).
+
 !!! WARNING
 
     **Do not enable Alert Triage on an untuned ruleset.**
@@ -189,8 +199,9 @@ The **Automations** tab configures recurring, autonomous agent workflows that ex
 - **Kind**: The automation template or category (e.g., `Alert Triage`).
 - **Interval**: How frequently the automation runs (e.g., `60 seconds`, `5 minutes`).
 - **Handling Agent**: The assigned agent responsible for executing the workflow.
-- **Status**: The state of the automation's latest run: **Idle**, **Queued**, **Running**, or **Failed**.
-- **Enabled**: Switch to enable or disable the automation.
+- **Status**: The state of the automation's latest run: **Idle**, **Queued**, **Running**, **Stopping**, **Stopped**, or **Failed**.
+- **Auto Start**: Switch to turn the automation's schedule on or off. Changing it saves right away.
+- **Manual Control**: **Start** while nothing is in flight, and **Stop** while a run is in flight. See [Start and Stop](#start-and-stop).
 
 !!! NOTE
 
@@ -208,7 +219,7 @@ Expanding an automation row opens an editor card with three subtabs:
 - **Activity Subtab**:
     - **Last Run** and **Next Run**: When the automation last ran and is next due.
     - **Backlog**: Counts of work items still **Pending**, **Running**, or **Applying** for this automation.
-    - **Run History Table**: Displays past runs, including **Start Time**, work items **Done** and **Failed**, and **Outcome**. Each run has a button to view it in [Agent Monitor](agent-monitor.md).
+    - **Run History Table**: Displays past runs, including **Start Time**, **Started by** (the user who pressed **Start**, or **Schedule**), work items **Done** and **Failed**, and **Outcome**. A stopped run's outcome shows who stopped it. Each run has a button to view it in [Agent Monitor](agent-monitor.md).
     - **Load More**: Button to fetch older historical runs.
 
 #### Automation Actions
@@ -216,6 +227,29 @@ Expanding an automation row opens an editor card with three subtabs:
 - **Save**: Saves changes to the automation configuration.
 
 To monitor live automated workloads as they execute, navigate to [Agent Monitor](agent-monitor.md).
+
+### Start and Stop
+
+The **Manual Control** column holds one button per automation, shown to appropriately permissioned users.
+
+**Start** starts one run immediately, whether or not **Auto Start** is on or the automation is due.
+
+- On a disabled automation, the run is a one-off and the automation stays disabled.
+- A manual run counts as the automation's last run, so an enabled automation's next scheduled run comes one interval later.
+- **Start** is refused while a run is already in flight, while the automation scheduler is not running, or when the automation's agent is not available.
+
+**Stop** opens a dialog that explains what stopping does:
+
+- **Stop run** cancels the run's agent sessions. Unfinished work items return to the queue without counting toward **maxFailures**.
+- **Stop and turn off** also turns the automation off, so it does not run again on its schedule. It is offered only while the automation is on.
+
+Stop returns before the run ends. The run shows **Stopping** until its sessions have ended, which can take a few minutes, then **Stopped**. The run records when **Stop** was pressed, and its end time is later, when its sessions finished ending. Results from sessions that finish in between are still saved to their alerts.
+
+If a run stays **Stopping** after its sessions have ended, press **Stop** again to clear it. This does not change who stopped the run or when.
+
+A stop does not change the schedule. If the automation stays on, its next run is due one interval after the stopped run started, which can be the next scheduler check.
+
+Runs started or stopped through a [Manager of Managers](manager-of-managers.md) parent show the parent's API client as the user. **Start** and **Stop** through a Manager of Managers parent require the subgrid to be on 3.5.0; an older subgrid answers `404` or `405`.
 
 ### Alert Triage
 
@@ -238,20 +272,21 @@ The Alert Triage automation is disabled by default. To enable it:
 3. Optionally, change the model used by the triage agent at `soc --> config --> server --> modules --> assistant --> agentMapping --> AlertTriage` (default `haiku@SOAI`).
 4. On the **Agents** tab, confirm the **AlertTriage** agent is enabled.
 5. On the **Automations** tab, expand **Alert Triage**. On the **General** subtab, confirm the handling agent is **AlertTriage** and set the run interval.
-6. Turn on the **Enabled** switch and click **Save**.
+6. Turn on the **Auto Start** switch. The change saves right away.
 
 The first run starts on the next scheduler check, which happens every **Check Interval** seconds (60 by default).
 
 #### Disabling Alert Triage
 
-To stop Alert Triage, turn off its **Enabled** switch on the **Automations** tab and click **Save**.
+To stop Alert Triage, turn off its **Auto Start** switch on the **Automations** tab. The change saves right away.
 
 - No new runs start once the automation is disabled.
-- A run that is already in progress is not interrupted. Its investigations finish and their results are written to the alerts.
+- A run that is already in progress is stopped. Its sessions end, and its unfinished work items return to the queue without counting toward **maxFailures**.
 - Work items still waiting in the backlog are kept and picked up again if the automation is re-enabled.
 
 Other ways to stop automations:
 
+- **Stop** a run from the **Manual Control** column, or from its card in [Agent Monitor](agent-monitor.md). **Stop and turn off** also turns off **Auto Start**. See [Start and Stop](#start-and-stop).
 - **Disable the AlertTriage agent** on the **Agents** tab. The scheduler skips any automation whose agent is unavailable and logs `automation names an agent that is not available; skipping`.
 - **Disable agentic mode** by setting `agentic` to `false` and restarting SOC. The scheduler does not start at all, and [Agent Monitor](agent-monitor.md) shows a banner saying it is not running.
 
@@ -312,7 +347,7 @@ The results are stored on each alert in these fields:
 
 Besides the **Activity** subtab described above:
 
-- **[Agent Monitor](agent-monitor.md)** shows work in progress, run history, agent pool usage, and a live transcript of each investigation. It requires the `automations/read` permission, which the `analyst`, `auditor`, and `superuser` roles have.
+- **[Agent Monitor](agent-monitor.md)** shows work in progress, run history, agent pool usage, and a live transcript of each investigation. It is available to appropriately permissioned users. See [RBAC](rbac.md).
 - The **Background Agent Activity** pill at the top of [Onion AI](onion-ai.md) shows how many automation tasks are running and queued, and links to Agent Monitor.
 - **[AI Metrics](ai-metrics.md)** shows the tokens and credits used.
 - SOC logs to `/opt/so/log/soc/sensoroni-server.log`. Useful messages include:
