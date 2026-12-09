@@ -7,7 +7,7 @@
 <link href="../reports/" rel="prev"/>
 <link href="../local-llm/" rel="next"/>
 <link href="../images/logo/favicon.ico" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>Onion AI - Security Onion Documentation</title>
 <link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
@@ -694,6 +694,18 @@
     
   
     NetworkMiner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-crates/">
+<span class="md-ellipsis">
+    
+  
+    SO-CRATES
   
 
     
@@ -3044,6 +3056,9 @@
 <li><strong>query_cases</strong>: This tool allows the assistant to query cases from your local Security Onion instance similar to how you would use the <a href="../cases/">Cases</a> page.</li>
 <li><strong>query_detections</strong>: This tool allows the assistant to query detections from your local Security Onion instance similar to how you would use the <a href="../detections/">Detections</a> page.</li>
 <li><strong>get_playbooks</strong>: When the assistant uses this read-only tool, SOC will gather the playbooks, execute their queries, and return all the data ready for analysis. This tool is read-only.</li>
+<li><strong>query_notifications</strong>: This read-only tool allows the assistant to read your <a href="../notifications/">notifications</a> as the notification bell shows them, without marking them read.</li>
+<li><strong>list_destinations</strong>: This read-only tool allows the assistant to list notification destinations, without their settings, when your permissions allow.</li>
+<li><strong>list_schedules</strong>: This read-only tool allows administrators to have the assistant list <a href="../notifications/#reusable-activation-schedules">activation schedules</a> and whether each is active now.</li>
 <li><strong>ack_alerts</strong>: The assistant can use this tool to query and acknowledge <a href="../alerts/">Alerts</a> in your local Security Onion instance.</li>
 <li><strong>escalate_alerts</strong>: Similar to the ack tool, this tool allows the assistant to query for alerts and escalate them to a new case.</li>
 <li><strong>create_detection</strong>: The assistant will use this tool to create new detections in your local Security Onion instance.</li>
@@ -3051,6 +3066,8 @@
 <li><strong>toggle_detections</strong>: The assistant can use this tool to enable or disable existing detections in your local Security Onion instance.</li>
 <li><strong>update_detection_content</strong>: If a detection needs its content updated, the assistant can use this tool to update the content and keep the same metadata, overrides, and enabled status.</li>
 <li><strong>update_overrides</strong>: This tool allows the assistant to update existing overrides for detections.</li>
+<li><strong>send_notification</strong>: This tool allows the assistant to send a notification to every enabled destination, or only to the destinations you name.</li>
+<li><strong>create_schedule</strong>: This tool allows administrators to have the assistant create an <a href="../notifications/#reusable-activation-schedules">activation schedule</a>.</li>
 </ul>
 <h3 id="permissions">Permissions<a class="headerlink" href="#permissions" title="Permanent link">¶</a></h3>
 <p>When the assistant requests any of these tools, the user will be prompted to approve or reject the usage. Approval will have the tool run and the result entered into the conversation followed by a response from the AI. Rejection will notify the assistant and allow it to respond.</p>
@@ -3060,7 +3077,12 @@
 <li>query_events</li>
 <li>query_cases</li>
 <li>query_detections</li>
+<li>query_reports</li>
+<li>query_notifications</li>
+<li>list_destinations</li>
+<li>list_schedules</li>
 <li>get_playbooks</li>
+<li>Delegations to other agents (<code>delegate_to_*</code>)</li>
 </ul>
 <p>By default, permission must be granted for each tool request. However, users can enable auto-approval for read-only tools by toggling the slider in the Options dropdown at the top of the assistant page. With the option enabled, read-only tools will auto approve, while tools that modify data will still request explicit user approval.</p>
 <div class="admonition note">
@@ -3083,7 +3105,7 @@
 </ul>
 </li>
 <li><strong>Automated Agents</strong>:<ul>
-<li><strong>Display</strong>: Visible when agentic automations are enabled and the user holds the <code>automations/read</code> permission. It displays a real-time summary of background automated tasks (e.g., <code>2 running · 1 queued</code>).</li>
+<li><strong>Display</strong>: Visible when agentic automations are enabled and the user has sufficient permissions (see <a href="../rbac/">RBAC</a>). It displays a real-time summary of background automated tasks (e.g., <code>2 running · 1 queued</code>).</li>
 <li><strong>Clickable Navigation</strong>: Clicking this pill navigates directly to <a href="../agent-monitor/">Agent Monitor</a>, providing immediate visibility into active workloads, queues, and task transcripts.</li>
 </ul>
 </li>
@@ -3320,7 +3342,7 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="../_static/theme_overrides.js"></script>
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 document$.subscribe(()=>{ lightbox.reload(); });

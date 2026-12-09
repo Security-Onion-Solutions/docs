@@ -7,7 +7,7 @@
 <link href="../pcap/" rel="prev"/>
 <link href="../downloads/" rel="next"/>
 <link href="../images/logo/favicon.ico" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>Grid - Security Onion Documentation</title>
 <link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
@@ -998,6 +998,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#adding-recommended-alarms">
+<span class="md-ellipsis">
+      
+        Adding Recommended Alarms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#metric-types-and-threshold-behaviors">
 <span class="md-ellipsis">
       
@@ -1194,6 +1203,18 @@
     
   
     NetworkMiner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-crates/">
+<span class="md-ellipsis">
+    
+  
+    SO-CRATES
   
 
     
@@ -3408,6 +3429,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#adding-recommended-alarms">
+<span class="md-ellipsis">
+      
+        Adding Recommended Alarms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#metric-types-and-threshold-behaviors">
 <span class="md-ellipsis">
       
@@ -3465,7 +3495,7 @@
 <h1 id="grid">Grid<a class="headerlink" href="#grid" title="Permanent link">¶</a></h1>
 <p><a href="../security-onion-console/">Security Onion Console</a> includes a grid interface which allows you to quickly check the status of all nodes in your grid.</p>
 <p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="auto" href="../images/39_grid.png"><img alt="Image" src="../images/39_grid.png"/></a></p>
-<p>Starting at the top of the page, there is a <code>Grid EPS</code> value in the upper-right corner that shows the sum of all <code>Consumption EPS</code> measurements in the entire Grid. Below that you will find a list of all nodes in your grid.</p>
+<p>Starting at the top of the page, there is a <code>Grid EPS</code> value in the upper-right corner that shows the sum of the <code>Consumption EPS</code> of search nodes, managersearch and standalone nodes. Receivers are left out so events aren't counted twice, and heavynodes don't report <code>Consumption EPS</code>. Below that you will find a list of all nodes in your grid.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Please note that new nodes start off showing a red <code>Fault</code> and may take a few minutes to fully initialize before they show a green OK.</p>
@@ -3547,7 +3577,7 @@
 <h3 id="inbound-monitor-traffic">Inbound Monitor Traffic<a class="headerlink" href="#inbound-monitor-traffic" title="Permanent link">¶</a></h3>
 <p>The <code>Inbound Monitor Traffic</code> field shows the throughput of inbound bytes reaching the sensor's monitoring interface.</p>
 <h3 id="dropped-monitor-traffic">Dropped Monitor Traffic<a class="headerlink" href="#dropped-monitor-traffic" title="Permanent link">¶</a></h3>
-<p>The <code>Dropped Monitor Traffic</code> field shows the throughput of inbound bytes intended for the sensor's monitoring interface but are instead dropped, typically due to insufficient network capacity.</p>
+<p>The <code>Dropped Monitor Traffic</code> field shows the rate of inbound packets dropped by the monitoring interface, in packets per second, typically due to insufficient network capacity. Only standalone, eval, sensor, and heavy nodes have a monitoring interface; other nodes show 0.</p>
 <h3 id="inbound-mgmt-traffic">Inbound Mgmt Traffic<a class="headerlink" href="#inbound-mgmt-traffic" title="Permanent link">¶</a></h3>
 <p>The <code>Inbound Mgmt Traffic</code> field shows the throughput of inbound bytes intended for the node's management interface. This is the internal interface that the node uses to communicate with other nodes in the Security Onion Grid.</p>
 <h3 id="outbound-mgmt-traffic">Outbound Mgmt Traffic<a class="headerlink" href="#outbound-mgmt-traffic" title="Permanent link">¶</a></h3>
@@ -3596,7 +3626,7 @@
 </ol>
 <p>If historical metrics are not enabled on any node in the grid (e.g., <code>telegraf.output</code> is set to <code>INFLUXDB</code>), the <strong>Metrics</strong> tab remains hidden on the top navigation bar of the Grid screen.</p>
 <h3 id="metrics-dashboard-graphs">Metrics Dashboard &amp; Graphs<a class="headerlink" href="#metrics-dashboard-graphs" title="Permanent link">¶</a></h3>
-<p>When viewing the <strong>Metrics</strong> tab, Security Onion displays a responsive dashboard containing up to <strong>26 distinct metric panels</strong> covering operating system resources, ingest pipelines, detection engines, Docker containers, and messaging queues:</p>
+<p>When viewing the <strong>Metrics</strong> tab, Security Onion displays a responsive dashboard containing up to <strong>32 distinct metric panels</strong> covering operating system resources, ingest pipelines, detection engines, Docker containers, and messaging queues:</p>
 <table>
 <thead>
 <tr>
@@ -3627,6 +3657,18 @@
 </tr>
 <tr>
 <td></td>
+<td><strong>Processes by State</strong></td>
+<td><code>processes</code></td>
+<td>Running, blocked and zombie processes.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Processes</strong></td>
+<td><code>processes_total</code></td>
+<td>Total and sleeping processes.</td>
+</tr>
+<tr>
+<td></td>
 <td><strong>Swap Usage</strong></td>
 <td><code>swap</code></td>
 <td>System swap space utilization percentage (<code>swap_used</code>).</td>
@@ -3651,6 +3693,24 @@
 </tr>
 <tr>
 <td></td>
+<td><strong>Disk Read</strong></td>
+<td><code>disk_read</code></td>
+<td>Bytes per second read from each disk.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Disk Write</strong></td>
+<td><code>disk_write</code></td>
+<td>Bytes per second written to each disk.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Disk Busy Time</strong></td>
+<td><code>disk_busy</code></td>
+<td>Percentage of time each disk was busy.</td>
+</tr>
+<tr>
+<td></td>
 <td><strong>Network Traffic</strong></td>
 <td><code>net</code></td>
 <td>Throughput in bits per second for Management In (<code>traffic_man_in</code>), Management Out (<code>traffic_man_out</code>), and Monitor In (<code>traffic_mon_in</code>).</td>
@@ -3659,7 +3719,7 @@
 <td></td>
 <td><strong>Monitor Packet Drops</strong></td>
 <td><code>net_drops</code></td>
-<td>Packet drops observed on monitoring capture interfaces (<code>traffic_mon_drops</code>).</td>
+<td>Rate of inbound packets dropped on the monitoring interface, in packets per second.</td>
 </tr>
 <tr>
 <td></td>
@@ -3671,13 +3731,19 @@
 <td><strong>Pipeline &amp; Ingestion</strong></td>
 <td><strong>Grid / Consumption EPS</strong></td>
 <td><code>eps</code></td>
-<td>Events per second consumed across ingest components (<code>consumption_eps</code>).</td>
+<td>Average events per second consumed by each node, receivers included (<code>consumption_eps</code>).</td>
 </tr>
 <tr>
 <td></td>
-<td><strong>Logstash EPS</strong></td>
+<td><strong>Logstash Event Receive Rate</strong></td>
 <td><code>logstash_eps</code></td>
-<td>Inbound event throughput received by Logstash pipelines (<code>logstash_eps</code>).</td>
+<td>Events per second received by each Logstash pipeline.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Logstash Event Send Rate</strong></td>
+<td><code>logstash_out</code></td>
+<td>Events per second sent by each Logstash pipeline.</td>
 </tr>
 <tr>
 <td></td>
@@ -3707,7 +3773,7 @@
 <td><strong>Detection Engines</strong></td>
 <td><strong>Packet Loss</strong></td>
 <td><code>loss</code></td>
-<td>Packet drop rates reported by Suricata (<code>suricata_loss</code>) and Zeek (<code>zeek_loss</code>).</td>
+<td>Percentage of packets dropped, as reported by Suricata (<code>suricata_loss</code>) and Zeek (<code>zeek_loss</code>).</td>
 </tr>
 <tr>
 <td></td>
@@ -3827,8 +3893,8 @@
 </tr>
 <tr>
 <td><strong>Live State Table &amp; Chips</strong></td>
-<td>Status column shows red error chip (<code>fa-triangle-exclamation</code>), current breached value, and target node</td>
-<td>Status column shows red error chip (<code>fa-triangle-exclamation</code>), current breached value, and target node</td>
+<td>Status column shows red error chip (<code>fa-triangle-exclamation</code>), current breached value (possibly rounded), and target node</td>
+<td>Status column shows red error chip (<code>fa-triangle-exclamation</code>), current breached value (possibly rounded), and target node</td>
 </tr>
 <tr>
 <td><strong>Live Real-Time Updates</strong></td>
@@ -3898,6 +3964,7 @@
 <li>Modify any of the alarm parameters in the dialog.</li>
 <li>Click <strong>Save</strong>. The updated rule is stored in system configuration and takes effect on the next background evaluation pass.</li>
 </ol>
+<p>Saving an alarm resets its state, even if nothing changed. If the alarm is still over its threshold, it fires and notifies again on the next evaluation. If it was active, the save clears it without sending a cleared notification.</p>
 <h4 id="removing-an-alarm">Removing an Alarm<a class="headerlink" href="#removing-an-alarm" title="Permanent link">¶</a></h4>
 <p>To delete an alarm:</p>
 <ol>
@@ -3906,6 +3973,14 @@
 <li>In the confirmation dialog, confirm the deletion.</li>
 <li>Deleting an alarm removes the definition from configuration, purges any tracked live evaluation states, and updates all open operator browser sessions immediately without requiring a page refresh.</li>
 </ol>
+<h3 id="adding-recommended-alarms">Adding Recommended Alarms<a class="headerlink" href="#adding-recommended-alarms" title="Permanent link">¶</a></h3>
+<p>Security Onion includes a set of recommended alarms for common grid conditions. To add them:</p>
+<ol>
+<li>Click <strong>Add Recommended Alarms</strong>. The button appears in the empty <strong>Alarms</strong> tab, and in the Grid page's <strong>Options</strong> dialog (the gear icon).</li>
+<li>Select the recommended alarms you want to add.</li>
+<li>Click <strong>Add</strong>.</li>
+</ol>
+<p>Added recommended alarms are ordinary alarms. You can edit or delete them like any other alarm.</p>
 <h3 id="metric-types-and-threshold-behaviors">Metric Types and Threshold Behaviors<a class="headerlink" href="#metric-types-and-threshold-behaviors" title="Permanent link">¶</a></h3>
 <p>The Alarms evaluator supports three distinct metric data types. The threshold input field and comparison behavior adjust according to the data type of the chosen metric:</p>
 <h4 id="1-numeric-metrics-numeric">1. Numeric Metrics (<code>numeric</code>)<a class="headerlink" href="#1-numeric-metrics-numeric" title="Permanent link">¶</a></h4>
@@ -3924,12 +3999,11 @@
 <li><code>redis_queue</code>: Queued events in Redis</li>
 <li><code>pcap_retention</code>: Buffer retention in days</li>
 <li><code>eps</code>: Consumption and production EPS</li>
-<li><code>logstash_eps</code>: Inbound event throughput received by Logstash</li>
 <li><code>failed_events</code>: Pipeline event failure counts</li>
 <li><code>loss</code>: Packet drop rates reported by Suricata and Zeek</li>
 <li><code>capture_loss</code>: Packet capture loss percentage reported by Zeek</li>
 <li><code>net</code>: Management In/Out and Monitor In throughput in Mbps</li>
-<li><code>net_drops</code>: Monitoring interface drop throughput</li>
+<li><code>net_drops</code>: Monitoring interface drops in packets per second</li>
 <li><code>container_cpu</code>: Container CPU usage percentage</li>
 <li><code>container_mem</code>: Container memory usage percentage</li>
 <li><code>container_net_in</code>: Container inbound network throughput in bits</li>
@@ -3944,7 +4018,7 @@
 <li><code>&lt;=</code>: Less than or equal to</li>
 <li><code>==</code>: Equal to</li>
 <li><code>!=</code>: Not equal to</li>
-<li><strong>Threshold Input &amp; Validation</strong>: A numeric text field. The UI displays persistent unit hints corresponding to the metric (<code>%</code>, <code>Seconds</code>, <code>Days</code>, <code>GB</code>, <code>Mbps</code>, <code>Bits</code>). Both integers and floating-point decimal numbers (e.g., <code>80</code>, <code>95.5</code>) are valid. Non-numeric text is rejected.</li>
+<li><strong>Threshold Input &amp; Validation</strong>: A numeric text field. The UI displays persistent unit hints corresponding to the metric (<code>%</code>, <code>Seconds</code>, <code>Days</code>, <code>GB</code>, <code>Mbps</code>, <code>Bits</code>, <code>packets/s</code>). Both integers and floating-point decimal numbers (e.g., <code>80</code>, <code>95.5</code>) are valid. Non-numeric text is rejected. Monitor drops (<code>net_drops</code>) thresholds are in packets per second.</li>
 </ul>
 <h4 id="2-boolean-metrics-bool">2. Boolean Metrics (<code>bool</code>)<a class="headerlink" href="#2-boolean-metrics-bool" title="Permanent link">¶</a></h4>
 <p>Boolean metrics evaluate binary operational states and feature toggles:</p>
@@ -3957,7 +4031,8 @@
 <li><strong>Available Operators</strong>:</li>
 <li><code>==</code>: Is (equal)</li>
 <li><code>!=</code>: Is not (not equal)</li>
-<li><strong>Threshold Input &amp; Validation</strong>: Rendered as a select dropdown with options <code>true</code> and <code>false</code>. The backend also accepts <code>1</code> and <code>0</code>. Freeform strings or numbers other than <code>0</code> and <code>1</code> are rejected.</li>
+<li><strong>Threshold Input &amp; Validation</strong>: Rendered as a select dropdown with options <code>true</code> and <code>false</code>. The backend also accepts <code>1</code> and <code>0</code> and stores them as <code>true</code> and <code>false</code>. Freeform strings or numbers other than <code>0</code> and <code>1</code> are rejected.</li>
+<li><strong>Operator Validation</strong>: Only <code>==</code> and <code>!=</code> are accepted for boolean metrics. An existing alarm that uses another operator can't be saved until its operator is changed to <code>==</code> or <code>!=</code>, though it can still be deleted.</li>
 </ul>
 <h4 id="3-string-metrics-string">3. String Metrics (<code>string</code>)<a class="headerlink" href="#3-string-metrics-string" title="Permanent link">¶</a></h4>
 <p>String metrics evaluate categorical health statuses and text states:</p>
@@ -3975,6 +4050,14 @@
 <li><code>!=</code>: Does not match</li>
 <li><code>contains</code>: Substring search</li>
 <li><strong>Threshold Input &amp; Validation</strong>: A text input field. Comparisons are performed case-insensitively, allowing values like <code>fault</code>, <code>FAULT</code>, or <code>degraded</code> to match reliably.</li>
+</ul>
+<h4 id="nodes-that-dont-report-a-metric">Nodes That Don't Report a Metric<a class="headerlink" href="#nodes-that-dont-report-a-metric" title="Permanent link">¶</a></h4>
+<p>Not every node reports every metric. For example, a manager doesn't report PCAP retention, packet loss, or monitor traffic. An alarm isn't evaluated on a node that hasn't reported the alarm's metric since SOC started, so an alarm that applies to all nodes only fires on the nodes that report its metric.</p>
+<ul>
+<li><code>node_status</code>, <code>connection_status</code>, and <code>process_status</code> are always evaluated on every node.</li>
+<li>A node that stops reporting a metric keeps its last value, and alarms on that metric continue to evaluate against it.</li>
+<li>After SOC restarts, a node is evaluated again once it reports the metric.</li>
+<li>If an alarm was already active on a node that doesn't report its metric, it stays active until the alarm is edited and saved. Saving an alarm resets its state (see <a href="#updating-an-alarm">Updating an Alarm</a>).</li>
 </ul>
 <h3 id="additional-pro-destination-fields">Additional Pro Destination Fields<a class="headerlink" href="#additional-pro-destination-fields" title="Permanent link">¶</a></h3>
 <p>When a Security Onion Pro license is active (<code>FEAT_NTF</code>), the Alarms Manager enables advanced routing controls both in the table overview and in the alarm editing dialog:</p>
@@ -4066,7 +4149,7 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="../_static/theme_overrides.js"></script>
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 document$.subscribe(()=>{ lightbox.reload(); });

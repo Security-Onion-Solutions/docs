@@ -7,7 +7,7 @@
 <link href="../mfa/" rel="prev"/>
 <link href="../kratos/" rel="next"/>
 <link href="../images/logo/favicon.ico" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>RBAC - Security Onion Documentation</title>
 <link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
@@ -694,6 +694,18 @@
     
   
     NetworkMiner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-crates/">
+<span class="md-ellipsis">
+    
+  
+    SO-CRATES
   
 
     
@@ -3029,6 +3041,16 @@
 <td style="text-align: center;"></td>
 </tr>
 <tr>
+<td>Run and stop automations</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
 <td>View notifications</td>
 <td style="text-align: center;">X</td>
 <td style="text-align: center;">X</td>
@@ -3203,6 +3225,7 @@
 </code></pre></div>
 </li>
 </ol>
+<p>A user who is already signed in may not see role changes in Security Onion Console until they reload the page.</p>
 <h2 id="defining-security-onion-roles">Defining Security Onion Roles<a class="headerlink" href="#defining-security-onion-roles" title="Permanent link">¶</a></h2>
 <p>There are two ways to define a custom Security Onion role: </p>
 <ul>
@@ -3284,11 +3307,7 @@
 </tr>
 <tr>
 <td><em>events/read</em></td>
-<td>Read from Elasticsearch</td>
-</tr>
-<tr>
-<td><em>events/read</em></td>
-<td>Read from Elasticsearch</td>
+<td>Read from Elasticsearch; expand runs in Agent Monitor</td>
 </tr>
 <tr>
 <td><em>events/write</em></td>
@@ -3420,11 +3439,11 @@
 </tr>
 <tr>
 <td><em>assistant/read</em></td>
-<td>View Onion AI sessions and details</td>
+<td>View Onion AI sessions and details, Agent Studio, and Agent Monitor</td>
 </tr>
 <tr>
 <td><em>assistant/read_authored</em></td>
-<td>View own Onion AI conversation history</td>
+<td>View own Onion AI conversation history; open transcripts in Agent Monitor</td>
 </tr>
 <tr>
 <td><em>assistant/write_authored</em></td>
@@ -3452,7 +3471,7 @@
 </tr>
 <tr>
 <td><em>automations/read</em></td>
-<td>View automations and run history</td>
+<td>View automations and run history; view Agent Monitor</td>
 </tr>
 </tbody>
 </table>
@@ -3686,7 +3705,7 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="../_static/theme_overrides.js"></script>
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 document$.subscribe(()=>{ lightbox.reload(); });

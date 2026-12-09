@@ -7,7 +7,7 @@
 <link href="../software-bill-of-materials/" rel="prev"/>
 <link href="../appendix/" rel="next"/>
 <link href="../images/logo/favicon.ico" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>Release Notes - Security Onion Documentation</title>
 <link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
@@ -694,6 +694,18 @@
     
   
     NetworkMiner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-crates/">
+<span class="md-ellipsis">
+    
+  
+    SO-CRATES
   
 
     
@@ -2455,6 +2467,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#350-20261208-changes">
+<span class="md-ellipsis">
+      
+        3.5.0 [20261208] Changes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#340-20261102-changes">
 <span class="md-ellipsis">
       
@@ -2577,6 +2598,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#350-20261208-changes">
+<span class="md-ellipsis">
+      
+        3.5.0 [20261208] Changes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#340-20261102-changes">
 <span class="md-ellipsis">
       
@@ -2648,8 +2678,75 @@
 <article class="md-content__inner md-typeset">
 <h1 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">¶</a></h1>
 <h3 id="known-issues">Known Issues<a class="headerlink" href="#known-issues" title="Permanent link">¶</a></h3>
-<p>If you are upgrading to Security Onion 3.4 and get a warning that says <code>The following node(s) do NOT support the x86-64-v3 CPU instruction set</code>, then you can safely override the warning and continue with the upgrade. The warning will be removed in the next version.</p>
+<p>If you are upgrading to Security Onion 3.5 and have grid alarms on Restart Required, GMD, LKS or FPS (<code>os_needs_restart</code>, <code>gmd_enabled</code>, <code>lks_enabled</code>, <code>fps_enabled</code>) whose threshold is <code>1</code> or <code>0</code>, then review those alarms before upgrading. They now evaluate correctly, so they may trigger or clear, and send notifications, right after the upgrade.</p>
+<p>If you are upgrading to Security Onion 3.5 and have a Monitor Packet Drops alarm, then remove that alarm and add it again with a threshold in packets per second. Its unit changed from Mbps to packets per second, and existing thresholds are not converted.</p>
+<p>If you are upgrading to Security Onion 3.5 and have custom Onion AI agents or skills then the following may apply to your grid:</p>
+<ul>
+<li>For custom agents that update custom reports, grant it the new <code>ManageReports</code> skill in the Agent Studio. The <code>update_custom_report</code> tool moved there from the <code>Reports</code> skill.</li>
+<li>The <code>Tuning</code> skill is now <code>ManageDetections</code>.</li>
+<li>Any custom skills named <code>ManageDetections</code>, <code>ManageReports</code>, <code>Schedules</code>, or <code>ManageSchedules</code> will be deleted during the upgrade; consider renaming prior to upgrading.</li>
+</ul>
+<p>If Onion AI shows that it needs attention after the upgrade, see <a href="../agent-studio/#when-onion-ai-needs-attention">Agent Studio</a>.</p>
 <h3 id="release-history">Release History<a class="headerlink" href="#release-history" title="Permanent link">¶</a></h3>
+<h2 id="350-20261208-changes">3.5.0 [20261208] Changes<a class="headerlink" href="#350-20261208-changes" title="Permanent link">¶</a></h2>
+<ul>
+<li>FEATURE: Add SO-CRATES as an optional installation for Security Onion Desktop <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16375">#16375</a></li>
+<li>FEATURE: Provide method to add recommended metric alarms</li>
+<li>FEATURE: Manual Start/Stop/Retry Automations</li>
+<li>FEATURE: Add additional metrics graphs on the Grid metrics tab</li>
+<li>FEATURE: Onion AI Notifications Tools</li>
+<li>FEATURE: Onion AI Schedule Tools</li>
+<li>FEATURE: Post-quantum key exchange for nginx</li>
+<li>FEATURE: Quick save queries to the query lists</li>
+<li>FIX: 508 AA Item 4.1.3 Status Messages</li>
+<li>FIX: Add save and cancel buttons inside Configuration list entries</li>
+<li>FIX: Alarm thresholds of 1/0 never match boolean metrics</li>
+<li>FIX: Auto-applied pushes fail after a salt-master restart or on a newly added node</li>
+<li>FIX: Auto-applied SOC setting changes fail when state runs overlap</li>
+<li>FIX: Auto-applied SOC setting changes fail when state runs overlap <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16272">#16272</a></li>
+<li>FIX: Detection alerts stored without parsed event_data due to field type conflicts</li>
+<li>FIX: Elasticsearch global_overrides settings dropped when so-elasticsearch-ilm-policy-load renders during highstate</li>
+<li>FIX: Fine-grained Permission Checks on assistant UI views</li>
+<li>FIX: Grid table monitor-drops cell</li>
+<li>FIX: Inconsistent Field Mappings in SOC Logs <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16380">#16380</a></li>
+<li>FIX: License Checks on Incoming Requests</li>
+<li>FIX: Move Elastic Agent upgrade artifacts to dedicated Nginx root</li>
+<li>FIX: Localize additional UI strings</li>
+<li>FIX: Refactor assistant sessions logic for improved reusability</li>
+<li>FIX: Onion AI runs tool and skill permission updates</li>
+<li>FIX: pg_partman maintenance cron never connects, so Postgres metrics are never cleaned up</li>
+<li>FIX: Postgres metrics double counting and graph errors</li>
+<li>FIX: Postgres metrics module license feature checks</li>
+<li>FIX: Improve UpdateNodeMetrics validation</li>
+<li>FIX: Remove otel only integrations</li>
+<li>FIX: Remove trailing details from ERROR_ responses</li>
+<li>FIX: Remove unused localrules firewall portgroup and nginx listener (default manager access only)</li>
+<li>FIX: Skip leftover ISO docker images when SOVERSION does not match</li>
+<li>FIX: SOC Configuration Allows Invalid Logstash Heap Values and Prevents Correction</li>
+<li>FIX: so-elastic-agent-monitor processes 0 agents because it reads .list but the Fleet API returns .items</li>
+<li>FIX: so-elasticsearch-ilm-policy-load script configuration validation</li>
+<li>FIX: so-elasticsearch-ilm-policy-load script should wait for Elasticsearch</li>
+<li>FIX: Split out skills having configuration write permissions into separate write skills</li>
+<li>FIX: Support Localized Keys for Server-Generated Buttons and Other UI Elements</li>
+<li>FIX: Update Go Dependencies <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16388">#16388</a></li>
+<li>FIX: Update SOC Dependencies</li>
+<li>FIX: WCAG 2.2 AA SC 2.5.8 - "Target Size"</li>
+<li>UPGRADE: Base images to Alpine 3.24.4</li>
+<li>UPGRADE: Base images to Go 1.27.4</li>
+<li>UPGRADE: Base images to UBI9.9</li>
+<li>UPGRADE: CyberChef to 11.6.0 <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16421">#16421</a></li>
+<li>UPGRADE: Elastic 9.4.10</li>
+<li>UPGRADE: InfluxDB to 2.10.1</li>
+<li>UPGRADE: Kafka to 4.4.0</li>
+<li>UPGRADE: NetworkMiner to 3.2 <a href="https://github.com/Security-Onion-Solutions/securityonion/issues/16304">#16304</a></li>
+<li>UPGRADE: Nginx to 1.31.10</li>
+<li>UPGRADE: OpenCanary to 0.9.10</li>
+<li>UPGRADE: Postgres to 17.12</li>
+<li>UPGRADE: Redis to 7.4.12</li>
+<li>UPGRADE: Registry to 3.1.2</li>
+<li>UPGRADE: Telegraf to 1.40.3</li>
+<li>UPGRADE: Zeek to 8.0.12</li>
+</ul>
 <h2 id="340-20261102-changes">3.4.0 [20261102] Changes<a class="headerlink" href="#340-20261102-changes" title="Permanent link">¶</a></h2>
 <ul>
 <li>FEATURE: Additional notification destination channels</li>
@@ -2976,7 +3073,7 @@
 <div class="md-dialog__inner md-typeset"></div>
 </div>
 <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script src="../_static/theme_overrides.js"></script>
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 document$.subscribe(()=>{ lightbox.reload(); });
