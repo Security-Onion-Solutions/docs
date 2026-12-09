@@ -1,0 +1,4156 @@
+<!DOCTYPE html>
+
+<html class="no-js" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://security-onion-solutions.github.io/docs/grid/" rel="canonical"/>
+<link href="../pcap/" rel="prev"/>
+<link href="../downloads/" rel="next"/>
+<link href="../images/logo/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Grid - Security Onion Documentation</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../_static/theme_overrides.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style><link href="../securityonion-docs.pdf" rel="alternate" title="PDF" type="application/pdf"/></head>
+<body data-md-color-accent="blue" data-md-color-primary="indigo" data-md-color-scheme="slate" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#grid">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="Security Onion Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="Security Onion Documentation">
+<img alt="logo" src="../images/logo/so-logo.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Security Onion Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Grid
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="blue" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="blue" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<a class="md-header-nav__button md-icon" href="../securityonion-docs.pdf" title="PDF">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M128,0c-17.6,0-32,14.4-32,32v448c0,17.6,14.4,32,32,32h320c17.6,0,32-14.4,32-32V128L352,0H128z" fill="#E2E5E7"></path>
+<path d="m384 128h96l-128-128v96c0 17.6 14.4 32 32 32z" fill="#B0B7BD"></path>
+<polygon fill="#CAD1D8" points="480 224 384 128 480 128"></polygon>
+<path d="M416,416c0,8.8-7.2,16-16,16H48c-8.8,0-16-7.2-16-16V256c0-8.8,7.2-16,16-16h352c8.8,0,16,7.2,16,16  V416z" fill="#F15642"></path>
+<g fill="#fff">
+<path d="m101.74 303.15c0-4.224 3.328-8.832 8.688-8.832h29.552c16.64 0 31.616 11.136 31.616 32.48 0 20.224-14.976 31.488-31.616 31.488h-21.36v16.896c0 5.632-3.584 8.816-8.192 8.816-4.224 0-8.688-3.184-8.688-8.816v-72.032zm16.88 7.28v31.872h21.36c8.576 0 15.36-7.568 15.36-15.504 0-8.944-6.784-16.368-15.36-16.368h-21.36z"></path>
+<path d="m196.66 384c-4.224 0-8.832-2.304-8.832-7.92v-72.672c0-4.592 4.608-7.936 8.832-7.936h29.296c58.464 0 57.184 88.528 1.152 88.528h-30.448zm8.064-72.912v57.312h21.232c34.544 0 36.08-57.312 0-57.312h-21.232z"></path>
+<path d="m303.87 312.11v20.336h32.624c4.608 0 9.216 4.608 9.216 9.072 0 4.224-4.608 7.68-9.216 7.68h-32.624v26.864c0 4.48-3.184 7.92-7.664 7.92-5.632 0-9.072-3.44-9.072-7.92v-72.672c0-4.592 3.456-7.936 9.072-7.936h44.912c5.632 0 8.96 3.344 8.96 7.936 0 4.096-3.328 8.704-8.96 8.704h-37.248v0.016z"></path>
+</g>
+<path d="m400 432h-304v16h304c8.8 0 16-7.2 16-16v-16c0 8.8-7.2 16-16 16z" fill="#CAD1D8"></path>
+</svg>
+</a></nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Security Onion Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="Security Onion Documentation">
+<img alt="logo" src="../images/logo/so-logo.png"/>
+</a>
+    Security Onion Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../introduction/">
+<span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../license/">
+<span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../first-time-users/">
+<span class="md-ellipsis">
+    
+  
+    First Time Users
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting Started Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../best-practices/">
+<span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../use-cases/">
+<span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hardware/">
+<span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../download/">
+<span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../vmware/">
+<span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../virtualbox/">
+<span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../proxmox/">
+<span class="md-ellipsis">
+    
+  
+    Proxmox
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../trouble-booting/">
+<span class="md-ellipsis">
+    
+  
+    Trouble Booting
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../airgap/">
+<span class="md-ellipsis">
+    
+  
+    Airgap
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../installation/">
+<span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cloud-amazon/">
+<span class="md-ellipsis">
+    
+  
+    Amazon Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cloud-azure/">
+<span class="md-ellipsis">
+    
+  
+    Azure Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cloud-google/">
+<span class="md-ellipsis">
+    
+  
+    Google Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../configuration/">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../post-installation/">
+<span class="md-ellipsis">
+    
+  
+    Post Installation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Console
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Onion Console
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-console/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Console Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../alerts/">
+<span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../dashboards/">
+<span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hunt/">
+<span class="md-ellipsis">
+    
+  
+    Hunt
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cases/">
+<span class="md-ellipsis">
+    
+  
+    Cases
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../detections/">
+<span class="md-ellipsis">
+    
+  
+    Detections
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../pcap/">
+<span class="md-ellipsis">
+    
+  
+    PCAP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#node-status">
+<span class="md-ellipsis">
+      
+        Node Status
+      
+    </span>
+</a>
+<nav aria-label="Node Status" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#id">
+<span class="md-ellipsis">
+      
+        ID
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#role">
+<span class="md-ellipsis">
+      
+        Role
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#address">
+<span class="md-ellipsis">
+      
+        Address
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#version">
+<span class="md-ellipsis">
+      
+        Version
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#model">
+<span class="md-ellipsis">
+      
+        Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#date-created">
+<span class="md-ellipsis">
+      
+        Date Created
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#earliest-pcap">
+<span class="md-ellipsis">
+      
+        Earliest PCAP
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#last-heard-from">
+<span class="md-ellipsis">
+      
+        Last Heard From
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#age">
+<span class="md-ellipsis">
+      
+        Age
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#os-uptime">
+<span class="md-ellipsis">
+      
+        OS Uptime
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#last-synchronized">
+<span class="md-ellipsis">
+      
+        Last Synchronized
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#process-status">
+<span class="md-ellipsis">
+      
+        Process Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#connection-status">
+<span class="md-ellipsis">
+      
+        Connection Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#elasticsearch-status">
+<span class="md-ellipsis">
+      
+        Elasticsearch Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#raid-status">
+<span class="md-ellipsis">
+      
+        RAID Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#consumption-eps">
+<span class="md-ellipsis">
+      
+        Consumption EPS
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#memory-usage">
+<span class="md-ellipsis">
+      
+        Memory Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#swap-usage">
+<span class="md-ellipsis">
+      
+        Swap Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cpu-usage">
+<span class="md-ellipsis">
+      
+        CPU Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#io-wait">
+<span class="md-ellipsis">
+      
+        I/O Wait
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#capture-loss">
+<span class="md-ellipsis">
+      
+        Capture Loss
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#zeek-loss">
+<span class="md-ellipsis">
+      
+        Zeek Loss
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#suricata-loss">
+<span class="md-ellipsis">
+      
+        Suricata Loss
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#root-partition-usage">
+<span class="md-ellipsis">
+      
+        Root Partition Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nsm-partition-usage">
+<span class="md-ellipsis">
+      
+        NSM Partition Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#elastic-storage-used">
+<span class="md-ellipsis">
+      
+        Elastic Storage Used
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#influxdb-storage-used">
+<span class="md-ellipsis">
+      
+        InfluxDB Storage Used
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pcap-retention">
+<span class="md-ellipsis">
+      
+        PCAP Retention
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#load-average">
+<span class="md-ellipsis">
+      
+        Load Average
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#redis-queue-size">
+<span class="md-ellipsis">
+      
+        Redis Queue Size
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inbound-monitor-traffic">
+<span class="md-ellipsis">
+      
+        Inbound Monitor Traffic
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#dropped-monitor-traffic">
+<span class="md-ellipsis">
+      
+        Dropped Monitor Traffic
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inbound-mgmt-traffic">
+<span class="md-ellipsis">
+      
+        Inbound Mgmt Traffic
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#outbound-mgmt-traffic">
+<span class="md-ellipsis">
+      
+        Outbound Mgmt Traffic
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#filter-keywords">
+<span class="md-ellipsis">
+      
+        Filter Keywords
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#description">
+<span class="md-ellipsis">
+      
+        Description
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#icons-in-lower-left-corner">
+<span class="md-ellipsis">
+      
+        Icons in Lower Left Corner
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#container-status">
+<span class="md-ellipsis">
+      
+        Container Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#appliance-images">
+<span class="md-ellipsis">
+      
+        Appliance Images
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metrics">
+<span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+</a>
+<nav aria-label="Metrics" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites">
+<span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metrics-dashboard-graphs">
+<span class="md-ellipsis">
+      
+        Metrics Dashboard &amp; Graphs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#filtering-and-drill-downs">
+<span class="md-ellipsis">
+      
+        Filtering and Drill-Downs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#when-graphs-update-and-refresh">
+<span class="md-ellipsis">
+      
+        When Graphs Update and Refresh
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alarms">
+<span class="md-ellipsis">
+      
+        Alarms
+      
+    </span>
+</a>
+<nav aria-label="Alarms" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites_1">
+<span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#community-edition-vs-pro-edition">
+<span class="md-ellipsis">
+      
+        Community Edition vs Pro Edition
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#managing-alarms">
+<span class="md-ellipsis">
+      
+        Managing Alarms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#adding-recommended-alarms">
+<span class="md-ellipsis">
+      
+        Adding Recommended Alarms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metric-types-and-threshold-behaviors">
+<span class="md-ellipsis">
+      
+        Metric Types and Threshold Behaviors
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#additional-pro-destination-fields">
+<span class="md-ellipsis">
+      
+        Additional Pro Destination Fields
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#other-grid-pages">
+<span class="md-ellipsis">
+      
+        Other Grid Pages
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../downloads/">
+<span class="md-ellipsis">
+    
+  
+    Downloads
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../administration/">
+<span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../kibana/">
+<span class="md-ellipsis">
+    
+  
+    Kibana
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastic-fleet/">
+<span class="md-ellipsis">
+    
+  
+    Elastic Fleet
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../osquery-manager/">
+<span class="md-ellipsis">
+    
+  
+    Osquery Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../influxdb/">
+<span class="md-ellipsis">
+    
+  
+    InfluxDB
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../postgresql/">
+<span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cyberchef/">
+<span class="md-ellipsis">
+    
+  
+    CyberChef
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../attack-navigator/">
+<span class="md-ellipsis">
+    
+  
+    Attack Navigator
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Desktop
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Onion Desktop
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-desktop/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Desktop Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../chromium/">
+<span class="md-ellipsis">
+    
+  
+    Chromium
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../networkminer/">
+<span class="md-ellipsis">
+    
+  
+    NetworkMiner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-crates/">
+<span class="md-ellipsis">
+    
+  
+    SO-CRATES
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../wireshark/">
+<span class="md-ellipsis">
+    
+  
+    Wireshark
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Network Visibility
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Network Visibility
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../network-visibility/">
+<span class="md-ellipsis">
+    
+  
+    Network Visibility Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../af-packet/">
+<span class="md-ellipsis">
+    
+  
+    AF-PACKET
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bpf/">
+<span class="md-ellipsis">
+    
+  
+    BPF
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../full-packet-capture/">
+<span class="md-ellipsis">
+    
+  
+    Full Packet Capture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../suricata/">
+<span class="md-ellipsis">
+    
+  
+    Suricata
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../zeek/">
+<span class="md-ellipsis">
+    
+  
+    Zeek
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../strelka/">
+<span class="md-ellipsis">
+    
+  
+    Strelka
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../idh/">
+<span class="md-ellipsis">
+    
+  
+    IDH
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Additional Network Visibility
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Additional Network Visibility
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../additional-network-visibility/">
+<span class="md-ellipsis">
+    
+  
+    Additional Network Visibility Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../netflow/">
+<span class="md-ellipsis">
+    
+  
+    NetFlow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cef/">
+<span class="md-ellipsis">
+    
+  
+    CEF
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iptables/">
+<span class="md-ellipsis">
+    
+  
+    iptables
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../unifi/">
+<span class="md-ellipsis">
+    
+  
+    UniFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../pfsense/">
+<span class="md-ellipsis">
+    
+  
+    pfSense
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../opnsense/">
+<span class="md-ellipsis">
+    
+  
+    OPNsense
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_10" type="checkbox"/>
+<label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Host Visibility
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_10_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_10">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Host Visibility
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../host-visibility/">
+<span class="md-ellipsis">
+    
+  
+    Host Visibility Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastic-agent/">
+<span class="md-ellipsis">
+    
+  
+    Elastic Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../syslog/">
+<span class="md-ellipsis">
+    
+  
+    Syslog
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sysmon/">
+<span class="md-ellipsis">
+    
+  
+    Sysmon
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../third-party-integrations/">
+<span class="md-ellipsis">
+    
+  
+    Third Party Integrations
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Rules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rules/">
+<span class="md-ellipsis">
+    
+  
+    Rules Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../nids/">
+<span class="md-ellipsis">
+    
+  
+    NIDS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sigma/">
+<span class="md-ellipsis">
+    
+  
+    Sigma
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sigma-logsource-coverage/">
+<span class="md-ellipsis">
+    
+  
+    Sigma Logsource Coverage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../yara/">
+<span class="md-ellipsis">
+    
+  
+    YARA
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_13" type="checkbox"/>
+<label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Logs
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_13_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_13">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Logs
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../logs/">
+<span class="md-ellipsis">
+    
+  
+    Logs Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ingest/">
+<span class="md-ellipsis">
+    
+  
+    Ingest
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../logstash/">
+<span class="md-ellipsis">
+    
+  
+    Logstash
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../redis/">
+<span class="md-ellipsis">
+    
+  
+    Redis
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elasticsearch/">
+<span class="md-ellipsis">
+    
+  
+    Elasticsearch
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastalert/">
+<span class="md-ellipsis">
+    
+  
+    ElastAlert
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../data-fields/">
+<span class="md-ellipsis">
+    
+  
+    Data Fields
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../alert-data-fields/">
+<span class="md-ellipsis">
+    
+  
+    Alert Data Fields
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastalert-fields/">
+<span class="md-ellipsis">
+    
+  
+    ElastAlert Fields
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../zeek-fields/">
+<span class="md-ellipsis">
+    
+  
+    Zeek Fields
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../community-id/">
+<span class="md-ellipsis">
+    
+  
+    Community ID
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-console-logs/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Console Logs
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_14" type="checkbox"/>
+<label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Updating
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_14_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_14">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Updating
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../updating/">
+<span class="md-ellipsis">
+    
+  
+    Updating Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../soup/">
+<span class="md-ellipsis">
+    
+  
+    soup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../eol/">
+<span class="md-ellipsis">
+    
+  
+    EOL
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_15" type="checkbox"/>
+<label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Accounts
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_15_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_15">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Accounts
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../accounts/">
+<span class="md-ellipsis">
+    
+  
+    Accounts Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adding-accounts/">
+<span class="md-ellipsis">
+    
+  
+    Adding Accounts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../disabling-accounts/">
+<span class="md-ellipsis">
+    
+  
+    Disabling Accounts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../listing-accounts/">
+<span class="md-ellipsis">
+    
+  
+    Listing Accounts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../passwords/">
+<span class="md-ellipsis">
+    
+  
+    Passwords
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../mfa/">
+<span class="md-ellipsis">
+    
+  
+    MFA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rbac/">
+<span class="md-ellipsis">
+    
+  
+    RBAC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../kratos/">
+<span class="md-ellipsis">
+    
+  
+    Kratos
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../services/">
+<span class="md-ellipsis">
+    
+  
+    Services
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_17" type="checkbox"/>
+<label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Customizing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_17_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_17">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Customizing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../customizing/">
+<span class="md-ellipsis">
+    
+  
+    Customizing Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-console-customization/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Console Customization
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../nginx/">
+<span class="md-ellipsis">
+    
+  
+    nginx
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../proxy/">
+<span class="md-ellipsis">
+    
+  
+    Proxy
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firewall/">
+<span class="md-ellipsis">
+    
+  
+    Firewall
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../email/">
+<span class="md-ellipsis">
+    
+  
+    Email
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ntp/">
+<span class="md-ellipsis">
+    
+  
+    NTP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ssh/">
+<span class="md-ellipsis">
+    
+  
+    SSH
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hostname/">
+<span class="md-ellipsis">
+    
+  
+    Hostname
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ip-address/">
+<span class="md-ellipsis">
+    
+  
+    IP Address
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../dns/">
+<span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../url-base/">
+<span class="md-ellipsis">
+    
+  
+    URL Base
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_18" type="checkbox"/>
+<label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Tricks and Tips
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_18_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_18">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Tricks and Tips
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../tricks-and-tips/">
+<span class="md-ellipsis">
+    
+  
+    Tricks and Tips Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../backup/">
+<span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../docker/">
+<span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../jupyter/">
+<span class="md-ellipsis">
+    
+  
+    Jupyter
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../kernels/">
+<span class="md-ellipsis">
+    
+  
+    Kernels
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../new-disk/">
+<span class="md-ellipsis">
+    
+  
+    New Disk
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../network-installation/">
+<span class="md-ellipsis">
+    
+  
+    Network Installation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../pcaps/">
+<span class="md-ellipsis">
+    
+  
+    PCAPs
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../performance/">
+<span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../removing-a-node/">
+<span class="md-ellipsis">
+    
+  
+    Removing a Node
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../salt/">
+<span class="md-ellipsis">
+    
+  
+    Salt
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../syslog-output/">
+<span class="md-ellipsis">
+    
+  
+    Syslog Output
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../time-zones/">
+<span class="md-ellipsis">
+    
+  
+    Time Zones
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_19" type="checkbox"/>
+<label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_19_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_19">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../utilities/">
+<span class="md-ellipsis">
+    
+  
+    Utilities Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../jq/">
+<span class="md-ellipsis">
+    
+  
+    jq
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-allow/">
+<span class="md-ellipsis">
+    
+  
+    so-allow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-detections-overrides-import/">
+<span class="md-ellipsis">
+    
+  
+    so-detections-overrides-import
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-elastic-auth-password-reset/">
+<span class="md-ellipsis">
+    
+  
+    so-elastic-auth-password-reset
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-elasticsearch-query/">
+<span class="md-ellipsis">
+    
+  
+    so-elasticsearch-query
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-import-pcap/">
+<span class="md-ellipsis">
+    
+  
+    so-import-pcap
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-import-evtx/">
+<span class="md-ellipsis">
+    
+  
+    so-import-evtx
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-monitor-add/">
+<span class="md-ellipsis">
+    
+  
+    so-monitor-add
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-status/">
+<span class="md-ellipsis">
+    
+  
+    so-status
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-test/">
+<span class="md-ellipsis">
+    
+  
+    so-test
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-user/">
+<span class="md-ellipsis">
+    
+  
+    so-user
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_20" type="checkbox"/>
+<label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_20_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_20">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Help
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../help/">
+<span class="md-ellipsis">
+    
+  
+    Help Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../faq/">
+<span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../directory/">
+<span class="md-ellipsis">
+    
+  
+    Directory
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../community-support/">
+<span class="md-ellipsis">
+    
+  
+    Community Support
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../support/">
+<span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../help-wanted/">
+<span class="md-ellipsis">
+    
+  
+    Help Wanted
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_21" type="checkbox"/>
+<label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Pro
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_21_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_21">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Onion Pro
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-pro/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Pro Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../oidc/">
+<span class="md-ellipsis">
+    
+  
+    OIDC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../luks/">
+<span class="md-ellipsis">
+    
+  
+    LUKS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../fips/">
+<span class="md-ellipsis">
+    
+  
+    FIPS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../stig/">
+<span class="md-ellipsis">
+    
+  
+    STIG
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../notifications/">
+<span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastalert-notifications/">
+<span class="md-ellipsis">
+    
+  
+    ElastAlert 2 Notifications
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../kafka/">
+<span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../connect-api/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion API
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../active-query-management/">
+<span class="md-ellipsis">
+    
+  
+    Active Query Management
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../manager-of-managers/">
+<span class="md-ellipsis">
+    
+  
+    Manager of Managers
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../mcp-server/">
+<span class="md-ellipsis">
+    
+  
+    MCP Server
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-app-for-splunk/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion App for Splunk
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hypervisor/">
+<span class="md-ellipsis">
+    
+  
+    Hypervisor
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reports/">
+<span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../onion-ai/">
+<span class="md-ellipsis">
+    
+  
+    Onion AI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../local-llm/">
+<span class="md-ellipsis">
+    
+  
+    Local LLM Hosting
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ai-metrics/">
+<span class="md-ellipsis">
+    
+  
+    AI Metrics
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../agent-studio/">
+<span class="md-ellipsis">
+    
+  
+    Agent Studio
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../agent-monitor/">
+<span class="md-ellipsis">
+    
+  
+    Agent Monitor
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../telemetry/">
+<span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security/">
+<span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../software-bill-of-materials/">
+<span class="md-ellipsis">
+    
+  
+    Software Bill of Materials
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../release-notes/">
+<span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../appendix/">
+<span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cheat-sheet/">
+<span class="md-ellipsis">
+    
+  
+    Cheat Sheet
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#node-status">
+<span class="md-ellipsis">
+      
+        Node Status
+      
+    </span>
+</a>
+<nav aria-label="Node Status" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#id">
+<span class="md-ellipsis">
+      
+        ID
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#role">
+<span class="md-ellipsis">
+      
+        Role
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#address">
+<span class="md-ellipsis">
+      
+        Address
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#version">
+<span class="md-ellipsis">
+      
+        Version
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#model">
+<span class="md-ellipsis">
+      
+        Model
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#date-created">
+<span class="md-ellipsis">
+      
+        Date Created
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#earliest-pcap">
+<span class="md-ellipsis">
+      
+        Earliest PCAP
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#last-heard-from">
+<span class="md-ellipsis">
+      
+        Last Heard From
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#age">
+<span class="md-ellipsis">
+      
+        Age
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#os-uptime">
+<span class="md-ellipsis">
+      
+        OS Uptime
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#last-synchronized">
+<span class="md-ellipsis">
+      
+        Last Synchronized
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#process-status">
+<span class="md-ellipsis">
+      
+        Process Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#connection-status">
+<span class="md-ellipsis">
+      
+        Connection Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#elasticsearch-status">
+<span class="md-ellipsis">
+      
+        Elasticsearch Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#raid-status">
+<span class="md-ellipsis">
+      
+        RAID Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#consumption-eps">
+<span class="md-ellipsis">
+      
+        Consumption EPS
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#memory-usage">
+<span class="md-ellipsis">
+      
+        Memory Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#swap-usage">
+<span class="md-ellipsis">
+      
+        Swap Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cpu-usage">
+<span class="md-ellipsis">
+      
+        CPU Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#io-wait">
+<span class="md-ellipsis">
+      
+        I/O Wait
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#capture-loss">
+<span class="md-ellipsis">
+      
+        Capture Loss
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#zeek-loss">
+<span class="md-ellipsis">
+      
+        Zeek Loss
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#suricata-loss">
+<span class="md-ellipsis">
+      
+        Suricata Loss
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#root-partition-usage">
+<span class="md-ellipsis">
+      
+        Root Partition Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nsm-partition-usage">
+<span class="md-ellipsis">
+      
+        NSM Partition Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#elastic-storage-used">
+<span class="md-ellipsis">
+      
+        Elastic Storage Used
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#influxdb-storage-used">
+<span class="md-ellipsis">
+      
+        InfluxDB Storage Used
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#pcap-retention">
+<span class="md-ellipsis">
+      
+        PCAP Retention
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#load-average">
+<span class="md-ellipsis">
+      
+        Load Average
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#redis-queue-size">
+<span class="md-ellipsis">
+      
+        Redis Queue Size
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inbound-monitor-traffic">
+<span class="md-ellipsis">
+      
+        Inbound Monitor Traffic
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#dropped-monitor-traffic">
+<span class="md-ellipsis">
+      
+        Dropped Monitor Traffic
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inbound-mgmt-traffic">
+<span class="md-ellipsis">
+      
+        Inbound Mgmt Traffic
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#outbound-mgmt-traffic">
+<span class="md-ellipsis">
+      
+        Outbound Mgmt Traffic
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#filter-keywords">
+<span class="md-ellipsis">
+      
+        Filter Keywords
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#description">
+<span class="md-ellipsis">
+      
+        Description
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#icons-in-lower-left-corner">
+<span class="md-ellipsis">
+      
+        Icons in Lower Left Corner
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#container-status">
+<span class="md-ellipsis">
+      
+        Container Status
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#appliance-images">
+<span class="md-ellipsis">
+      
+        Appliance Images
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metrics">
+<span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+</a>
+<nav aria-label="Metrics" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites">
+<span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metrics-dashboard-graphs">
+<span class="md-ellipsis">
+      
+        Metrics Dashboard &amp; Graphs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#filtering-and-drill-downs">
+<span class="md-ellipsis">
+      
+        Filtering and Drill-Downs
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#when-graphs-update-and-refresh">
+<span class="md-ellipsis">
+      
+        When Graphs Update and Refresh
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#alarms">
+<span class="md-ellipsis">
+      
+        Alarms
+      
+    </span>
+</a>
+<nav aria-label="Alarms" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#prerequisites_1">
+<span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#community-edition-vs-pro-edition">
+<span class="md-ellipsis">
+      
+        Community Edition vs Pro Edition
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#managing-alarms">
+<span class="md-ellipsis">
+      
+        Managing Alarms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#adding-recommended-alarms">
+<span class="md-ellipsis">
+      
+        Adding Recommended Alarms
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#metric-types-and-threshold-behaviors">
+<span class="md-ellipsis">
+      
+        Metric Types and Threshold Behaviors
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#additional-pro-destination-fields">
+<span class="md-ellipsis">
+      
+        Additional Pro Destination Fields
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#other-grid-pages">
+<span class="md-ellipsis">
+      
+        Other Grid Pages
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<nav aria-label="Navigation" class="md-path">
+<ol class="md-path__list">
+<li class="md-path__item">
+<a class="md-path__link" href="..">
+<span class="md-ellipsis">
+    About
+  </span>
+</a>
+</li>
+<li class="md-path__item">
+<a class="md-path__link" href="../security-onion-console/">
+<span class="md-ellipsis">
+    Security Onion Console
+  </span>
+</a>
+</li>
+</ol>
+</nav>
+<article class="md-content__inner md-typeset">
+<h1 id="grid">Grid<a class="headerlink" href="#grid" title="Permanent link">¶</a></h1>
+<p><a href="../security-onion-console/">Security Onion Console</a> includes a grid interface which allows you to quickly check the status of all nodes in your grid.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="auto" href="../images/39_grid.png"><img alt="Image" src="../images/39_grid.png"/></a></p>
+<p>Starting at the top of the page, there is a <code>Grid EPS</code> value in the upper-right corner that shows the sum of the <code>Consumption EPS</code> of search nodes, managersearch and standalone nodes. Receivers are left out so events aren't counted twice, and heavynodes don't report <code>Consumption EPS</code>. Below that you will find a list of all nodes in your grid.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Please note that new nodes start off showing a red <code>Fault</code> and may take a few minutes to fully initialize before they show a green OK.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code>EPS</code> column represents Events Per Second consumed, so it will only be relevant on nodes that ingest data. Pure sensors do not ingest events, so those nodes will show 0 EPS. If you want to identify sensors that are generating large volumes of events, you can sort by the <code>Mgmt Out</code> column, which shows the outbound traffic throughput on the management network interface.</p>
+</div>
+<p>The options dropdown near the top of the page includes a checkbox which will show additional sensor-related columns in the table. You can use these sortable columns to help identify sensors that may be underperforming or due for a hardware upgrade. As these additional columns take up significant screen area, they will only be visible on wide displays where the Security Onion Console web browser window is wide enough to show a large number of tabular columns.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="auto" href="../images/76_grid_options.png"><img alt="Image" src="../images/76_grid_options.png"/></a></p>
+<p>You can drill into individual nodes to see detailed information including Node Status, Container Status, and Appliance Images.</p>
+<h2 id="node-status">Node Status<a class="headerlink" href="#node-status" title="Permanent link">¶</a></h2>
+<p>The <code>Node Status</code> section displays many different fields relating to each node's status.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If a node has not checked in recently then the metrics and statuses for that node will be slightly grayed out, to indicate that the values are stale.</p>
+</div>
+<h3 id="id">ID<a class="headerlink" href="#id" title="Permanent link">¶</a></h3>
+<p>The <code>ID</code> field shows the hostname assigned to the node.</p>
+<h3 id="role">Role<a class="headerlink" href="#role" title="Permanent link">¶</a></h3>
+<p>The <code>Role</code> field shows the type of Security Onion node that was selected during Security Onion setup.</p>
+<h3 id="address">Address<a class="headerlink" href="#address" title="Permanent link">¶</a></h3>
+<p>The <code>Address</code> field shows the network IP address assigned to the management interface of the node.</p>
+<h3 id="version">Version<a class="headerlink" href="#version" title="Permanent link">¶</a></h3>
+<p>The <code>Version</code> field shows the version of Security Onion installed on this node.</p>
+<h3 id="model">Model<a class="headerlink" href="#model" title="Permanent link">¶</a></h3>
+<p>The <code>Model</code> field shows the official Security Onion Solutions appliance model number. For non-SOS devices, this field will show <code>N/A</code>.</p>
+<h3 id="date-created">Date Created<a class="headerlink" href="#date-created" title="Permanent link">¶</a></h3>
+<p>The <code>Date Created</code> field shows the date the node was created. This date is based on the node's filesystem timestamps, so replacing partition data or manually recreating core areas of the filesystem can interfere with assessing a node's true age.</p>
+<h3 id="earliest-pcap">Earliest PCAP<a class="headerlink" href="#earliest-pcap" title="Permanent link">¶</a></h3>
+<p>The <code>Earliest PCAP</code> field shows the earliest PCAP that is available on a sensor node and is only visible on sensor nodes which capture live packet data.</p>
+<h3 id="last-heard-from">Last Heard From<a class="headerlink" href="#last-heard-from" title="Permanent link">¶</a></h3>
+<p>The <code>Last Heard From</code> field shows the last time that the node checked-in with the manager. Note that a check-in doesn't always include updated node metrics. </p>
+<h3 id="age">Age<a class="headerlink" href="#age" title="Permanent link">¶</a></h3>
+<p>The <code>Age</code> field shows how long the node has been part of the grid and is based on the <code>Date Created</code> value.</p>
+<h3 id="os-uptime">OS Uptime<a class="headerlink" href="#os-uptime" title="Permanent link">¶</a></h3>
+<p>The <code>OS Uptime</code> field shows how long the node has been running since the last power-on or reboot event.</p>
+<p>If the node needs to be restarted to apply kernel updates then a message will appear next to the uptime value indicating this. The reboot button at the bottom of the Grid page allows administrators to remotely reboot a node via the Security Onion Console web interface.</p>
+<h3 id="last-synchronized">Last Synchronized<a class="headerlink" href="#last-synchronized" title="Permanent link">¶</a></h3>
+<p>The <code>Last Synchronized</code> field shows how long ago the node was synchronized to the manager node. This is equivalent to the last Salt highstate run. Knowing this value can be helpful when making configuration changes to the grid and determining whether a specific node has received those changes.</p>
+<h3 id="process-status">Process Status<a class="headerlink" href="#process-status" title="Permanent link">¶</a></h3>
+<p>If the <code>Process Status</code> field shows <code>Fault</code>, you can check the other status indicators as well as the <code>Container Status</code> section to determine which process has failed.</p>
+<h3 id="connection-status">Connection Status<a class="headerlink" href="#connection-status" title="Permanent link">¶</a></h3>
+<p>The <code>Connection Status</code> field shows whether or not the node is currently connected to the grid.</p>
+<h3 id="elasticsearch-status">Elasticsearch Status<a class="headerlink" href="#elasticsearch-status" title="Permanent link">¶</a></h3>
+<p>If the node runs <a href="../elasticsearch/">Elasticsearch</a>, then the <code>Elasticsearch Status</code> field will show the status of it. If the status is anything other than OK, then see the <a href="../elasticsearch/">Elasticsearch</a> section to troubleshoot.</p>
+<h3 id="raid-status">RAID Status<a class="headerlink" href="#raid-status" title="Permanent link">¶</a></h3>
+<p>If you are using an official Security Onion Solutions appliance with RAID support, then you will see the corresponding status appear in this field.</p>
+<h3 id="consumption-eps">Consumption EPS<a class="headerlink" href="#consumption-eps" title="Permanent link">¶</a></h3>
+<p>The <code>Consumption EPS</code> field is the number of Events Per Second consumed.</p>
+<h3 id="memory-usage">Memory Usage<a class="headerlink" href="#memory-usage" title="Permanent link">¶</a></h3>
+<p>The <code>Memory Usage</code> field shows the system memory percentage used, as well as the total memory, in gigabytes. If this value is consistently in the red, then it may be time to add more system memory. Consistently red usage will likely end up causing node faults due to some services being automatically shutdown to recover memory for more critical processes.</p>
+<h3 id="swap-usage">Swap Usage<a class="headerlink" href="#swap-usage" title="Permanent link">¶</a></h3>
+<p>The <code>Swap Usage</code> field shows the system swap percentage used, as well as the total swap, in gigabytes. Systems that do not have swap enabled will remain at 0.0%. If this value is consistently in the red, then it may be time to increase the system memory and potentially the swap size.</p>
+<h3 id="cpu-usage">CPU Usage<a class="headerlink" href="#cpu-usage" title="Permanent link">¶</a></h3>
+<p>The <code>CPU Usage</code> field shows the system CPU percentage used, across all cores. If this value is consistently in the red, then it may be time to upgrade the node hardware or distribute the load across additional nodes.</p>
+<h3 id="io-wait">I/O Wait<a class="headerlink" href="#io-wait" title="Permanent link">¶</a></h3>
+<p>The <code>I/O Wait</code> field shows the system I/O wait percentage. Higher values indicate the system is spending more time waiting for network or disk data transfer. If this value is consistently in the red, then it may be time to replace slow disks or expand network throughput capacity.</p>
+<h3 id="capture-loss">Capture Loss<a class="headerlink" href="#capture-loss" title="Permanent link">¶</a></h3>
+<p>The <code>Capture Loss</code> field shows the percentage of packet capture loss reported by <a href="../zeek/">Zeek</a>. Higher values indicate a reduced visibility into packets traversing the network. If <a href="../zeek/">Zeek</a> is reporting capture loss but no packet loss, this usually means that the capture loss is happening upstream in the TAP or SPAN port itself.</p>
+<h3 id="zeek-loss">Zeek Loss<a class="headerlink" href="#zeek-loss" title="Permanent link">¶</a></h3>
+<p>The <code>Zeek Loss</code> field shows the percentage of dropped packets due to <a href="../zeek/">Zeek</a> being unable to keep up with the flow of network data. </p>
+<h3 id="suricata-loss">Suricata Loss<a class="headerlink" href="#suricata-loss" title="Permanent link">¶</a></h3>
+<p>The <code>Suricata Loss</code> field shows the percentage of dropped packets due to <a href="../suricata/">Suricata</a> being unable to keep up with the flow of network data.</p>
+<h3 id="root-partition-usage">Root Partition Usage<a class="headerlink" href="#root-partition-usage" title="Permanent link">¶</a></h3>
+<p>The <code>Root Partition Usage</code> field shows the percentage of the root OS disk utilization, as well as the total capacity of that disk (or partition). If this value is consistently in the red, then it can lead to problems including being unable to upgrade OS packages and Security Onion, the inability to save system logs, and other critical issues.</p>
+<h3 id="nsm-partition-usage">NSM Partition Usage<a class="headerlink" href="#nsm-partition-usage" title="Permanent link">¶</a></h3>
+<p>The <code>NSM Partition Usage</code> field shows the percentage of the NSM disk utilization, as well as the total capacity of that disk (or partition). If this value is consistently in the red, then it can lead to problems including being unable to ingest new events, store PCAP on disk, detect anomalous events, and other critical issues.</p>
+<h3 id="elastic-storage-used">Elastic Storage Used<a class="headerlink" href="#elastic-storage-used" title="Permanent link">¶</a></h3>
+<p>The <code>Elastic Storage Used</code> field shows the total gigabytes used by <a href="../elasticsearch/">Elasticsearch</a> to store the ingested events, across all indices.</p>
+<h3 id="influxdb-storage-used">InfluxDB Storage Used<a class="headerlink" href="#influxdb-storage-used" title="Permanent link">¶</a></h3>
+<p>The <code>InfluxDB Storage Used</code> field shows the total gigabytes used by <a href="../influxdb/">InfluxDB</a> to store the current and historic metric data collected from all nodes in the grid.</p>
+<h3 id="pcap-retention">PCAP Retention<a class="headerlink" href="#pcap-retention" title="Permanent link">¶</a></h3>
+<p>The <code>PCAP Retention</code> field shows the number of historic days of available packet capture data which can be viewed by analysts using the Security Onion Console <a href="../pcap/">PCAP</a> tool.</p>
+<h3 id="load-average">Load Average<a class="headerlink" href="#load-average" title="Permanent link">¶</a></h3>
+<p>The <code>Load Average</code> field shows the 1 minute, 5 minute, and 15 minute load averages for the node. Note that on systems with high numbers of CPU cores, this average can be equally as high. For example, if a system has 128 cores then a load average of 128 generally indicates that all 128 cores are working at the peak capacity. Exceeding that number can indicate that some cores are bottlenecked due to waiting on I/O. </p>
+<h3 id="redis-queue-size">Redis Queue Size<a class="headerlink" href="#redis-queue-size" title="Permanent link">¶</a></h3>
+<p>The <code>Redis Queue Size</code> field shows the number of events queued in <a href="../redis/">Redis</a> waiting to be ingested into <a href="../elasticsearch/">Elasticsearch</a>. If this number is either steady or falling then it indicates the system is able to keep up with the current traffic flow. If this number is continually increasing then it can indicate a problem with ingest times taking too long for the amount of events that are being generated. Occasional increases are expected during traffic bursts but should eventually start to decrease once the high traffic flow period ends.</p>
+<h3 id="inbound-monitor-traffic">Inbound Monitor Traffic<a class="headerlink" href="#inbound-monitor-traffic" title="Permanent link">¶</a></h3>
+<p>The <code>Inbound Monitor Traffic</code> field shows the throughput of inbound bytes reaching the sensor's monitoring interface.</p>
+<h3 id="dropped-monitor-traffic">Dropped Monitor Traffic<a class="headerlink" href="#dropped-monitor-traffic" title="Permanent link">¶</a></h3>
+<p>The <code>Dropped Monitor Traffic</code> field shows the rate of inbound packets dropped by the monitoring interface, in packets per second, typically due to insufficient network capacity. Only standalone, eval, sensor, and heavy nodes have a monitoring interface; other nodes show 0.</p>
+<h3 id="inbound-mgmt-traffic">Inbound Mgmt Traffic<a class="headerlink" href="#inbound-mgmt-traffic" title="Permanent link">¶</a></h3>
+<p>The <code>Inbound Mgmt Traffic</code> field shows the throughput of inbound bytes intended for the node's management interface. This is the internal interface that the node uses to communicate with other nodes in the Security Onion Grid.</p>
+<h3 id="outbound-mgmt-traffic">Outbound Mgmt Traffic<a class="headerlink" href="#outbound-mgmt-traffic" title="Permanent link">¶</a></h3>
+<p>The <code>Outbound Mgmt Traffic</code> field shows the throughput of outbound bytes being transmitted from the node's management interface. This is the internal interface that the node uses to communicate with other nodes in the Security Onion Grid.</p>
+<h3 id="filter-keywords">Filter Keywords<a class="headerlink" href="#filter-keywords" title="Permanent link">¶</a></h3>
+<p>The <code>Filter Keywords</code> fields shows the list of keywords that are associated with this node type. These keywords are useful for filtering to only show nodes of a certain type.</p>
+<h3 id="description">Description<a class="headerlink" href="#description" title="Permanent link">¶</a></h3>
+<p>The <code>Description</code> field shows the optional description you may have entered during Setup or set in <a href="../administration/">Administration</a> --&gt; Configuration --&gt; sensoroni --&gt; config --&gt; node_description.</p>
+<h3 id="icons-in-lower-left-corner">Icons in Lower Left Corner<a class="headerlink" href="#icons-in-lower-left-corner" title="Permanent link">¶</a></h3>
+<p>There are a few icons in the lower left of the <code>Node Status</code> section depending on what kind of node you are looking at: </p>
+<ul>
+<li>
+<p>Clicking the chart icon takes you directly to the <a href="#metrics">Metrics</a> tab filtered to that particular node (or the <a href="../influxdb/">InfluxDB</a> dashboard on older configurations), allowing you to view historic health metrics and trends.</p>
+</li>
+<li>
+<p>If the node is a network sensor, then there will be an additional icon for sending test traffic to the sensor.</p>
+</li>
+<li>
+<p>Depending on the node type, there may be an additional icon for uploading your own PCAP or EVTX file. Clicking this icon results in an upload form. Once you've selected a file and initiated the upload, a status message appears. Uploaded PCAP files are automatically imported via <a href="../so-import-pcap/">so-import-pcap</a> and EVTX files are automatically imported via <a href="../so-import-evtx/">so-import-evtx</a>. Once the import is complete, a message will appear containing a hyperlink to view the logs from the import. Please note that import is not supported on heavy nodes. Also note that this import method is designed for smaller files. If you need to import files larger than the default max upload size then you will need to either change the max upload size via the Configuration screen, or manually import via <a href="../so-import-pcap/">so-import-pcap</a> or <a href="../so-import-evtx/">so-import-evtx</a>.</p>
+</li>
+</ul>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="auto" href="../images/40_upload.png"><img alt="Image" src="../images/40_upload.png"/></a></p>
+<ul>
+<li>
+<p>The reboot button allows for remotely rebooting a grid node. This may be necessary when scheduled OS/kernel updates are automatically applied and require a restart to take effect. Review the notes on the confirmation dialog thoroughly before confirming a reboot. Rebooting a manager node will likely cause the Security Onion Console web interface to become temporarily unavailable.</p>
+</li>
+<li>
+<p>Clicking the question mark button takes you to this help document.</p>
+</li>
+</ul>
+<h2 id="container-status">Container Status<a class="headerlink" href="#container-status" title="Permanent link">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Restarting a node can take several minutes for all containers to return to a running state.</p>
+</div>
+<p>If any containers show anything other than <code>running</code> click the cross-hair icon next to the container name. This will bring up the Hunt screen showing logs specific to that container, and may help determine why the container is not running.</p>
+<h2 id="appliance-images">Appliance Images<a class="headerlink" href="#appliance-images" title="Permanent link">¶</a></h2>
+<p>If a node is running on an official Security Onion Solutions appliance then the Grid page will show pictures of the front and rear of the appliance. This is useful for walking through connectivity discussions with personnel in the data center. When not using official Security Onion Solutions appliances it will simply display a message to that effect.</p>
+<h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">¶</a></h2>
+<p>The <strong>Metrics</strong> tab on the Grid interface provides native, interactive time-series performance and health monitoring across all nodes and containers in your Security Onion grid. Built directly into the Security Onion Console (SOC) with integrated historical metrics storage, the Metrics system provides a unified dashboard experience.</p>
+<h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h3>
+<p>For the <strong>Metrics</strong> tab and historical performance graphs to appear on the user interface:</p>
+<ol>
+<li><strong>Telegraf Output Configuration (<code>telegraf.output</code>)</strong>: The <code>telegraf.output</code> configuration parameter (located under <strong>Administration</strong> --&gt; <strong>Configuration</strong> --&gt; <strong>telegraf</strong> --&gt; <strong>output</strong>) must be set to either <code>POSTGRES</code> or <code>BOTH</code> for metrics to be enabled. This enables historical metrics graphing on the grid and sets <code>historicalMetricsEnabled: true</code> on reporting nodes.</li>
+<li><strong>User Authorization</strong>: To view historical metrics, the logged-in user must hold the <em>View all nodes in Grid</em> permission (<code>grid/read</code> or <code>nodes/read</code>). This permission is included by default in the <code>superuser</code>, <code>analyst</code>, <code>limited-analyst</code>, <code>auditor</code>, and <code>limited-auditor</code> roles.</li>
+</ol>
+<p>If historical metrics are not enabled on any node in the grid (e.g., <code>telegraf.output</code> is set to <code>INFLUXDB</code>), the <strong>Metrics</strong> tab remains hidden on the top navigation bar of the Grid screen.</p>
+<h3 id="metrics-dashboard-graphs">Metrics Dashboard &amp; Graphs<a class="headerlink" href="#metrics-dashboard-graphs" title="Permanent link">¶</a></h3>
+<p>When viewing the <strong>Metrics</strong> tab, Security Onion displays a responsive dashboard containing up to <strong>32 distinct metric panels</strong> covering operating system resources, ingest pipelines, detection engines, Docker containers, and messaging queues:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Panel Title</th>
+<th>Metric Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Host OS &amp; System</strong></td>
+<td><strong>CPU Usage</strong></td>
+<td><code>cpu</code></td>
+<td>Percentage of CPU utilized across all cores (<code>cpu_used</code>), tracking active workload versus idle time.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Memory Usage</strong></td>
+<td><code>memory</code></td>
+<td>System RAM utilization percentage (<code>memory_used</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Load Average</strong></td>
+<td><code>load</code></td>
+<td>System load averages over 1-minute (<code>load1</code>), 5-minute (<code>load5</code>), and 15-minute (<code>load15</code>) intervals.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Processes by State</strong></td>
+<td><code>processes</code></td>
+<td>Running, blocked and zombie processes.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Processes</strong></td>
+<td><code>processes_total</code></td>
+<td>Total and sleeping processes.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Swap Usage</strong></td>
+<td><code>swap</code></td>
+<td>System swap space utilization percentage (<code>swap_used</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>I/O Wait</strong></td>
+<td><code>io_wait</code></td>
+<td>Percentage of CPU time spent waiting for outstanding disk or network I/O requests (<code>io_wait</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>System Uptime</strong></td>
+<td><code>system_uptime</code></td>
+<td>Total operating system uptime in days and seconds (<code>system_uptime</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Disk Usage</strong></td>
+<td><code>disk</code></td>
+<td>Partition utilization percentage for the root OS filesystem (<code>/</code>) and the NSM data partition (<code>/nsm</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Disk Read</strong></td>
+<td><code>disk_read</code></td>
+<td>Bytes per second read from each disk.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Disk Write</strong></td>
+<td><code>disk_write</code></td>
+<td>Bytes per second written to each disk.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Disk Busy Time</strong></td>
+<td><code>disk_busy</code></td>
+<td>Percentage of time each disk was busy.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Network Traffic</strong></td>
+<td><code>net</code></td>
+<td>Throughput in bits per second for Management In (<code>traffic_man_in</code>), Management Out (<code>traffic_man_out</code>), and Monitor In (<code>traffic_mon_in</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Monitor Packet Drops</strong></td>
+<td><code>net_drops</code></td>
+<td>Rate of inbound packets dropped on the monitoring interface, in packets per second.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>PCAP Retention</strong></td>
+<td><code>pcap_retention</code></td>
+<td>Age and retention window of packet capture buffers stored on disk in days (<code>pcap_retention</code>).</td>
+</tr>
+<tr>
+<td><strong>Pipeline &amp; Ingestion</strong></td>
+<td><strong>Grid / Consumption EPS</strong></td>
+<td><code>eps</code></td>
+<td>Average events per second consumed by each node, receivers included (<code>consumption_eps</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Logstash Event Receive Rate</strong></td>
+<td><code>logstash_eps</code></td>
+<td>Events per second received by each Logstash pipeline.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Logstash Event Send Rate</strong></td>
+<td><code>logstash_out</code></td>
+<td>Events per second sent by each Logstash pipeline.</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Elasticsearch Storage Size</strong></td>
+<td><code>elasticsearch_size</code></td>
+<td>Total disk storage consumed by Elasticsearch indices (<code>elasticsearch_size</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Elasticsearch Document Count</strong></td>
+<td><code>elasticsearch_docs</code></td>
+<td>Total number of indexed documents across all Elasticsearch indices (<code>elasticsearch_docs</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Elasticsearch Ingest Time</strong></td>
+<td><code>elastic_ingest_time</code></td>
+<td>Average document indexing latency in milliseconds (<code>elastic_ingest_time</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Redis Queue Size</strong></td>
+<td><code>redis_queue</code></td>
+<td>Number of unparsed events queued in Redis awaiting pipeline processing (<code>redis_queue</code>).</td>
+</tr>
+<tr>
+<td><strong>Detection Engines</strong></td>
+<td><strong>Packet Loss</strong></td>
+<td><code>loss</code></td>
+<td>Percentage of packets dropped, as reported by Suricata (<code>suricata_loss</code>) and Zeek (<code>zeek_loss</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Zeek Capture Loss</strong></td>
+<td><code>capture_loss</code></td>
+<td>Percentage of packet capture loss reported by Zeek (<code>zeek_capture_loss</code>).</td>
+</tr>
+<tr>
+<td><strong>Container Infrastructure</strong></td>
+<td><strong>Container Uptime</strong></td>
+<td><code>container_uptime</code></td>
+<td>Running duration and uptime across Docker containers (<code>container_uptime</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Container CPU Usage</strong></td>
+<td><code>container_cpu</code></td>
+<td>Percentage of host CPU consumed by individual Docker containers (<code>container_cpu</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Container Memory Usage</strong></td>
+<td><code>container_mem</code></td>
+<td>Percentage of host RAM consumed by individual Docker containers (<code>container_mem</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Container Inbound Network</strong></td>
+<td><code>container_net_in</code></td>
+<td>Inbound network traffic throughput per container in bits per second (<code>container_net_in</code>).</td>
+</tr>
+<tr>
+<td><strong>Kafka Pipeline</strong></td>
+<td><strong>Kafka EPS</strong></td>
+<td><code>kafka_eps</code></td>
+<td>Event message throughput flowing through Kafka broker topics (<code>kafka_eps</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Kafka Controllers</strong></td>
+<td><code>kafka_controllers</code></td>
+<td>Number of active Kafka cluster controller nodes (<code>kafka_controllers</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Kafka Brokers</strong></td>
+<td><code>kafka_brokers</code></td>
+<td>Number of active Kafka broker nodes reporting in the cluster (<code>kafka_brokers</code>).</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Kafka Under-Replicated Partitions</strong></td>
+<td><code>kafka_under_replicated</code></td>
+<td>Number of partition topics operating below their configured replication factor (<code>kafka_under_replicated</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="filtering-and-drill-downs">Filtering and Drill-Downs<a class="headerlink" href="#filtering-and-drill-downs" title="Permanent link">¶</a></h3>
+<p>The toolbar at the top of the <strong>Metrics</strong> tab provides several controls to filter and isolate performance trends:</p>
+<ul>
+<li><strong>Node Selector</strong>: Allows selecting <strong>All Hosts</strong> (to visualize aggregated grid-wide resource utilization) or choosing a specific grid node from the dropdown list. Clicking the <strong>Metrics</strong> chart icon next to any node on the <strong>Nodes</strong> tab automatically opens the Metrics tab pre-filtered to that specific node.</li>
+<li><strong>Container Selector</strong>: Dynamically lists all Docker containers active on the chosen node (or grid-wide), such as <code>so-suricata</code>, <code>so-elasticsearch</code>, <code>so-zeek</code>, or <code>so-redis</code>. Selecting a container isolates container-specific CPU, memory, uptime, and network metrics.</li>
+<li><strong>Time Range Selector</strong>: Select the historical time window to display:</li>
+<li><code>Last 1 Hour</code> (<code>1h</code> - default)</li>
+<li><code>Last 24 Hours</code> (<code>24h</code>)</li>
+<li><code>Last 2 Days</code> (<code>2d</code>)</li>
+<li><code>Last 7 Days</code> (<code>7d</code>)</li>
+<li><code>Last 30 Days</code> (<code>30d</code>)</li>
+<li><strong>URL Synchronization</strong>: Changes made to the node filter, container filter, time range, and auto-refresh interval are synchronized directly with the browser URL query string (for example, <code>/#/grid?tab=metrics&amp;host=sensor-01&amp;container=so-suricata&amp;timeRange=24h</code>). This allows operators to bookmark, refresh, and share specific performance views.</li>
+</ul>
+<h3 id="when-graphs-update-and-refresh">When Graphs Update and Refresh<a class="headerlink" href="#when-graphs-update-and-refresh" title="Permanent link">¶</a></h3>
+<p>Metric graphs update according to the following mechanisms:</p>
+<ul>
+<li><strong>Auto-Refresh</strong>: In the Metrics header, operators can select an automated polling interval from the auto-refresh dropdown:</li>
+<li><code>Off</code> (0 - manual refresh only)</li>
+<li><code>30 Seconds</code> (<code>30s</code>)</li>
+<li><code>1 Minute</code> (<code>1m</code>)</li>
+<li><code>5 Minutes</code> (<code>5m</code>)
+  When an interval is chosen, the interface queries the backend asynchronously at the specified frequency and updates the charts without reloading the page.</li>
+<li><strong>Manual Refresh</strong>: Clicking the circular <strong>Sync</strong> icon on the top toolbar immediately triggers a refresh of all visible metric panels for the active time range.</li>
+<li><strong>Asynchronous Panel Loading</strong>: Each metric panel queries metrics independently in parallel. While data points are being fetched, individual panels display an unobtrusive loading spinner over the chart canvas, preventing the rest of the interface from freezing.</li>
+</ul>
+<h2 id="alarms">Alarms<a class="headerlink" href="#alarms" title="Permanent link">¶</a></h2>
+<p>The <strong>Alarms</strong> system provides proactive, automated health monitoring and threshold evaluation across all nodes, containers, and pipeline components in your Security Onion grid. Rather than requiring administrators to continuously inspect raw metric dashboards, the Alarms engine evaluates user-defined rules in the background and surfaces actionable visual warnings and multi-channel notifications when thresholds are breached.</p>
+<h3 id="prerequisites_1">Prerequisites<a class="headerlink" href="#prerequisites_1" title="Permanent link">¶</a></h3>
+<p>For the <strong>Alarms</strong> tab to appear and function on the user interface:</p>
+<ol>
+<li><strong>Historical Metrics Enabled (<code>historicalMetricsEnabled</code>)</strong>: Metrics must be enabled on the grid with the <code>telegraf.output</code> configuration parameter set to either <code>POSTGRES</code> or <code>BOTH</code>. Because alarm rules evaluate against recorded metrics, the Alarms tab is conditionally displayed on the Grid interface only when <code>historicalMetricsEnabled</code> is true on reporting nodes.</li>
+<li><strong>Read Access for Viewing</strong>: Viewing configured alarms, their live evaluation states, and current metric values requires the <em>View all nodes in Grid</em> permission (<code>grid/read</code> or <code>nodes/read</code>), which is available to <code>superuser</code>, <code>analyst</code>, <code>limited-analyst</code>, <code>auditor</code>, and <code>limited-auditor</code> roles.</li>
+<li><strong>Write Access for Managing</strong>: Creating, updating, or deleting alarm definitions modifies the system configuration and requires the <code>superuser</code> role (<em>Modify and synchronize Grid config</em> / <code>config/write</code>). Non-administrative users view the Alarms table in read-only mode without action buttons.</li>
+</ol>
+<h3 id="community-edition-vs-pro-edition">Community Edition vs Pro Edition<a class="headerlink" href="#community-edition-vs-pro-edition" title="Permanent link">¶</a></h3>
+<p>While both Security Onion Community Edition and Security Onion Pro include the core metric evaluation engine and in-console visual alerting, Security Onion Pro unlocks integration with the platform's native multi-channel notification subsystem:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Community Edition</th>
+<th>Pro Edition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alarm Rule Management</strong></td>
+<td>Full access to create, edit, enable/disable, and delete alarm rules</td>
+<td>Full access to create, edit, enable/disable, and delete alarm rules</td>
+</tr>
+<tr>
+<td><strong>Grid Tab Alarm Exclamation Icon</strong></td>
+<td>Displayed on the <strong>Alarms</strong> tab header (<code>fa-exclamation</code>) when one or more alarms are active</td>
+<td>Displayed on the <strong>Alarms</strong> tab header (<code>fa-exclamation</code>) when one or more alarms are active</td>
+</tr>
+<tr>
+<td><strong>Grid Attention / Unhealthy State</strong></td>
+<td>Active alarms flag the grid as unhealthy (<code>isGridUnhealthy</code>), triggering global status attention</td>
+<td>Active alarms flag the grid as unhealthy (<code>isGridUnhealthy</code>), triggering global status attention</td>
+</tr>
+<tr>
+<td><strong>Live State Table &amp; Chips</strong></td>
+<td>Status column shows red error chip (<code>fa-triangle-exclamation</code>), current breached value (possibly rounded), and target node</td>
+<td>Status column shows red error chip (<code>fa-triangle-exclamation</code>), current breached value (possibly rounded), and target node</td>
+</tr>
+<tr>
+<td><strong>Live Real-Time Updates</strong></td>
+<td>Alarm state transitions and deletions update live in open browser sessions without requiring a page refresh</td>
+<td>Alarm state transitions and deletions update live in open browser sessions without requiring a page refresh</td>
+</tr>
+<tr>
+<td><strong>In-App SOC Notification Bell</strong></td>
+<td>Not available</td>
+<td>Real-time pop-up notifications under the SOC top-bar bell panel (<code>🔴 &lt;Alarm Name&gt;</code>) with direct pivot link to the affected node's Metrics view</td>
+</tr>
+<tr>
+<td><strong>External Destination Routing</strong></td>
+<td>Not available</td>
+<td>Deliver alarms to external channels: Email (SMTP), Slack webhooks, Matrix Hookshot, and generic HTTP REST webhooks</td>
+</tr>
+<tr>
+<td><strong>Targeted User Recipients</strong></td>
+<td>Not available</td>
+<td>Target alarms to specific SOC user accounts rather than global broadcasts</td>
+</tr>
+<tr>
+<td><strong>Alarm Cleared Notifications</strong></td>
+<td>Not available</td>
+<td>Configurable <code>clearedSeverity</code> dispatches resolution notifications (<code>🟢 &lt;Alarm Name&gt;</code>) when metrics return to normal</td>
+</tr>
+<tr>
+<td><strong>Table Destination Columns</strong></td>
+<td>Hidden from the Alarms table</td>
+<td>Displays configured destination chips and cleared severity levels</td>
+</tr>
+</tbody>
+</table>
+<h3 id="managing-alarms">Managing Alarms<a class="headerlink" href="#managing-alarms" title="Permanent link">¶</a></h3>
+<p>Administrative users (<code>superuser</code>) can create, modify, and delete alarms directly from the <strong>Alarms</strong> tab on the Grid interface.</p>
+<h4 id="adding-an-alarm">Adding an Alarm<a class="headerlink" href="#adding-an-alarm" title="Permanent link">¶</a></h4>
+<p>To create a new alarm:</p>
+<ol>
+<li>In SOC, navigate to <strong>Grid</strong> and select the <strong>Alarms</strong> tab.</li>
+<li>Click the <strong>+</strong> (Add Alarm) button on the top toolbar (visible only to administrators).</li>
+<li>Fill out the alarm configuration form:</li>
+<li><strong>Name</strong>: A descriptive name for the alarm (e.g., <code>High Management CPU Usage</code> or <code>Critical Disk Space Watermark</code>). Maximum 100 characters.</li>
+<li><strong>Enabled</strong>: Toggle to activate or deactivate rule evaluation immediately.</li>
+<li><strong>Scope / Target Node</strong>: Select a specific grid node from the dropdown to monitor an individual host, or choose <strong>All Nodes</strong> to apply the rule across every node in the grid.</li>
+<li><strong>Metric</strong>: Select the metric to evaluate from the supported metric catalog.</li>
+<li><strong>Metric Key</strong>: If the chosen metric supports multiple sub-keys (for example, <code>load</code> has <code>load1</code>, <code>load5</code>, and <code>load15</code>; <code>disk</code> has <code>disk_used_root</code> and <code>disk_used_nsm</code>), select the specific sub-key to compare against.</li>
+<li><strong>Operator</strong>: Choose the comparison operator:<ul>
+<li>Numeric: <code>&gt;</code> (greater than), <code>&gt;=</code> (greater than or equal), <code>&lt;</code> (less than), <code>&lt;=</code> (less than or equal), <code>==</code> (equal), <code>!=</code> (not equal).</li>
+<li>String: <code>==</code> (equal), <code>!=</code> (not equal), <code>contains</code> (substring match).</li>
+<li>Boolean: <code>==</code> (is), <code>!=</code> (is not).</li>
+</ul>
+</li>
+<li><strong>Threshold</strong>: Enter or select the threshold value that defines a breach. The field automatically adapts its input style and unit guidance based on the selected metric type.</li>
+<li><strong>Duration (Seconds)</strong>: The duration in seconds that the condition must persist uninterrupted before the alarm transitions to an active state and dispatches notifications. Defaults to <code>120</code> seconds (2 minutes). Set to <code>0</code> for instantaneous triggering upon the first evaluation breach.</li>
+<li><strong>Severity</strong>: The severity level assigned when the alarm breaches: <code>critical</code>, <code>high</code>, <code>medium</code>, <code>low</code>, or <code>info</code>.</li>
+<li><strong>Cleared Severity</strong> <em>(Pro only)</em>: The severity level for alarm resolution notifications when the metric recovers to normal. Select <code>none</code> (default) to suppress cleared notifications, or choose <code>info</code>, <code>low</code>, <code>medium</code>, <code>high</code>, or <code>critical</code>.</li>
+<li><strong>Destinations</strong> <em>(Pro only)</em>: Multi-select dropdown of configured notification channels from <strong>Administration</strong> -&gt; <strong>Notifications</strong> (such as the SOC Bell, Slack webhooks, email channels, or HTTP webhooks). If left empty, system notification routing is applied.</li>
+<li><strong>Recipients</strong> <em>(Pro only)</em>: Multi-select dropdown of specific SOC user accounts to target with this alarm.</li>
+<li><strong>Note</strong>: Optional user note or remediation instructions (up to 1,000 characters). This text is included in the notification summary to guide responding analysts.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<h4 id="updating-an-alarm">Updating an Alarm<a class="headerlink" href="#updating-an-alarm" title="Permanent link">¶</a></h4>
+<p>To modify an existing alarm:</p>
+<ol>
+<li>Navigate to <strong>Grid</strong> -&gt; <strong>Alarms</strong>.</li>
+<li>Locate the alarm in the table and click the <strong>Pencil</strong> (Edit) icon in the <strong>Actions</strong> column.</li>
+<li>Modify any of the alarm parameters in the dialog.</li>
+<li>Click <strong>Save</strong>. The updated rule is stored in system configuration and takes effect on the next background evaluation pass.</li>
+</ol>
+<p>Saving an alarm resets its state, even if nothing changed. If the alarm is still over its threshold, it fires and notifies again on the next evaluation. If it was active, the save clears it without sending a cleared notification.</p>
+<h4 id="removing-an-alarm">Removing an Alarm<a class="headerlink" href="#removing-an-alarm" title="Permanent link">¶</a></h4>
+<p>To delete an alarm:</p>
+<ol>
+<li>Navigate to <strong>Grid</strong> -&gt; <strong>Alarms</strong>.</li>
+<li>Click the <strong>Trash</strong> (Delete) icon in the <strong>Actions</strong> column for the alarm you wish to remove.</li>
+<li>In the confirmation dialog, confirm the deletion.</li>
+<li>Deleting an alarm removes the definition from configuration, purges any tracked live evaluation states, and updates all open operator browser sessions immediately without requiring a page refresh.</li>
+</ol>
+<h3 id="adding-recommended-alarms">Adding Recommended Alarms<a class="headerlink" href="#adding-recommended-alarms" title="Permanent link">¶</a></h3>
+<p>Security Onion includes a set of recommended alarms for common grid conditions. To add them:</p>
+<ol>
+<li>Click <strong>Add Recommended Alarms</strong>. The button appears in the empty <strong>Alarms</strong> tab, and in the Grid page's <strong>Options</strong> dialog (the gear icon).</li>
+<li>Select the recommended alarms you want to add.</li>
+<li>Click <strong>Add</strong>.</li>
+</ol>
+<p>Added recommended alarms are ordinary alarms. You can edit or delete them like any other alarm.</p>
+<h3 id="metric-types-and-threshold-behaviors">Metric Types and Threshold Behaviors<a class="headerlink" href="#metric-types-and-threshold-behaviors" title="Permanent link">¶</a></h3>
+<p>The Alarms evaluator supports three distinct metric data types. The threshold input field and comparison behavior adjust according to the data type of the chosen metric:</p>
+<h4 id="1-numeric-metrics-numeric">1. Numeric Metrics (<code>numeric</code>)<a class="headerlink" href="#1-numeric-metrics-numeric" title="Permanent link">¶</a></h4>
+<p>Numeric metrics evaluate quantitative hardware, network, and pipeline measurements:</p>
+<ul>
+<li><strong>Supported Metrics</strong>:</li>
+<li><code>cpu</code>: CPU usage percentage</li>
+<li><code>memory</code>: RAM usage percentage</li>
+<li><code>load</code>: 1m, 5m, and 15m load averages</li>
+<li><code>swap</code>: Swap space usage percentage</li>
+<li><code>io_wait</code>: CPU I/O wait percentage</li>
+<li><code>disk</code>: Root (<code>/</code>) and NSM (<code>/nsm</code>) partition usage percentage</li>
+<li><code>system_uptime</code>: Operating system uptime in seconds</li>
+<li><code>elasticsearch_size</code>: Elasticsearch storage size in GB</li>
+<li><code>influxdb_size</code>: InfluxDB storage size in GB</li>
+<li><code>redis_queue</code>: Queued events in Redis</li>
+<li><code>pcap_retention</code>: Buffer retention in days</li>
+<li><code>eps</code>: Consumption and production EPS</li>
+<li><code>failed_events</code>: Pipeline event failure counts</li>
+<li><code>loss</code>: Packet drop rates reported by Suricata and Zeek</li>
+<li><code>capture_loss</code>: Packet capture loss percentage reported by Zeek</li>
+<li><code>net</code>: Management In/Out and Monitor In throughput in Mbps</li>
+<li><code>net_drops</code>: Monitoring interface drops in packets per second</li>
+<li><code>container_cpu</code>: Container CPU usage percentage</li>
+<li><code>container_mem</code>: Container memory usage percentage</li>
+<li><code>container_net_in</code>: Container inbound network throughput in bits</li>
+<li><code>container_uptime</code>: Container running uptime in seconds</li>
+<li><code>suri_rules_loaded</code>: Suricata rules successfully loaded</li>
+<li><code>suri_rules_failed</code>: Suricata rules failed to load</li>
+<li><code>highstate_age</code>: Salt highstate execution age in seconds</li>
+<li><strong>Available Operators</strong>:</li>
+<li><code>&gt;</code>: Greater than</li>
+<li><code>&gt;=</code>: Greater than or equal to</li>
+<li><code>&lt;</code>: Less than</li>
+<li><code>&lt;=</code>: Less than or equal to</li>
+<li><code>==</code>: Equal to</li>
+<li><code>!=</code>: Not equal to</li>
+<li><strong>Threshold Input &amp; Validation</strong>: A numeric text field. The UI displays persistent unit hints corresponding to the metric (<code>%</code>, <code>Seconds</code>, <code>Days</code>, <code>GB</code>, <code>Mbps</code>, <code>Bits</code>, <code>packets/s</code>). Both integers and floating-point decimal numbers (e.g., <code>80</code>, <code>95.5</code>) are valid. Non-numeric text is rejected. Monitor drops (<code>net_drops</code>) thresholds are in packets per second.</li>
+</ul>
+<h4 id="2-boolean-metrics-bool">2. Boolean Metrics (<code>bool</code>)<a class="headerlink" href="#2-boolean-metrics-bool" title="Permanent link">¶</a></h4>
+<p>Boolean metrics evaluate binary operational states and feature toggles:</p>
+<ul>
+<li><strong>Supported Metrics</strong>:</li>
+<li><code>os_needs_restart</code>: Indicates whether OS/kernel updates require a reboot</li>
+<li><code>gmd_enabled</code>: Grid Member Detection state</li>
+<li><code>lks_enabled</code>: Live Kernel Status state</li>
+<li><code>fps_enabled</code>: File Performance State</li>
+<li><strong>Available Operators</strong>:</li>
+<li><code>==</code>: Is (equal)</li>
+<li><code>!=</code>: Is not (not equal)</li>
+<li><strong>Threshold Input &amp; Validation</strong>: Rendered as a select dropdown with options <code>true</code> and <code>false</code>. The backend also accepts <code>1</code> and <code>0</code> and stores them as <code>true</code> and <code>false</code>. Freeform strings or numbers other than <code>0</code> and <code>1</code> are rejected.</li>
+<li><strong>Operator Validation</strong>: Only <code>==</code> and <code>!=</code> are accepted for boolean metrics. An existing alarm that uses another operator can't be saved until its operator is changed to <code>==</code> or <code>!=</code>, though it can still be deleted.</li>
+</ul>
+<h4 id="3-string-metrics-string">3. String Metrics (<code>string</code>)<a class="headerlink" href="#3-string-metrics-string" title="Permanent link">¶</a></h4>
+<p>String metrics evaluate categorical health statuses and text states:</p>
+<ul>
+<li><strong>Supported Metrics</strong>:</li>
+<li><code>node_status</code>: Overall node health (<code>OK</code>, <code>Fault</code>, <code>Pending</code>, <code>Restart</code>)</li>
+<li><code>connection_status</code>: Node network connectivity state</li>
+<li><code>raid_status</code>: Hardware RAID array health</li>
+<li><code>process_status</code>: Core process running state</li>
+<li><code>eventstore_status</code>: Elasticsearch cluster health (<code>green</code>, <code>yellow</code>, <code>red</code>)</li>
+<li><code>suri_rules_status</code>: Suricata rule engine status</li>
+<li><code>suri_rules_reload_time</code>: Suricata rule reload timestamp</li>
+<li><strong>Available Operators</strong>:</li>
+<li><code>==</code>: Exact string match</li>
+<li><code>!=</code>: Does not match</li>
+<li><code>contains</code>: Substring search</li>
+<li><strong>Threshold Input &amp; Validation</strong>: A text input field. Comparisons are performed case-insensitively, allowing values like <code>fault</code>, <code>FAULT</code>, or <code>degraded</code> to match reliably.</li>
+</ul>
+<h4 id="nodes-that-dont-report-a-metric">Nodes That Don't Report a Metric<a class="headerlink" href="#nodes-that-dont-report-a-metric" title="Permanent link">¶</a></h4>
+<p>Not every node reports every metric. For example, a manager doesn't report PCAP retention, packet loss, or monitor traffic. An alarm isn't evaluated on a node that hasn't reported the alarm's metric since SOC started, so an alarm that applies to all nodes only fires on the nodes that report its metric.</p>
+<ul>
+<li><code>node_status</code>, <code>connection_status</code>, and <code>process_status</code> are always evaluated on every node.</li>
+<li>A node that stops reporting a metric keeps its last value, and alarms on that metric continue to evaluate against it.</li>
+<li>After SOC restarts, a node is evaluated again once it reports the metric.</li>
+<li>If an alarm was already active on a node that doesn't report its metric, it stays active until the alarm is edited and saved. Saving an alarm resets its state (see <a href="#updating-an-alarm">Updating an Alarm</a>).</li>
+</ul>
+<h3 id="additional-pro-destination-fields">Additional Pro Destination Fields<a class="headerlink" href="#additional-pro-destination-fields" title="Permanent link">¶</a></h3>
+<p>When a Security Onion Pro license is active (<code>FEAT_NTF</code>), the Alarms Manager enables advanced routing controls both in the table overview and in the alarm editing dialog:</p>
+<ol>
+<li><strong>Cleared Severity (<code>clearedSeverity</code>)</strong>:</li>
+<li>By default, set to <code>none</code>, which silences recovery events.</li>
+<li>When set to a severity level (<code>info</code>, <code>low</code>, <code>medium</code>, <code>high</code>, or <code>critical</code>), the system automatically issues a resolution notification (prefixed with <code>🟢</code>) when an active alarm condition returns below threshold.</li>
+<li>The cleared notification includes the total duration that the alarm remained active and the recovery metric value.</li>
+<li><strong>Destinations (<code>destinations</code>)</strong>:</li>
+<li>A multi-select autocomplete field populated with all destination channels defined under <strong>Administration</strong> -&gt; <strong>Notifications</strong>.</li>
+<li>Allows routing high-priority infrastructure alarms to dedicated channels (e.g., an on-call Slack channel, PagerDuty webhook, or email distribution list) while keeping low-priority notices confined to the in-app SOC Bell panel.</li>
+<li>If left empty, alarms fall back to system default notification routing.</li>
+<li><strong>Recipients (<code>recipients</code>)</strong>:</li>
+<li>A multi-select autocomplete field containing registered SOC user accounts.</li>
+<li>When configured, notifications are targeted specifically to the chosen users rather than broadcasting to all operators.</li>
+</ol>
+<h2 id="other-grid-pages">Other Grid Pages<a class="headerlink" href="#other-grid-pages" title="Permanent link">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can manage Grid members and Grid configuration in the <a href="../administration/">Administration</a> section.</p>
+</div>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<footer class="md-footer">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: PCAP" class="md-footer__link md-footer__link--prev" href="../pcap/">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Previous
+              </span>
+<div class="md-ellipsis">
+                PCAP
+              </div>
+</div>
+</a>
+<a aria-label="Next: Downloads" class="md-footer__link md-footer__link--next" href="../downloads/">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Next
+              </span>
+<div class="md-ellipsis">
+                Downloads
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Security Onion Solutions, LLC
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/Security-Onion-Solutions" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+<a class="md-social__link" href="https://twitter.com/securityonion" rel="noopener" target="_blank" title="twitter.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"></path></svg>
+</a>
+<a class="md-social__link" href="https://securityonion.com/youtube" rel="noopener" target="_blank" title="securityonion.com">
+<svg viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../_static/theme_overrides.js"></script>
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

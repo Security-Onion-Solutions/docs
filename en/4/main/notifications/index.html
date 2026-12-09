@@ -1,0 +1,3339 @@
+<!DOCTYPE html>
+
+<html class="no-js" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://security-onion-solutions.github.io/docs/notifications/" rel="canonical"/>
+<link href="../stig/" rel="prev"/>
+<link href="../elastalert-notifications/" rel="next"/>
+<link href="../images/logo/favicon.ico" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>Notifications - Security Onion Documentation</title>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../_static/theme_overrides.css" rel="stylesheet"/>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style><link href="../securityonion-docs.pdf" rel="alternate" title="PDF" type="application/pdf"/></head>
+<body data-md-color-accent="blue" data-md-color-primary="indigo" data-md-color-scheme="slate" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#notifications">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="Security Onion Documentation" class="md-header__button md-logo" data-md-component="logo" href=".." title="Security Onion Documentation">
+<img alt="logo" src="../images/logo/so-logo.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            Security Onion Documentation
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Notifications
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="blue" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="slate" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="blue" data-md-color-media="" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+<div class="md-search__suggest" data-md-component="search-suggest"></div>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<a class="md-header-nav__button md-icon" href="../securityonion-docs.pdf" title="PDF">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M128,0c-17.6,0-32,14.4-32,32v448c0,17.6,14.4,32,32,32h320c17.6,0,32-14.4,32-32V128L352,0H128z" fill="#E2E5E7"></path>
+<path d="m384 128h96l-128-128v96c0 17.6 14.4 32 32 32z" fill="#B0B7BD"></path>
+<polygon fill="#CAD1D8" points="480 224 384 128 480 128"></polygon>
+<path d="M416,416c0,8.8-7.2,16-16,16H48c-8.8,0-16-7.2-16-16V256c0-8.8,7.2-16,16-16h352c8.8,0,16,7.2,16,16  V416z" fill="#F15642"></path>
+<g fill="#fff">
+<path d="m101.74 303.15c0-4.224 3.328-8.832 8.688-8.832h29.552c16.64 0 31.616 11.136 31.616 32.48 0 20.224-14.976 31.488-31.616 31.488h-21.36v16.896c0 5.632-3.584 8.816-8.192 8.816-4.224 0-8.688-3.184-8.688-8.816v-72.032zm16.88 7.28v31.872h21.36c8.576 0 15.36-7.568 15.36-15.504 0-8.944-6.784-16.368-15.36-16.368h-21.36z"></path>
+<path d="m196.66 384c-4.224 0-8.832-2.304-8.832-7.92v-72.672c0-4.592 4.608-7.936 8.832-7.936h29.296c58.464 0 57.184 88.528 1.152 88.528h-30.448zm8.064-72.912v57.312h21.232c34.544 0 36.08-57.312 0-57.312h-21.232z"></path>
+<path d="m303.87 312.11v20.336h32.624c4.608 0 9.216 4.608 9.216 9.072 0 4.224-4.608 7.68-9.216 7.68h-32.624v26.864c0 4.48-3.184 7.92-7.664 7.92-5.632 0-9.072-3.44-9.072-7.92v-72.672c0-4.592 3.456-7.936 9.072-7.936h44.912c5.632 0 8.96 3.344 8.96 7.936 0 4.096-3.328 8.704-8.96 8.704h-37.248v0.016z"></path>
+</g>
+<path d="m400 432h-304v16h304c8.8 0 16-7.2 16-16v-16c0 8.8-7.2 16-16 16z" fill="#CAD1D8"></path>
+</svg>
+</a></nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="Security Onion Documentation" class="md-nav__button md-logo" data-md-component="logo" href=".." title="Security Onion Documentation">
+<img alt="logo" src="../images/logo/so-logo.png"/>
+</a>
+    Security Onion Documentation
+  </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="..">
+<span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../introduction/">
+<span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../license/">
+<span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../first-time-users/">
+<span class="md-ellipsis">
+    
+  
+    First Time Users
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../getting-started/">
+<span class="md-ellipsis">
+    
+  
+    Getting Started Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../best-practices/">
+<span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../use-cases/">
+<span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../architecture/">
+<span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hardware/">
+<span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../download/">
+<span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../vmware/">
+<span class="md-ellipsis">
+    
+  
+    VMware
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../virtualbox/">
+<span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../proxmox/">
+<span class="md-ellipsis">
+    
+  
+    Proxmox
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../trouble-booting/">
+<span class="md-ellipsis">
+    
+  
+    Trouble Booting
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../airgap/">
+<span class="md-ellipsis">
+    
+  
+    Airgap
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../installation/">
+<span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cloud-amazon/">
+<span class="md-ellipsis">
+    
+  
+    Amazon Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cloud-azure/">
+<span class="md-ellipsis">
+    
+  
+    Azure Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cloud-google/">
+<span class="md-ellipsis">
+    
+  
+    Google Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../configuration/">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../post-installation/">
+<span class="md-ellipsis">
+    
+  
+    Post Installation
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Console
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Onion Console
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-console/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Console Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../alerts/">
+<span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../dashboards/">
+<span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hunt/">
+<span class="md-ellipsis">
+    
+  
+    Hunt
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cases/">
+<span class="md-ellipsis">
+    
+  
+    Cases
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../detections/">
+<span class="md-ellipsis">
+    
+  
+    Detections
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../pcap/">
+<span class="md-ellipsis">
+    
+  
+    PCAP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../grid/">
+<span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../downloads/">
+<span class="md-ellipsis">
+    
+  
+    Downloads
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../administration/">
+<span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../kibana/">
+<span class="md-ellipsis">
+    
+  
+    Kibana
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastic-fleet/">
+<span class="md-ellipsis">
+    
+  
+    Elastic Fleet
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../osquery-manager/">
+<span class="md-ellipsis">
+    
+  
+    Osquery Manager
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../influxdb/">
+<span class="md-ellipsis">
+    
+  
+    InfluxDB
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../postgresql/">
+<span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cyberchef/">
+<span class="md-ellipsis">
+    
+  
+    CyberChef
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../attack-navigator/">
+<span class="md-ellipsis">
+    
+  
+    Attack Navigator
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Desktop
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Onion Desktop
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-desktop/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Desktop Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../chromium/">
+<span class="md-ellipsis">
+    
+  
+    Chromium
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../networkminer/">
+<span class="md-ellipsis">
+    
+  
+    NetworkMiner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-crates/">
+<span class="md-ellipsis">
+    
+  
+    SO-CRATES
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../wireshark/">
+<span class="md-ellipsis">
+    
+  
+    Wireshark
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Network Visibility
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Network Visibility
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../network-visibility/">
+<span class="md-ellipsis">
+    
+  
+    Network Visibility Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../af-packet/">
+<span class="md-ellipsis">
+    
+  
+    AF-PACKET
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../bpf/">
+<span class="md-ellipsis">
+    
+  
+    BPF
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../full-packet-capture/">
+<span class="md-ellipsis">
+    
+  
+    Full Packet Capture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../suricata/">
+<span class="md-ellipsis">
+    
+  
+    Suricata
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../zeek/">
+<span class="md-ellipsis">
+    
+  
+    Zeek
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../strelka/">
+<span class="md-ellipsis">
+    
+  
+    Strelka
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../idh/">
+<span class="md-ellipsis">
+    
+  
+    IDH
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Additional Network Visibility
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Additional Network Visibility
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../additional-network-visibility/">
+<span class="md-ellipsis">
+    
+  
+    Additional Network Visibility Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../netflow/">
+<span class="md-ellipsis">
+    
+  
+    NetFlow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cef/">
+<span class="md-ellipsis">
+    
+  
+    CEF
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../iptables/">
+<span class="md-ellipsis">
+    
+  
+    iptables
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../unifi/">
+<span class="md-ellipsis">
+    
+  
+    UniFi
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../pfsense/">
+<span class="md-ellipsis">
+    
+  
+    pfSense
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../opnsense/">
+<span class="md-ellipsis">
+    
+  
+    OPNsense
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_10" type="checkbox"/>
+<label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Host Visibility
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_10_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_10">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Host Visibility
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../host-visibility/">
+<span class="md-ellipsis">
+    
+  
+    Host Visibility Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastic-agent/">
+<span class="md-ellipsis">
+    
+  
+    Elastic Agent
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../syslog/">
+<span class="md-ellipsis">
+    
+  
+    Syslog
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sysmon/">
+<span class="md-ellipsis">
+    
+  
+    Sysmon
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../third-party-integrations/">
+<span class="md-ellipsis">
+    
+  
+    Third Party Integrations
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_12_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_12">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Rules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rules/">
+<span class="md-ellipsis">
+    
+  
+    Rules Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../nids/">
+<span class="md-ellipsis">
+    
+  
+    NIDS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sigma/">
+<span class="md-ellipsis">
+    
+  
+    Sigma
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../sigma-logsource-coverage/">
+<span class="md-ellipsis">
+    
+  
+    Sigma Logsource Coverage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../yara/">
+<span class="md-ellipsis">
+    
+  
+    YARA
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_13" type="checkbox"/>
+<label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Logs
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_13_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_13">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Logs
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../logs/">
+<span class="md-ellipsis">
+    
+  
+    Logs Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ingest/">
+<span class="md-ellipsis">
+    
+  
+    Ingest
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../logstash/">
+<span class="md-ellipsis">
+    
+  
+    Logstash
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../redis/">
+<span class="md-ellipsis">
+    
+  
+    Redis
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elasticsearch/">
+<span class="md-ellipsis">
+    
+  
+    Elasticsearch
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastalert/">
+<span class="md-ellipsis">
+    
+  
+    ElastAlert
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../data-fields/">
+<span class="md-ellipsis">
+    
+  
+    Data Fields
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../alert-data-fields/">
+<span class="md-ellipsis">
+    
+  
+    Alert Data Fields
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastalert-fields/">
+<span class="md-ellipsis">
+    
+  
+    ElastAlert Fields
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../zeek-fields/">
+<span class="md-ellipsis">
+    
+  
+    Zeek Fields
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../community-id/">
+<span class="md-ellipsis">
+    
+  
+    Community ID
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-console-logs/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Console Logs
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_14" type="checkbox"/>
+<label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Updating
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_14_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_14">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Updating
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../updating/">
+<span class="md-ellipsis">
+    
+  
+    Updating Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../soup/">
+<span class="md-ellipsis">
+    
+  
+    soup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../eol/">
+<span class="md-ellipsis">
+    
+  
+    EOL
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_15" type="checkbox"/>
+<label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Accounts
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_15_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_15">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Accounts
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../accounts/">
+<span class="md-ellipsis">
+    
+  
+    Accounts Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adding-accounts/">
+<span class="md-ellipsis">
+    
+  
+    Adding Accounts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../disabling-accounts/">
+<span class="md-ellipsis">
+    
+  
+    Disabling Accounts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../listing-accounts/">
+<span class="md-ellipsis">
+    
+  
+    Listing Accounts
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../passwords/">
+<span class="md-ellipsis">
+    
+  
+    Passwords
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../mfa/">
+<span class="md-ellipsis">
+    
+  
+    MFA
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../rbac/">
+<span class="md-ellipsis">
+    
+  
+    RBAC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../kratos/">
+<span class="md-ellipsis">
+    
+  
+    Kratos
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../services/">
+<span class="md-ellipsis">
+    
+  
+    Services
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_17" type="checkbox"/>
+<label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Customizing
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_17_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_17">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Customizing
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../customizing/">
+<span class="md-ellipsis">
+    
+  
+    Customizing Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-console-customization/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Console Customization
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../nginx/">
+<span class="md-ellipsis">
+    
+  
+    nginx
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../proxy/">
+<span class="md-ellipsis">
+    
+  
+    Proxy
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../firewall/">
+<span class="md-ellipsis">
+    
+  
+    Firewall
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../email/">
+<span class="md-ellipsis">
+    
+  
+    Email
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ntp/">
+<span class="md-ellipsis">
+    
+  
+    NTP
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ssh/">
+<span class="md-ellipsis">
+    
+  
+    SSH
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hostname/">
+<span class="md-ellipsis">
+    
+  
+    Hostname
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ip-address/">
+<span class="md-ellipsis">
+    
+  
+    IP Address
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../dns/">
+<span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../url-base/">
+<span class="md-ellipsis">
+    
+  
+    URL Base
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_18" type="checkbox"/>
+<label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Tricks and Tips
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_18_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_18">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Tricks and Tips
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../tricks-and-tips/">
+<span class="md-ellipsis">
+    
+  
+    Tricks and Tips Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../backup/">
+<span class="md-ellipsis">
+    
+  
+    Backup
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../docker/">
+<span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../jupyter/">
+<span class="md-ellipsis">
+    
+  
+    Jupyter
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../kernels/">
+<span class="md-ellipsis">
+    
+  
+    Kernels
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../new-disk/">
+<span class="md-ellipsis">
+    
+  
+    New Disk
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../network-installation/">
+<span class="md-ellipsis">
+    
+  
+    Network Installation
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../pcaps/">
+<span class="md-ellipsis">
+    
+  
+    PCAPs
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../performance/">
+<span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../removing-a-node/">
+<span class="md-ellipsis">
+    
+  
+    Removing a Node
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../salt/">
+<span class="md-ellipsis">
+    
+  
+    Salt
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../syslog-output/">
+<span class="md-ellipsis">
+    
+  
+    Syslog Output
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../time-zones/">
+<span class="md-ellipsis">
+    
+  
+    Time Zones
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_19" type="checkbox"/>
+<label class="md-nav__link" for="__nav_19" id="__nav_19_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_19_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_19">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../utilities/">
+<span class="md-ellipsis">
+    
+  
+    Utilities Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../jq/">
+<span class="md-ellipsis">
+    
+  
+    jq
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-allow/">
+<span class="md-ellipsis">
+    
+  
+    so-allow
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-detections-overrides-import/">
+<span class="md-ellipsis">
+    
+  
+    so-detections-overrides-import
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-elastic-auth-password-reset/">
+<span class="md-ellipsis">
+    
+  
+    so-elastic-auth-password-reset
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-elasticsearch-query/">
+<span class="md-ellipsis">
+    
+  
+    so-elasticsearch-query
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-import-pcap/">
+<span class="md-ellipsis">
+    
+  
+    so-import-pcap
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-import-evtx/">
+<span class="md-ellipsis">
+    
+  
+    so-import-evtx
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-monitor-add/">
+<span class="md-ellipsis">
+    
+  
+    so-monitor-add
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-status/">
+<span class="md-ellipsis">
+    
+  
+    so-status
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-test/">
+<span class="md-ellipsis">
+    
+  
+    so-test
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../so-user/">
+<span class="md-ellipsis">
+    
+  
+    so-user
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_20" type="checkbox"/>
+<label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_20_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_20">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Help
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../help/">
+<span class="md-ellipsis">
+    
+  
+    Help Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../faq/">
+<span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../directory/">
+<span class="md-ellipsis">
+    
+  
+    Directory
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../community-support/">
+<span class="md-ellipsis">
+    
+  
+    Community Support
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../support/">
+<span class="md-ellipsis">
+    
+  
+    Support
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../help-wanted/">
+<span class="md-ellipsis">
+    
+  
+    Help Wanted
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_21" type="checkbox"/>
+<label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Pro
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_21_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_21">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Onion Pro
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-pro/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion Pro Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../oidc/">
+<span class="md-ellipsis">
+    
+  
+    OIDC
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../luks/">
+<span class="md-ellipsis">
+    
+  
+    LUKS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../fips/">
+<span class="md-ellipsis">
+    
+  
+    FIPS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../stig/">
+<span class="md-ellipsis">
+    
+  
+    STIG
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#overview-notifications-vs-elastalert-2-notifications">
+<span class="md-ellipsis">
+      
+        Overview: Notifications vs ElastAlert 2 Notifications
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#using-the-built-in-soc-notification-popup">
+<span class="md-ellipsis">
+      
+        Using the Built-In SOC Notification Popup
+      
+    </span>
+</a>
+<nav aria-label="Using the Built-In SOC Notification Popup" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#notification-bell-and-unread-badge">
+<span class="md-ellipsis">
+      
+        Notification Bell and Unread Badge
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#viewing-and-expanding-notifications">
+<span class="md-ellipsis">
+      
+        Viewing and Expanding Notifications
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#notification-actions">
+<span class="md-ellipsis">
+      
+        Notification Actions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#options-menu">
+<span class="md-ellipsis">
+      
+        Options Menu
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#per-user-state-and-retention-pruning">
+<span class="md-ellipsis">
+      
+        Per-User State and Retention Pruning
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reading-notifications-with-onion-ai">
+<span class="md-ellipsis">
+      
+        Reading Notifications with Onion AI
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#accessing-the-notifications-administration-screen">
+<span class="md-ellipsis">
+      
+        Accessing the Notifications Administration Screen
+      
+    </span>
+</a>
+<nav aria-label="Accessing the Notifications Administration Screen" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#access-requirements">
+<span class="md-ellipsis">
+      
+        Access Requirements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-roles-and-notification-permissions">
+<span class="md-ellipsis">
+      
+        User Roles and Notification Permissions
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#severities-and-activation-schedules">
+<span class="md-ellipsis">
+      
+        Severities and Activation Schedules
+      
+    </span>
+</a>
+<nav aria-label="Severities and Activation Schedules" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#severities">
+<span class="md-ellipsis">
+      
+        Severities
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reusable-activation-schedules">
+<span class="md-ellipsis">
+      
+        Reusable Activation Schedules
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#when-destinations-are-utilized-in-a-notification-transmission">
+<span class="md-ellipsis">
+      
+        When Destinations are Utilized in a Notification Transmission
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#managing-notification-destinations">
+<span class="md-ellipsis">
+      
+        Managing Notification Destinations
+      
+    </span>
+</a>
+<nav aria-label="Managing Notification Destinations" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#adding-a-destination">
+<span class="md-ellipsis">
+      
+        Adding a Destination
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#updating-a-destination">
+<span class="md-ellipsis">
+      
+        Updating a Destination
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#removing-a-destination">
+<span class="md-ellipsis">
+      
+        Removing a Destination
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sending-manual-and-test-notifications">
+<span class="md-ellipsis">
+      
+        Sending Manual and Test Notifications
+      
+    </span>
+</a>
+<nav aria-label="Sending Manual and Test Notifications" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sending-global-manual-notifications">
+<span class="md-ellipsis">
+      
+        Sending Global Manual Notifications
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sending-specific-destination-manual-test-notifications">
+<span class="md-ellipsis">
+      
+        Sending Specific Destination Manual / Test Notifications
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../elastalert-notifications/">
+<span class="md-ellipsis">
+    
+  
+    ElastAlert 2 Notifications
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../kafka/">
+<span class="md-ellipsis">
+    
+  
+    Kafka
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../connect-api/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion API
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../active-query-management/">
+<span class="md-ellipsis">
+    
+  
+    Active Query Management
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../manager-of-managers/">
+<span class="md-ellipsis">
+    
+  
+    Manager of Managers
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../mcp-server/">
+<span class="md-ellipsis">
+    
+  
+    MCP Server
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security-onion-app-for-splunk/">
+<span class="md-ellipsis">
+    
+  
+    Security Onion App for Splunk
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../hypervisor/">
+<span class="md-ellipsis">
+    
+  
+    Hypervisor
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../reports/">
+<span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../onion-ai/">
+<span class="md-ellipsis">
+    
+  
+    Onion AI
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../local-llm/">
+<span class="md-ellipsis">
+    
+  
+    Local LLM Hosting
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../ai-metrics/">
+<span class="md-ellipsis">
+    
+  
+    AI Metrics
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../agent-studio/">
+<span class="md-ellipsis">
+    
+  
+    Agent Studio
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../agent-monitor/">
+<span class="md-ellipsis">
+    
+  
+    Agent Monitor
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../telemetry/">
+<span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../security/">
+<span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../software-bill-of-materials/">
+<span class="md-ellipsis">
+    
+  
+    Software Bill of Materials
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../release-notes/">
+<span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../appendix/">
+<span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../cheat-sheet/">
+<span class="md-ellipsis">
+    
+  
+    Cheat Sheet
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#overview-notifications-vs-elastalert-2-notifications">
+<span class="md-ellipsis">
+      
+        Overview: Notifications vs ElastAlert 2 Notifications
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#using-the-built-in-soc-notification-popup">
+<span class="md-ellipsis">
+      
+        Using the Built-In SOC Notification Popup
+      
+    </span>
+</a>
+<nav aria-label="Using the Built-In SOC Notification Popup" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#notification-bell-and-unread-badge">
+<span class="md-ellipsis">
+      
+        Notification Bell and Unread Badge
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#viewing-and-expanding-notifications">
+<span class="md-ellipsis">
+      
+        Viewing and Expanding Notifications
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#notification-actions">
+<span class="md-ellipsis">
+      
+        Notification Actions
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#options-menu">
+<span class="md-ellipsis">
+      
+        Options Menu
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#per-user-state-and-retention-pruning">
+<span class="md-ellipsis">
+      
+        Per-User State and Retention Pruning
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reading-notifications-with-onion-ai">
+<span class="md-ellipsis">
+      
+        Reading Notifications with Onion AI
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#accessing-the-notifications-administration-screen">
+<span class="md-ellipsis">
+      
+        Accessing the Notifications Administration Screen
+      
+    </span>
+</a>
+<nav aria-label="Accessing the Notifications Administration Screen" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#access-requirements">
+<span class="md-ellipsis">
+      
+        Access Requirements
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#user-roles-and-notification-permissions">
+<span class="md-ellipsis">
+      
+        User Roles and Notification Permissions
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#severities-and-activation-schedules">
+<span class="md-ellipsis">
+      
+        Severities and Activation Schedules
+      
+    </span>
+</a>
+<nav aria-label="Severities and Activation Schedules" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#severities">
+<span class="md-ellipsis">
+      
+        Severities
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#reusable-activation-schedules">
+<span class="md-ellipsis">
+      
+        Reusable Activation Schedules
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#when-destinations-are-utilized-in-a-notification-transmission">
+<span class="md-ellipsis">
+      
+        When Destinations are Utilized in a Notification Transmission
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#managing-notification-destinations">
+<span class="md-ellipsis">
+      
+        Managing Notification Destinations
+      
+    </span>
+</a>
+<nav aria-label="Managing Notification Destinations" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#adding-a-destination">
+<span class="md-ellipsis">
+      
+        Adding a Destination
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#updating-a-destination">
+<span class="md-ellipsis">
+      
+        Updating a Destination
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#removing-a-destination">
+<span class="md-ellipsis">
+      
+        Removing a Destination
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sending-manual-and-test-notifications">
+<span class="md-ellipsis">
+      
+        Sending Manual and Test Notifications
+      
+    </span>
+</a>
+<nav aria-label="Sending Manual and Test Notifications" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sending-global-manual-notifications">
+<span class="md-ellipsis">
+      
+        Sending Global Manual Notifications
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sending-specific-destination-manual-test-notifications">
+<span class="md-ellipsis">
+      
+        Sending Specific Destination Manual / Test Notifications
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<nav aria-label="Navigation" class="md-path">
+<ol class="md-path__list">
+<li class="md-path__item">
+<a class="md-path__link" href="..">
+<span class="md-ellipsis">
+    About
+  </span>
+</a>
+</li>
+<li class="md-path__item">
+<a class="md-path__link" href="../security-onion-pro/">
+<span class="md-ellipsis">
+    Security Onion Pro
+  </span>
+</a>
+</li>
+</ol>
+</nav>
+<article class="md-content__inner md-typeset">
+<h1 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an enterprise-level feature of Security Onion. Contact Security Onion Solutions, LLC via our website at <a href="https://securityonion.com/pro">https://securityonion.com/pro</a> for more information about purchasing a Security Onion Pro license to enable this feature.</p>
+</div>
+<p>Security Onion Pro includes a centralized, multi-channel notification engine built natively into the Security Onion Console (SOC) backend. This system provides a unified framework for dispatching notifications across multiple communication platforms, tracking in-app alerts, and controlling alert delivery through granular activation schedules and severity filters.</p>
+<h2 id="overview-notifications-vs-elastalert-2-notifications">Overview: Notifications vs ElastAlert 2 Notifications<a class="headerlink" href="#overview-notifications-vs-elastalert-2-notifications" title="Permanent link">¶</a></h2>
+<p>Security Onion provides two notification mechanisms that serve different roles across the platform:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>SOC Notifications (Native)</th>
+<th>ElastAlert 2 Notifications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>Native Go service built directly into <code>securityonion-soc</code></td>
+<td>Python service running the ElastAlert 2 daemon</td>
+</tr>
+<tr>
+<td><strong>Primary Scope</strong></td>
+<td>Grid infrastructure events, asynchronous operational jobs, and centralized alerting</td>
+<td><a href="../sigma/">Sigma</a> detection rules querying Elasticsearch</td>
+</tr>
+<tr>
+<td><strong>Supported Triggers</strong></td>
+<td>• <strong><a href="../grid/#alarms">Grid Alarms &amp; Metrics</a></strong>: Host status, CPU/memory threshold breaches, disk space watermarks<br/>• <strong>PCAP Jobs</strong>: Notification when packet capture extractions complete<br/>• <strong>Reports</strong>: Automated and on-demand PDF/CSV report delivery<br/>• <strong>Future Release</strong>: Detection alert notifications (Suricata, Strelka, and Sigma/Elastic detections will route directly through this module, eliminating ElastAlert 2)<br/>• <strong>Onion AI</strong>: AI assistant findings and suggested actions<br/>• <strong>Manual &amp; Ad-Hoc</strong>: Operator-initiated test and broadcast notifications</td>
+<td>• <a href="../sigma/">Sigma</a> detections tagged with <code>so.notification</code><br/>• Custom ElastAlert 2 rule files</td>
+</tr>
+<tr>
+<td><strong>In-App Delivery</strong></td>
+<td>Native SOC top-bar Notification Bell panel with per-user read/unread and dismissal tracking</td>
+<td>Not available (external alerters only)</td>
+</tr>
+<tr>
+<td><strong>Destinations</strong></td>
+<td>Centralized destination channels: In-App SOC Bell, Email (SMTP), Slack Webhook, Matrix Hookshot Webhook, and Generic HTTP Webhooks</td>
+<td>ElastAlert 2 alerter modules (configured via the Configuration screen)</td>
+</tr>
+<tr>
+<td><strong>Scheduling</strong></td>
+<td>Reusable Activation Schedules with timezone/DST awareness, recurrence rules, and blackout/holiday exclusions</td>
+<td>Cron-style execution rules defined per ElastAlert rule file</td>
+</tr>
+<tr>
+<td><strong>Management</strong></td>
+<td>Dedicated web UI under <strong>Administration</strong> -&gt; <strong>Notifications</strong> (<code>/#/notifications</code>)</td>
+<td>Key-value settings in <strong>Administration</strong> -&gt; <strong>Configuration</strong></td>
+</tr>
+</tbody>
+</table>
+<p>While ElastAlert 2 has historically handled outbound alerting for Sigma detections, the new Notifications module centralizes alerting across all Security Onion subsystems into a unified destination framework. In an upcoming releases, additional areas of Security Onion will utilize the new notifications module.</p>
+<p>For details on configuring legacy detection alerters with ElastAlert 2, refer to the <a href="../elastalert-notifications/">ElastAlert 2 Notifications</a> section.</p>
+<h2 id="using-the-built-in-soc-notification-popup">Using the Built-In SOC Notification Popup<a class="headerlink" href="#using-the-built-in-soc-notification-popup" title="Permanent link">¶</a></h2>
+<p>In addition to routing notifications to external channels like email or chat webhooks, Security Onion includes a built-in notification popup panel accessible directly from the top navigation bar in the Security Onion Console (SOC). This panel provides real-time in-app alerting with per-user tracking of read and dismissed states.</p>
+<h3 id="notification-bell-and-unread-badge">Notification Bell and Unread Badge<a class="headerlink" href="#notification-bell-and-unread-badge" title="Permanent link">¶</a></h3>
+<p>The notification icon is located in the upper-right corner of the SOC top navigation bar:</p>
+<ul>
+<li><strong>Unread Notifications</strong>: When you have one or more unread notifications, a red badge appears on the envelope icon, and the icon displays as a closed envelope (<code>fa-envelope</code>).</li>
+<li><strong>All Read</strong>: When all active notifications have been read, the red badge clears, and the icon displays as an open envelope (<code>fa-envelope-open</code>).</li>
+<li><strong>Opening the Popup</strong>: Click the envelope icon to toggle the notification popup panel. The panel header displays the total count of loaded notifications (e.g., <code>Notifications (5)</code>).</li>
+</ul>
+<h3 id="viewing-and-expanding-notifications">Viewing and Expanding Notifications<a class="headerlink" href="#viewing-and-expanding-notifications" title="Permanent link">¶</a></h3>
+<p>Notifications are displayed chronologically, with the newest alerts appearing first. When your permissions allow, you also see notifications targeted at other users. Each notification item includes:</p>
+<ul>
+<li><strong>Severity Badge</strong>: Color-coded text indicating the severity level (<code>CRITICAL</code>, <code>HIGH</code>, <code>MEDIUM</code>, <code>LOW</code>, or <code>INFO</code>).</li>
+<li><strong>Timestamp</strong>: Relative time since the alert was generated (e.g., "5 minutes ago", "2 hours ago").</li>
+<li><strong>Read / Unread Styling</strong>: Unread notifications are highlighted with a distinct background color and bold text, while read notifications appear in standard weight.</li>
+<li><strong>Title and Summary</strong>: Displays the headline and summary description of the event.</li>
+<li><strong>Expand / Collapse</strong>: Click anywhere on a notification item to expand or collapse it:</li>
+<li><strong>Summary</strong>: Full narrative description of the triggered event.</li>
+<li><strong>Contextual Fields</strong>: Displays key-value event attributes (e.g., node name, source IP, or metric details).</li>
+<li><strong>Deep Links</strong>: Pivot buttons allowing one-click navigation to relevant SOC views (such as Alerts, Hunt, Dashboards) or direct report downloads.</li>
+</ul>
+<h3 id="notification-actions">Notification Actions<a class="headerlink" href="#notification-actions" title="Permanent link">¶</a></h3>
+<p>Each notification card provides individual action controls:</p>
+<ul>
+<li><strong>Mark as Read / Mark as Unread</strong>: Click <strong>Mark as Read</strong> to acknowledge an alert and update your unread count badge. Once marked as read, you can click <strong>Mark as Unread</strong> if you wish to return it to the unread state.</li>
+<li><strong>Dismiss</strong>: Click <strong>Dismiss</strong> to remove the notification from your active notifications list. Dismissed alerts no longer count toward your unread total and are hidden from the default view.</li>
+<li><strong>Restore</strong>: If you are viewing dismissed notifications (see Options Menu below), click <strong>Restore</strong> to return a previously dismissed notification to your active notifications list.</li>
+<li><strong>User Activity Audit</strong>: Users with the <code>superuser</code> or <code>auditor</code> role (<code>notifications/read_all</code>) can hover over the info icon (<code>fa-info-circle</code>) to view an audit popover showing which users have read or dismissed the notification, along with timestamps for each user action.</li>
+</ul>
+<h3 id="options-menu">Options Menu<a class="headerlink" href="#options-menu" title="Permanent link">¶</a></h3>
+<p>Click the vertical ellipsis (<strong>...</strong>) icon in the upper-right corner of the notification card header to open the options menu:</p>
+<ul>
+<li><strong>Refresh</strong>: Manually re-queries the backend and updates the notification list and unread count.</li>
+<li><strong>Show Dismissed / Hide Dismissed</strong>: Toggles between displaying active notifications and previously dismissed notifications. When viewing dismissed notifications, items appear dimmed and include a <strong>Restore</strong> button.</li>
+<li><strong>Mark All as Read</strong>: Marks all loaded notifications as read for your account in a single action.</li>
+<li><strong>Dismiss All</strong>: Dismisses all active notifications for your account simultaneously.</li>
+</ul>
+<h3 id="per-user-state-and-retention-pruning">Per-User State and Retention Pruning<a class="headerlink" href="#per-user-state-and-retention-pruning" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Independent User States</strong>: Read and dismissed states are tracked per user. Under normal day-to-day operation, marking an alert as read or dismissing it only affects your personal view and does not immediately hide or clear the notification for other analysts.</li>
+<li>
+<p><strong>Retention Pruning Behavior and Global Impact</strong>: 
+  A background cleanup process runs daily to prune old dismissed notifications. If <strong>at least one user</strong> has dismissed a notification and that dismissal reaches the retention cutoff window (by default, 30 days, configurable via the <code>soc.config.server.modules.notification.dismissedPruneDays</code> setting), the parent notification record is permanently removed.</p>
+<p>Because the notification record is removed globally with cascading deletion of all associated user states, <strong>this pruning affects all users across the entire grid</strong>:
+- Even if another user has <strong>not dismissed</strong> the notification—or has <strong>not yet read</strong> it—the notification will be completely removed from their view once pruned.
+- All per-user read and dismissal audit tracking for that notification is permanently removed.
+- If your organization requires extended visibility across multiple shifts or audit retention, increase the retention window by configuring <code>dismissedPruneDays</code> in <a href="../administration/">Administration</a> -&gt; Configuration (<code>SOC &gt; config &gt; server &gt; modules &gt; notification &gt; dismissedPruneDays</code>).</p>
+</li>
+</ul>
+<h3 id="reading-notifications-with-onion-ai">Reading Notifications with Onion AI<a class="headerlink" href="#reading-notifications-with-onion-ai" title="Permanent link">¶</a></h3>
+<p><a href="../onion-ai/">Onion AI</a> can read your notifications with its <code>query_notifications</code> tool, for example to summarize what arrived overnight. It sees the notifications the bell shows you and marks none of them as read. Automations can't read notifications. When your permissions allow, it also sees notifications targeted at other users, labeled as sent to someone else.</p>
+<p>Onion AI limits the amount of data included in each notification response. To change these limits, go to <a href="../administration/">Administration</a> -&gt; Configuration, enable <strong>Show advanced settings</strong>, and edit the settings under <code>SOC &gt; config &gt; server &gt; modules &gt; assistant &gt; tools &gt; queryNotifications</code>.</p>
+<h2 id="accessing-the-notifications-administration-screen">Accessing the Notifications Administration Screen<a class="headerlink" href="#accessing-the-notifications-administration-screen" title="Permanent link">¶</a></h2>
+<p>The Notifications administration interface is located in the Security Onion Console at <strong>Administration</strong> -&gt; <strong>Notifications</strong> (<code>/#/notifications</code>).</p>
+<h3 id="access-requirements">Access Requirements<a class="headerlink" href="#access-requirements" title="Permanent link">¶</a></h3>
+<p>Access to the Notifications administration interface is restricted to users who satisfy the following requirements:</p>
+<ol>
+<li><strong>Active License</strong>: The grid must have an active Security Onion Pro license with the notifications feature enabled (<code>FEAT_NTF</code>).</li>
+<li><strong>Superuser Role</strong>: The user must be assigned the <code>superuser</code> role.</li>
+</ol>
+<p>Because notification destinations and activation schedules are persisted centrally in the Grid Pillar configuration store (<code>soc.config.server.modules.notification.destinations</code> and <code>soc.config.server.schedules</code>), managing them requires the <code>config/write</code> privilege (<em>Modify and synchronize Grid config</em>), which is held exclusively by superusers. Non-superuser roles cannot see the <strong>Notifications</strong> navigation item in the Administration menu and cannot modify destinations or schedules.</p>
+<h3 id="user-roles-and-notification-permissions">User Roles and Notification Permissions<a class="headerlink" href="#user-roles-and-notification-permissions" title="Permanent link">¶</a></h3>
+<p>Security Onion uses <a href="../rbac/">Role-Based Access Control (RBAC)</a> to govern notification interactions across different user personas:</p>
+<ul>
+<li><strong><code>superuser</code></strong>: Has full administrative control to add, edit, and remove destinations and schedules (<code>config/write</code>), send ad-hoc and test notifications (<code>notifications/write</code>), view notifications and user audit logs (<code>notifications/read</code>, <code>notifications/read_all</code>), and toggle read or dismissed states.</li>
+<li><strong><code>analyst</code> and <code>limited-analyst</code></strong>: Possess the <code>notifications/write</code> privilege, allowing them to dispatch ad-hoc manual notifications via the API or command line and manage their personal read/dismissed states in the SOC Bell panel. However, they cannot modify administrative destinations or schedules.</li>
+<li><strong><code>auditor</code> and <code>limited-auditor</code></strong>: Possess the <code>notifications/read</code> privilege, enabling them to view their personal notifications in the SOC Bell panel. Full auditors additionally possess <code>notifications/read_all</code>, enabling them to review audit history of which users viewed or dismissed specific notifications.</li>
+</ul>
+<p>Through <a href="../onion-ai/">Onion AI</a>, only administrators who can manage destinations can list them, without their settings. That list is sent to the configured model provider, so destination names shouldn't contain sensitive text. Other users can still ask Onion AI to send to a destination by its name, when their permissions allow.</p>
+<h2 id="severities-and-activation-schedules">Severities and Activation Schedules<a class="headerlink" href="#severities-and-activation-schedules" title="Permanent link">¶</a></h2>
+<p>Notifications utilize two primary filtering mechanisms to ensure that alerts reach the appropriate teams at the proper times: <strong>Severities</strong> and <strong>Activation Schedules</strong>.</p>
+<h3 id="severities">Severities<a class="headerlink" href="#severities" title="Permanent link">¶</a></h3>
+<p>Every notification generated in Security Onion is assigned one of five standardized severity levels:</p>
+<ul>
+<li><code>critical</code></li>
+<li><code>high</code></li>
+<li><code>medium</code></li>
+<li><code>low</code></li>
+<li><code>info</code></li>
+</ul>
+<p>Destinations can be configured to restrict incoming notifications to specific severity levels:</p>
+<ul>
+<li><strong>All Severities</strong>: If no severities are selected for a destination (the severities list is empty), the destination accepts notifications of all severity levels.</li>
+<li><strong>Filtered Severities</strong>: When one or more severities are selected (e.g., <code>high</code> and <code>critical</code>), the destination will only deliver notifications matching those specified severities. Any notification with a non-matching severity is automatically dropped for that destination during transmission.</li>
+</ul>
+<p>This allows organizations to direct low-priority informational messages (such as completed PCAP exports or daily reports) to internal channels or email distribution lists, while routing high and critical infrastructure alarms to real-time messaging channels or on-call webhooks.</p>
+<h3 id="reusable-activation-schedules">Reusable Activation Schedules<a class="headerlink" href="#reusable-activation-schedules" title="Permanent link">¶</a></h3>
+<p>Activation schedules define the time windows during which notification destinations are permitted to transmit alerts. Schedules are managed independently under the <strong>Activation Schedules</strong> tab and can be reused across any number of destinations.</p>
+<p>Key features of activation schedules include:</p>
+<ul>
+<li><strong>Recurrence Types</strong>:</li>
+<li><strong>Daily</strong>: Runs every day within specified time windows (e.g., <code>17:00</code> to <code>08:00</code> for overnight monitoring).</li>
+<li><strong>Weekly</strong>: Runs on selected days of the week (e.g., Monday through Friday, or Saturday and Sunday).</li>
+<li><strong>Monthly</strong>: Runs on specific days of the month (e.g., the 1st and 15th, or <code>-1</code> for the last day of the month) or ordinal weekdays (e.g., the 1st and 3rd Tuesday).</li>
+<li><strong>Annually</strong>: Runs on specific dates or ordinal occurrences in designated months (e.g., the fourth Thursday in November).</li>
+<li><strong>Time Windows &amp; All Day</strong>: Each definition within a schedule can span a specific time window (<code>HH:MM</code> in 24-hour notation, supporting overnight windows crossing midnight) or be set to <strong>All Day</strong> (24 hours).</li>
+<li><strong>Timezone Awareness</strong>: Each schedule specifies an IANA timezone identifier (e.g., <code>America/New_York</code>, <code>UTC</code>, <code>Europe/London</code>). The evaluation engine automatically accounts for local Daylight Saving Time (DST) shifts without manual adjustments.</li>
+<li><strong>Exception &amp; Blackout Schedules</strong>: A schedule can reference one or more <strong>Exception Schedules</strong> (e.g., company holidays or maintenance windows). If an excluded exception schedule is currently active, the parent schedule is suppressed and considered inactive. Circular references between schedules are proactively prevented using Directed Acyclic Graph (DAG) validation.</li>
+<li><strong>Multi-Schedule Assignment</strong>: A destination can be linked to multiple activation schedules. If multiple schedules are assigned, the destination operates under logical OR semantics: the destination is active if <strong>any</strong> of its assigned, enabled schedules is currently active.</li>
+<li><strong>Always Active Fallback</strong>: Destinations without any assigned schedules are considered <strong>Always Active</strong> and will deliver notifications at all times.</li>
+<li><strong>Bypassing Schedules</strong>: When sending manual or test notifications, administrators can optionally select <strong>Bypass Schedules</strong> to force immediate delivery regardless of active schedule windows.</li>
+</ul>
+<h2 id="when-destinations-are-utilized-in-a-notification-transmission">When Destinations are Utilized in a Notification Transmission<a class="headerlink" href="#when-destinations-are-utilized-in-a-notification-transmission" title="Permanent link">¶</a></h2>
+<p>When any Security Onion subsystem dispatches a notification—or an operator initiates a manual notification—the notification engine executes a sequential evaluation pipeline for each destination.</p>
+<p>A destination will receive and transmit the notification only when all of the following criteria are satisfied:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>+-------------------------------------------------------------+
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>|                Notification Dispatch Request                |
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>|           (Source: Grid Metric, PCAP, Report, Client)       |
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>+------------------------------+------------------------------+
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>                               |
+<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>                               v
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>               +-------------------------------+
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>               | 1. License &amp; Subsystem Active?| -----&gt; No: Abort dispatch
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>               +---------------+---------------+
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>                               | Yes
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>                               v
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>               +-------------------------------+
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>               | 2. Destination Targeted?      | -----&gt; No: Skip destination
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>               |    (Explicit ID or Broadcast) |
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>               +---------------+---------------+
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>                               | Yes
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>                               v
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>               +-------------------------------+
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a>               | 3. Destination Enabled?       | -----&gt; No: Skip destination
+<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a>               +---------------+---------------+
+<a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a>                               | Yes
+<a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a>                               v
+<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a>               +-------------------------------+
+<a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a>               | 4. Severity Matched?          | -----&gt; No: Skip destination
+<a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a>               |    (Matches list or All)      |
+<a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a>               +---------------+---------------+
+<a href="#__codelineno-0-27" id="__codelineno-0-27" name="__codelineno-0-27"></a>                               | Yes
+<a href="#__codelineno-0-28" id="__codelineno-0-28" name="__codelineno-0-28"></a>                               v
+<a href="#__codelineno-0-29" id="__codelineno-0-29" name="__codelineno-0-29"></a>               +-------------------------------+
+<a href="#__codelineno-0-30" id="__codelineno-0-30" name="__codelineno-0-30"></a>               | 5. Schedule Active or         | -----&gt; No: Skip destination
+<a href="#__codelineno-0-31" id="__codelineno-0-31" name="__codelineno-0-31"></a>               |    Bypass Schedules Enabled?  |
+<a href="#__codelineno-0-32" id="__codelineno-0-32" name="__codelineno-0-32"></a>               +---------------+---------------+
+<a href="#__codelineno-0-33" id="__codelineno-0-33" name="__codelineno-0-33"></a>                               | Yes
+<a href="#__codelineno-0-34" id="__codelineno-0-34" name="__codelineno-0-34"></a>                               v
+<a href="#__codelineno-0-35" id="__codelineno-0-35" name="__codelineno-0-35"></a>               +-------------------------------+
+<a href="#__codelineno-0-36" id="__codelineno-0-36" name="__codelineno-0-36"></a>               | 6. Recipient Targeting Check  |
+<a href="#__codelineno-0-37" id="__codelineno-0-37" name="__codelineno-0-37"></a>               |    (Evaluate skipIfRecipients)|
+<a href="#__codelineno-0-38" id="__codelineno-0-38" name="__codelineno-0-38"></a>               +---------------+---------------+
+<a href="#__codelineno-0-39" id="__codelineno-0-39" name="__codelineno-0-39"></a>                               | Passed
+<a href="#__codelineno-0-40" id="__codelineno-0-40" name="__codelineno-0-40"></a>                               v
+<a href="#__codelineno-0-41" id="__codelineno-0-41" name="__codelineno-0-41"></a>               +-------------------------------+
+<a href="#__codelineno-0-42" id="__codelineno-0-42" name="__codelineno-0-42"></a>               | 7. Adapt Payload Capabilities |
+<a href="#__codelineno-0-43" id="__codelineno-0-43" name="__codelineno-0-43"></a>               |    (Attachments, Deep-Links)  |
+<a href="#__codelineno-0-44" id="__codelineno-0-44" name="__codelineno-0-44"></a>               +---------------+---------------+
+<a href="#__codelineno-0-45" id="__codelineno-0-45" name="__codelineno-0-45"></a>                               |
+<a href="#__codelineno-0-46" id="__codelineno-0-46" name="__codelineno-0-46"></a>                               v
+<a href="#__codelineno-0-47" id="__codelineno-0-47" name="__codelineno-0-47"></a>               +-------------------------------+
+<a href="#__codelineno-0-48" id="__codelineno-0-48" name="__codelineno-0-48"></a>               | 8. Check Silence/Debounce     | -----&gt; Suppressed: Skip
+<a href="#__codelineno-0-49" id="__codelineno-0-49" name="__codelineno-0-49"></a>               +---------------+---------------+
+<a href="#__codelineno-0-50" id="__codelineno-0-50" name="__codelineno-0-50"></a>                               | Passed
+<a href="#__codelineno-0-51" id="__codelineno-0-51" name="__codelineno-0-51"></a>                               v
+<a href="#__codelineno-0-52" id="__codelineno-0-52" name="__codelineno-0-52"></a>               +-------------------------------+
+<a href="#__codelineno-0-53" id="__codelineno-0-53" name="__codelineno-0-53"></a>               | 9. Deliver via Channel Driver |
+<a href="#__codelineno-0-54" id="__codelineno-0-54" name="__codelineno-0-54"></a>               |    (SOC, SMTP, Slack, Webhook)|
+<a href="#__codelineno-0-55" id="__codelineno-0-55" name="__codelineno-0-55"></a>               +-------------------------------+
+</code></pre></div>
+<ol>
+<li><strong>Subsystem &amp; License Check</strong>: The grid must possess an active Security Onion Pro license, and the notification engine must be enabled. If unlicensed or disabled, dispatch is halted.</li>
+<li><strong>Destination Target Matching</strong>:
+   If an explicit destination ID is targeted (such as when testing a specific destination from the UI), only that destination is processed.
+   If no destination ID is provided (a global dispatch), all configured destinations in the system are evaluated.</li>
+<li><strong>Enabled Status</strong>: The destination must have its <code>enabled</code> toggle set to <code>true</code>. Disabled destinations are skipped.</li>
+<li><strong>Severity Evaluation</strong>: If the destination specifies a list of allowed severities, the notification's severity must match one of them (case-insensitive). If no severities are configured on the destination, all severities are accepted.</li>
+<li><strong>Schedule Evaluation</strong>:
+   If <code>Bypass Schedules</code> is set on the notification payload, schedule checks are skipped.
+   Otherwise, if the destination has one or more linked schedules, at least one enabled schedule must be active at the current moment (taking into account time of day, day of week, timezone, and exception blackout schedules). If none of the linked schedules are active, the destination is skipped.</li>
+<li>If no schedules are assigned to the destination, it is always active.</li>
+<li><strong>Recipient Targeting Evaluation</strong>:
+   When a notification targets specific users:
+     If the destination driver supports recipients (e.g., SOC Bell panel or SMTP) and <code>Enable Recipients</code> is active, the notification is routed to those specific users.
+     If the channel driver does not support recipients or recipient targeting is disabled:
+     If <code>Skip If Recipients</code> is enabled on the destination, the transmission to this destination is skipped.
+     If <code>Skip If Recipients</code> is disabled, the recipient filter is stripped for this destination, broadcasting the notification to the destination's default audience.</li>
+<li><strong>Capability Adaptation</strong>: Payload features are adjusted to match the channel driver's capabilities:
+   Attachments (such as generated PDF or CSV reports) are attached or linked based on driver support and configuration.
+   Deep links back to SOC dashboards or investigation views are adapted for channels supporting markdown or hypertext links.</li>
+<li><strong>Silencing &amp; Debouncing</strong>: If the caller supplied silencing parameters (<code>SilenceKey</code>, <code>SilenceDuration</code>, <code>ThresholdCount</code>), repeat triggers within the silence window are debounced to prevent alert floods.</li>
+<li><strong>Transmission</strong>: The prepared payload is delivered to the channel driver for final transmission.</li>
+</ol>
+<h2 id="managing-notification-destinations">Managing Notification Destinations<a class="headerlink" href="#managing-notification-destinations" title="Permanent link">¶</a></h2>
+<p>The <strong>Destinations</strong> tab under <strong>Administration</strong> -&gt; <strong>Notifications</strong> displays all configured destination channels, their channel types, allowed severities, assigned activation schedules, active schedule status, and operational controls.</p>
+<h3 id="adding-a-destination">Adding a Destination<a class="headerlink" href="#adding-a-destination" title="Permanent link">¶</a></h3>
+<p>To create a new notification destination:</p>
+<ol>
+<li>In SOC, navigate to <strong>Administration</strong> -&gt; <strong>Notifications</strong>.</li>
+<li>On the <strong>Destinations</strong> tab, click the <strong>+</strong> (Add Destination) button on the toolbar.</li>
+<li>In the dialog, configure the destination properties:</li>
+<li><strong>Name</strong>: Enter a human-readable display name (up to 50 characters).</li>
+<li><strong>Channel Type</strong>: Select the channel driver type. Supported drivers include:<ul>
+<li><strong>SOC Notification Bell (<code>soc</code>)</strong>: Routes alerts to the built-in top-bar bell panel in the SOC interface, persisting notifications with read/unread tracking.</li>
+<li><strong>Email (SMTP) (<code>smtp</code>)</strong>: Sends emails via an external SMTP server. Configure <strong>SMTP Host</strong>, <strong>Port</strong> (e.g., 25, 587, or 465), <strong>From Address</strong>, optional default <strong>To Addresses</strong> (comma-separated), optional <strong>Username</strong> and <strong>Password</strong>, <strong>Attachment Mode</strong> (<code>both</code>, <code>attach</code>, or <code>link</code>), <strong>Use TLS</strong>, and <strong>Insecure Skip Verify</strong> (to bypass TLS verification for self-signed certificates). Note that From Address can be entered as <code>Display Name &lt;some@user.invalid&gt;</code> to include a human readable email source.</li>
+<li><strong>Slack Webhook (<code>slack_webhook</code>)</strong>: Delivers formatted notification cards to a Slack channel using an Incoming Webhook URL.</li>
+<li><strong>Matrix Hookshot Webhook (<code>matrix_hookshot_webhook</code>)</strong>: Delivers alerts to Matrix rooms via the Matrix Hookshot webhook bridge.</li>
+<li><strong>Generic Webhook (<code>generic_webhook</code>)</strong>: Sends HTTP POST requests containing structured JSON notification payloads to any arbitrary webhook endpoint.</li>
+</ul>
+</li>
+<li><strong>Enabled</strong>: Toggle whether this destination is actively receiving alerts.</li>
+<li><strong>Enable Recipients</strong>: For drivers supporting recipient targeting (SOC Bell and SMTP), toggle whether notifications targeted to specific user IDs should be delivered to those users.</li>
+<li><strong>Skip If Recipients</strong>: When recipient targeting is unsupported or disabled, choose whether to skip sending targeted notifications to this destination.</li>
+<li><strong>Severities</strong>: Select the severity levels (<code>critical</code>, <code>high</code>, <code>medium</code>, <code>low</code>, <code>info</code>) to accept. Leave blank to allow all severities.</li>
+<li><strong>Activation Schedules</strong>: Select one or more reusable activation schedules. Leave blank to keep the destination always active.</li>
+<li>Click <strong>Save</strong> to persist the destination.</li>
+</ol>
+<h3 id="updating-a-destination">Updating a Destination<a class="headerlink" href="#updating-a-destination" title="Permanent link">¶</a></h3>
+<p>To modify an existing notification destination:</p>
+<ol>
+<li>Navigate to <strong>Administration</strong> -&gt; <strong>Notifications</strong> -&gt; <strong>Destinations</strong>.</li>
+<li>In the destinations table, locate the target destination and click the <strong>Pencil</strong> (Edit) icon in the Actions column.</li>
+<li>Update any destination settings, parameters, allowed severities, or linked activation schedules.</li>
+<li>For SMTP destinations with existing passwords, the password field displays a masked value (<code>******</code>). If left unchanged, the existing password is preserved securely.</li>
+<li>Click <strong>Save</strong> to apply the updates.</li>
+</ol>
+<h3 id="removing-a-destination">Removing a Destination<a class="headerlink" href="#removing-a-destination" title="Permanent link">¶</a></h3>
+<p>To delete a notification destination:</p>
+<ol>
+<li>Navigate to <strong>Administration</strong> -&gt; <strong>Notifications</strong> -&gt; <strong>Destinations</strong>.</li>
+<li>In the destinations table, click the <strong>Trash</strong> (Delete) icon on the row of the destination you wish to remove.</li>
+<li>Review the confirmation dialog warning that subsequent alerts routed to this destination will no longer be delivered.</li>
+<li>Click <strong>Delete</strong> to permanently remove the destination.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default built-in SOC Notification Bell (<code>soc-bell</code>) cannot be deleted. If you do not wish to use the built-in bell panel, you can disable it by editing the destination and setting the <strong>Enabled</strong> toggle to off.</p>
+</div>
+<h2 id="sending-manual-and-test-notifications">Sending Manual and Test Notifications<a class="headerlink" href="#sending-manual-and-test-notifications" title="Permanent link">¶</a></h2>
+<p>The Notifications module provides capabilities for sending ad-hoc broadcast notifications across all destinations or executing targeted tests against specific destination channels.</p>
+<h3 id="sending-global-manual-notifications">Sending Global Manual Notifications<a class="headerlink" href="#sending-global-manual-notifications" title="Permanent link">¶</a></h3>
+<p>Global manual notifications allow administrators to broadcast custom messages across all configured notification channels (e.g., for system maintenance announcements, test drills, or incident notifications):</p>
+<ol>
+<li>Navigate to <strong>Administration</strong> -&gt; <strong>Notifications</strong> and select the <strong>Destinations</strong> tab.</li>
+<li>Click the <strong>Paper Plane</strong> (Send Notification) button located on the top toolbar.</li>
+<li>Fill out the notification form:</li>
+<li><strong>Title</strong>: Enter the notification headline (required, up to 255 characters).</li>
+<li><strong>Summary</strong>: Enter the detailed description or body text (up to 4,000 characters).</li>
+<li><strong>Severity</strong>: Select the severity level (<code>info</code>, <code>low</code>, <code>medium</code>, <code>high</code>, or <code>critical</code>). The notification will only be transmitted to destinations that accept this severity level.</li>
+<li><strong>Recipients</strong>: Optionally select specific SOC user accounts to receive a targeted notification. If left empty, the notification broadcasts to all users.</li>
+<li><strong>Bypass Schedules</strong>: Check this option to immediately send the notification to all eligible destinations regardless of whether their linked activation schedules are currently active.</li>
+<li>Click <strong>Send</strong>.</li>
+<li>The system dispatches the notification and displays a confirmation indicating how many destinations successfully transmitted the alert.</li>
+</ol>
+<h3 id="sending-specific-destination-manual-test-notifications">Sending Specific Destination Manual / Test Notifications<a class="headerlink" href="#sending-specific-destination-manual-test-notifications" title="Permanent link">¶</a></h3>
+<p>To verify channel credentials, webhook endpoints, or notification formatting for an individual destination:</p>
+<ol>
+<li>Navigate to <strong>Administration</strong> -&gt; <strong>Notifications</strong> and locate the desired destination in the table.</li>
+<li>In the Actions column for that row, click the <strong>Paper Plane</strong> (Send Notification) icon.</li>
+<li>The dialog opens pre-configured for that destination, displaying a title such as <code>Send Notification to &lt;Destination Name&gt;</code>.</li>
+<li>The <strong>Title</strong> field is automatically populated with a test title (e.g., <code>Test Notification (&lt;Destination Name&gt;)</code>), and the <strong>Summary</strong> contains standard test verification text. You may customize these fields if desired.</li>
+<li>If testing an out-of-schedule destination, ensure the <strong>Bypass Schedules</strong> toggle is enabled so delivery is not blocked by schedule restrictions.</li>
+<li>Click <strong>Send</strong>.</li>
+<li>If the transmission succeeds, a confirmation message appears. If the remote service rejects the notification (e.g., due to invalid SMTP credentials, an invalid webhook URL, or network connectivity issues), an error message with diagnostic details is displayed.</li>
+</ol>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<footer class="md-footer">
+<nav aria-label="Footer" class="md-footer__inner md-grid">
+<a aria-label="Previous: STIG" class="md-footer__link md-footer__link--prev" href="../stig/">
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</div>
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Previous
+              </span>
+<div class="md-ellipsis">
+                STIG
+              </div>
+</div>
+</a>
+<a aria-label="Next: ElastAlert 2 Notifications" class="md-footer__link md-footer__link--next" href="../elastalert-notifications/">
+<div class="md-footer__title">
+<span class="md-footer__direction">
+                Next
+              </span>
+<div class="md-ellipsis">
+                ElastAlert 2 Notifications
+              </div>
+</div>
+<div class="md-footer__button md-icon">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+</div>
+</a>
+</nav>
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Security Onion Solutions, LLC
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/Security-Onion-Solutions" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+<a class="md-social__link" href="https://twitter.com/securityonion" rel="noopener" target="_blank" title="twitter.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"></path></svg>
+</a>
+<a class="md-social__link" href="https://securityonion.com/youtube" rel="noopener" target="_blank" title="securityonion.com">
+<svg viewbox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../_static/theme_overrides.js"></script>
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
