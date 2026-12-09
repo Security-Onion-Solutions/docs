@@ -1,8 +1,10 @@
 # License
 
-Security Onion is a free and open platform. Most software included in Security Onion is licensed under open source licenses. 
+The Elastic License 2.0 (ELv2) linked below applies to Security Onion software, including Security Onion and Security Onion Pro, and to all features and functionality of such software, whether made available without charge or accessible through a license key.
 
-Elastic components and Security Onion components are licensed under the Elastic License 2.0 (ELv2). During installation, you will be prompted to accept the Elastic License:
+Other third-party software included in Security Onion is licensed under open source licenses. 
+
+During installation, you will be prompted to accept the Elastic License:
 
 ![Image](images/07_setup_license.png)
 

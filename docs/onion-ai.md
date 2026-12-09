@@ -113,6 +113,9 @@ The assistant currently runs in the cloud. In order to reference local informati
 - **query_cases**: This tool allows the assistant to query cases from your local Security Onion instance similar to how you would use the [Cases](cases.md) page.
 - **query_detections**: This tool allows the assistant to query detections from your local Security Onion instance similar to how you would use the [Detections](detections.md) page.
 - **get_playbooks**: When the assistant uses this read-only tool, SOC will gather the playbooks, execute their queries, and return all the data ready for analysis. This tool is read-only.
+- **query_notifications**: This read-only tool allows the assistant to read your [notifications](notifications.md) as the notification bell shows them, without marking them read.
+- **list_destinations**: This read-only tool allows the assistant to list notification destinations, without their settings, when your permissions allow.
+- **list_schedules**: This read-only tool allows administrators to have the assistant list [activation schedules](notifications.md#reusable-activation-schedules) and whether each is active now.
 - **ack_alerts**: The assistant can use this tool to query and acknowledge [Alerts](alerts.md) in your local Security Onion instance.
 - **escalate_alerts**: Similar to the ack tool, this tool allows the assistant to query for alerts and escalate them to a new case.
 - **create_detection**: The assistant will use this tool to create new detections in your local Security Onion instance.
@@ -120,6 +123,8 @@ The assistant currently runs in the cloud. In order to reference local informati
 - **toggle_detections**: The assistant can use this tool to enable or disable existing detections in your local Security Onion instance.
 - **update_detection_content**: If a detection needs its content updated, the assistant can use this tool to update the content and keep the same metadata, overrides, and enabled status.
 - **update_overrides**: This tool allows the assistant to update existing overrides for detections.
+- **send_notification**: This tool allows the assistant to send a notification to every enabled destination, or only to the destinations you name.
+- **create_schedule**: This tool allows administrators to have the assistant create an [activation schedule](notifications.md#reusable-activation-schedules).
 
 ### Permissions
 
@@ -132,7 +137,12 @@ The following read-only tools can be used by the assistant without requiring exp
 - query_events
 - query_cases
 - query_detections
+- query_reports
+- query_notifications
+- list_destinations
+- list_schedules
 - get_playbooks
+- Delegations to other agents (`delegate_to_*`)
 
 By default, permission must be granted for each tool request. However, users can enable auto-approval for read-only tools by toggling the slider in the Options dropdown at the top of the assistant page. With the option enabled, read-only tools will auto approve, while tools that modify data will still request explicit user approval.
 
@@ -158,7 +168,7 @@ When interacting with Onion AI, the top header bar displays real-time status ind
     - **Display**: In agentic mode, this pill displays the currently active agent alongside its assigned model (e.g., `Investigator - Claude Sonnet`). In non-agentic mode, it displays the model's display name.
     - **Clickable Selection**: Clicking the pill opens a dropdown menu displaying the enabled agents in agentic mode, or the available models organized under subheaders by provider or adapter in non-agentic mode. Selecting an agent or model switches the active execution target immediately without needing to open configuration pages or leave the chat session.
 - **Automated Agents**:
-    - **Display**: Visible when agentic automations are enabled and the user holds the `automations/read` permission. It displays a real-time summary of background automated tasks (e.g., `2 running · 1 queued`).
+    - **Display**: Visible when agentic automations are enabled and the user has sufficient permissions (see [RBAC](rbac.md)). It displays a real-time summary of background automated tasks (e.g., `2 running · 1 queued`).
     - **Clickable Navigation**: Clicking this pill navigates directly to [Agent Monitor](agent-monitor.md), providing immediate visibility into active workloads, queues, and task transcripts.
 - **Credits Remaining**:
     - **Display**: For credit-based adapters (such as SOAI), this pill displays the remaining credit balance in real time.
