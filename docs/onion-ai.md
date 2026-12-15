@@ -116,6 +116,7 @@ The assistant currently runs in the cloud. In order to reference local informati
 - **query_notifications**: This read-only tool allows the assistant to read your [notifications](notifications.md) as the notification bell shows them, without marking them read.
 - **list_destinations**: This read-only tool allows the assistant to list notification destinations, without their settings, when your permissions allow.
 - **list_schedules**: This read-only tool allows administrators to have the assistant list [activation schedules](notifications.md#reusable-activation-schedules) and whether each is active now.
+- **list_alarms**: This read-only tool allows the assistant to list your grid's [alarms](grid.md#alarms) and which are active on which nodes.
 - **ack_alerts**: The assistant can use this tool to query and acknowledge [Alerts](alerts.md) in your local Security Onion instance.
 - **escalate_alerts**: Similar to the ack tool, this tool allows the assistant to query for alerts and escalate them to a new case.
 - **create_detection**: The assistant will use this tool to create new detections in your local Security Onion instance.
@@ -141,6 +142,7 @@ The following read-only tools can be used by the assistant without requiring exp
 - query_notifications
 - list_destinations
 - list_schedules
+- list_alarms
 - get_playbooks
 - Delegations to other agents (`delegate_to_*`)
 
