@@ -3091,7 +3091,7 @@
 <li><strong>Save</strong>: Saves updates made to the skill definition.</li>
 </ul>
 <h3 id="read-and-manage-skills">Read and Manage Skills<a class="headerlink" href="#read-and-manage-skills" title="Permanent link">¶</a></h3>
-<p><code>ManageDetections</code>, <code>ManageReports</code>, and <code>ManageSchedules</code> change configuration, while <code>Detections</code>, <code>Reports</code>, and <code>Schedules</code> only read it, so you can let an agent read configuration without letting it change anything.</p>
+<p><code>ManageDetections</code>, <code>ManageReports</code>, <code>ManageSchedules</code>, and <code>ManageAlarms</code> change configuration, while <code>Detections</code>, <code>Reports</code>, <code>Schedules</code>, and <code>Alarms</code> only read it, so you can let an agent read configuration without letting it change anything. Give an agent with <code>ManageAlarms</code> the <code>Alarms</code> and <code>Notify</code> skills too, so it can find the alarm to change and its notification destinations.</p>
 <h3 id="when-onion-ai-needs-attention">When Onion AI Needs Attention<a class="headerlink" href="#when-onion-ai-needs-attention" title="Permanent link">¶</a></h3>
 <p>If Onion AI needs attention, an exclamation mark appears next to <strong>Onion AI</strong> in the menu and on the <strong>Background Agent Activity</strong> pill, and the browser tab shows the attention icon. Check the SOC logs or the <strong>Run History</strong> in Agent Monitor for the cause. If an upgrade couldn't migrate your stored skills and agents, the new built-in skills stay disabled and can't be saved until SOC restarts and the migration succeeds.</p>
 <h2 id="memories">Memories<a class="headerlink" href="#memories" title="Permanent link">¶</a></h2>
