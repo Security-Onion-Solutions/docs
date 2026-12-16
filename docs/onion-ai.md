@@ -126,6 +126,8 @@ The assistant currently runs in the cloud. In order to reference local informati
 - **update_overrides**: This tool allows the assistant to update existing overrides for detections.
 - **send_notification**: This tool allows the assistant to send a notification to every enabled destination, or only to the destinations you name.
 - **create_schedule**: This tool allows administrators to have the assistant create an [activation schedule](notifications.md#reusable-activation-schedules).
+- **create_alarm**: This tool allows administrators to have the assistant create a grid [alarm](grid.md#alarms).
+- **update_alarm**: This tool allows administrators to have the assistant tune an existing [alarm](grid.md#alarms), such as its threshold or severity, or turn it off.
 
 ### Permissions
 
