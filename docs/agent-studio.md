@@ -133,7 +133,7 @@ Expanding a skill row displays an editor card with three subtabs:
 
 ### Read and Manage Skills
 
-`ManageDetections`, `ManageReports`, and `ManageSchedules` change configuration, while `Detections`, `Reports`, and `Schedules` only read it, so you can let an agent read configuration without letting it change anything.
+`ManageDetections`, `ManageReports`, `ManageSchedules`, and `ManageAlarms` change configuration, while `Detections`, `Reports`, `Schedules`, and `Alarms` only read it, so you can let an agent read configuration without letting it change anything. Give an agent with `ManageAlarms` the `Alarms` and `Notify` skills too, so it can find the alarm to change and its notification destinations.
 
 ### When Onion AI Needs Attention
 
