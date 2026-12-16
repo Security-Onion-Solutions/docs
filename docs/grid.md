@@ -94,6 +94,8 @@ If you are using an official Security Onion Solutions appliance with RAID suppor
 
 The `Consumption EPS` field is the number of Events Per Second consumed.
 
+Managers also show `Consumption EPS`. If the [Elastic Fleet](elastic-fleet.md) setting `elasticfleet > enable_manager_output` is `False`, then EPS alarms don't trigger on manager nodes. If you customized `telegraf > scripts > manager` or `telegraf > scripts > managerhype`, then add `eps.sh` to that list so the manager reports EPS.
+
 ### Memory Usage
 
 The `Memory Usage` field shows the system memory percentage used, as well as the total memory, in gigabytes. If this value is consistently in the red, then it may be time to add more system memory. Consistently red usage will likely end up causing node faults due to some services being automatically shutdown to recover memory for more critical processes.
@@ -238,7 +240,7 @@ When viewing the **Metrics** tab, Security Onion displays a responsive dashboard
 | | **Network Traffic** | `net` | Throughput in bits per second for Management In (`traffic_man_in`), Management Out (`traffic_man_out`), and Monitor In (`traffic_mon_in`). |
 | | **Monitor Packet Drops** | `net_drops` | Rate of inbound packets dropped on the monitoring interface, in packets per second. |
 | | **PCAP Retention** | `pcap_retention` | Age and retention window of packet capture buffers stored on disk in days (`pcap_retention`). |
-| **Pipeline & Ingestion** | **Grid / Consumption EPS** | `eps` | Average events per second consumed by each node, receivers included (`consumption_eps`). |
+| **Pipeline & Ingestion** | **Grid / Consumption EPS** | `eps` | Average events per second consumed by each node, receivers and managers included (`consumption_eps`). |
 | | **Logstash Event Receive Rate** | `logstash_eps` | Events per second received by each Logstash pipeline. |
 | | **Logstash Event Send Rate** | `logstash_out` | Events per second sent by each Logstash pipeline. |
 | | **Elasticsearch Storage Size** | `elasticsearch_size` | Total disk storage consumed by Elasticsearch indices (`elasticsearch_size`). |
@@ -391,8 +393,7 @@ Numeric metrics evaluate quantitative hardware, network, and pipeline measuremen
   - `influxdb_size`: InfluxDB storage size in GB
   - `redis_queue`: Queued events in Redis
   - `pcap_retention`: Buffer retention in days
-  - `eps`: Consumption and production EPS
-  - `failed_events`: Pipeline event failure counts
+  - `eps`: Consumption EPS
   - `loss`: Packet drop rates reported by Suricata and Zeek
   - `capture_loss`: Packet capture loss percentage reported by Zeek
   - `net`: Management In/Out and Monitor In throughput in Mbps
@@ -412,6 +413,7 @@ Numeric metrics evaluate quantitative hardware, network, and pipeline measuremen
   - `==`: Equal to
   - `!=`: Not equal to
 - **Threshold Input & Validation**: A numeric text field. The UI displays persistent unit hints corresponding to the metric (`%`, `Seconds`, `Days`, `GB`, `Mbps`, `Bits`, `packets/s`). Both integers and floating-point decimal numbers (e.g., `80`, `95.5`) are valid. Non-numeric text is rejected. Monitor drops (`net_drops`) thresholds are in packets per second.
+- **Removed Metrics**: Saved alarms on `failed_events` or on Production EPS (`production_eps`) are no longer evaluated. Edit or delete those alarms.
 
 #### 2. Boolean Metrics (`bool`)
 
@@ -451,7 +453,7 @@ String metrics evaluate categorical health statuses and text states:
 Not every node reports every metric. For example, a manager doesn't report PCAP retention, packet loss, or monitor traffic. An alarm isn't evaluated on a node that hasn't reported the alarm's metric since SOC started, so an alarm that applies to all nodes only fires on the nodes that report its metric.
 
 - `node_status`, `connection_status`, and `process_status` are always evaluated on every node.
-- A node that stops reporting a metric keeps its last value, and alarms on that metric continue to evaluate against it.
+- A node that stops reporting a metric reads 0 after `maxMetricAgeSeconds` (20 minutes by default), and alarms on that metric evaluate the 0.
 - After SOC restarts, a node is evaluated again once it reports the metric.
 - If an alarm was already active on a node that doesn't report its metric, it stays active until the alarm is edited and saved. Saving an alarm resets its state (see [Updating an Alarm](#updating-an-alarm)).
 
