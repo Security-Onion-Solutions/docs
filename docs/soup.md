@@ -41,6 +41,27 @@ If `soup` finds a full version update, then it will update the Security Onion ve
 
 However, please note that this an aggressive option and you should exercise caution if you have any non-standard [Docker](docker.md) images or configuration. You may want to test it on a test system first.
 
+## Removing InfluxDB
+
+Security Onion 4.0 stores grid metrics only in [PostgreSQL](postgresql.md), written by [Telegraf](telegraf.md), and no longer includes InfluxDB. If you are upgrading to 4.0 and your grid still has InfluxDB data, `soup` describes what will be lost and asks before it continues:
+
+- If you answer `y`, the upgrade removes InfluxDB and deletes all of its data. Nothing is copied to PostgreSQL.
+- If you answer anything else, `soup` cancels the upgrade before any data is removed. Run `soup` again when you are ready.
+
+Your answer also covers the later stages when `soup` upgrades through an intermediate release.
+
+When `soup` runs unattended with `-y`, it only removes InfluxDB if you also pass `-i` to accept removing InfluxDB. Without `-i`, `soup` exits with an error, removes nothing, and prints the command to run:
+
+
+	sudo soup -y -i
+
+On an [Airgap](airgap.md) deployment, also pass `-f` with the path to the ISO image:
+
+
+	sudo soup -y -i -f /home/user/securityonion.iso
+
+The `soup` included with Security Onion 3.x doesn't recognize `-i`. If you automate the upgrade from 3.x, run `sudo soup -y` once first so that `soup` updates itself, and then run `sudo soup -y -i`. On an airgap grid, pass `-f` with the ISO path on both runs, for example `sudo soup -y -f <iso path>` and then `sudo soup -y -i -f <iso path>`.
+
 ## Security Onion Hotfixes
 
 `soup` checks for Security Onion hotfixes. Hotfixes typically include updates to the [Salt](salt.md) code and small configuration changes that do not warrant a full version update. This does not include Docker images since that would require a full version update. 
@@ -113,6 +134,8 @@ This will make `soup` proceed unattended, automatically answering `yes` to any p
 
 
 	sudo soup -y -f /home/user/securityonion.iso
+
+When upgrading to Security Onion 4.0 on a grid that still has InfluxDB data, also pass `-i`. See [Removing InfluxDB](#removing-influxdb).
 	
 ## Errors
 
@@ -177,6 +200,7 @@ When you run `soup` on the manager, it does the following:
 - Checks to see if the grid is in [Airgap](airgap.md) mode. If so, it will then ask for the location of the ISO or mount point.
 - Checks to see if we're running the latest version of `soup`. If not, it will put the latest in the correct place and ask you to re-run `soup`.
 - Compares the installed version with what is available on github or the ISO image.
+- When upgrading to 4.0, asks before removing InfluxDB and its data (see [Removing InfluxDB](#removing-influxdb)).
 - Checks to see if [Salt](salt.md) needs to be updated (more on this later).
 - Downloads the new [Docker](docker.md) images or, if airgap, copies them from the ISO image.
 - Stops the [Salt](salt.md) master and minion and restarts it in a restricted mode. This mode only allows the manager to connect to it so that we make sure the manager is done before any of the minions are updated.

@@ -206,4 +206,4 @@ When all local authentication methods have been disabled, users will have no sec
 
 ## External Tools
 
-Tools included with Security Onion, but provided by other vendors, will not utilize SOC single sign-on. This includes tools such as InfluxDB, Kibana and other Elastic-provided tools. If users need to access these tools the password authentication method must be enabled and a local password setup. The users can then login to those tools using their SSO email address and the local SOC password.
+Tools included with Security Onion, but provided by other vendors, will not utilize SOC single sign-on. This includes tools such as Kibana and other Elastic-provided tools. If users need to access these tools the password authentication method must be enabled and a local password setup. The users can then login to those tools using their SSO email address and the local SOC password.

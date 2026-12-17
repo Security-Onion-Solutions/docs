@@ -4,6 +4,16 @@
 
 If you are upgrading to Security Onion 4.0 and have a custom Onion AI skill named `Alarms` or `ManageAlarms`, it will be deleted during the upgrade; consider renaming it prior to upgrading.
 
+If you are upgrading to Security Onion 4.0 and your grid still has InfluxDB data, then `soup` asks before it removes InfluxDB. Security Onion 4.0 stores grid metrics only in [PostgreSQL](postgresql.md), and the InfluxDB data, dashboards and checks are deleted during the upgrade, not copied. When running `soup -y` unattended, also pass `-i`. If you decline, `soup` cancels the upgrade, and `so-elasticsearch-indices-growth` and `so-elasticsearch-retention-estimate` stop working until the grid is upgraded. Grids that sent [Telegraf](telegraf.md#container-metrics) metrics to both stores stop collecting the extra metrics that only InfluxDB used, because Security Onion 4.0 collects only the metrics Security Onion uses. See [soup](soup.md#removing-influxdb).
+
+If you are upgrading to Security Onion 4.0 and relied on InfluxDB's checks for nodes that stop reporting, high Redis memory, or Logstash EPS, then be aware that these three checks are removed and have no replacement.
+
+If you are upgrading to Security Onion 4.0 and your grid relied on InfluxDB's built-in alarm checks, then those checks are gone; add alarms on the [Grid](grid.md) page. To add the recommended alarms, see [Adding Recommended Alarms](grid.md#adding-recommended-alarms).
+
+If you are upgrading to Security Onion 4.0 and have `influxdb_size` alarms, then delete them. They are never evaluated again and keep their last state.
+
+If you are upgrading to Security Onion 4.0 and haven't changed the metrics retention, then its default (`postgres.telegraf.retention_days`) rises from 14 to 30 days. On nodes with little disk space, consider setting it lower.
+
 If you are upgrading to Security Onion 3.5 and have grid alarms on Restart Required, GMD, LKS or FPS (`os_needs_restart`, `gmd_enabled`, `lks_enabled`, `fps_enabled`) whose threshold is `1` or `0`, then review those alarms before upgrading. They now evaluate correctly, so they may trigger or clear, and send notifications, right after the upgrade.
 
 If you are upgrading to Security Onion 3.5 and have a Monitor Packet Drops alarm, then remove that alarm and add it again with a threshold in packets per second. Its unit changed from Mbps to packets per second, and existing thresholds are not converted.

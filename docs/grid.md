@@ -136,10 +136,6 @@ The `NSM Partition Usage` field shows the percentage of the NSM disk utilization
 
 The `Elastic Storage Used` field shows the total gigabytes used by [Elasticsearch](elasticsearch.md) to store the ingested events, across all indices.
 
-### InfluxDB Storage Used
-
-The `InfluxDB Storage Used` field shows the total gigabytes used by [InfluxDB](influxdb.md) to store the current and historic metric data collected from all nodes in the grid.
-
 ### PCAP Retention
 
 The `PCAP Retention` field shows the number of historic days of available packet capture data which can be viewed by analysts using the Security Onion Console [PCAP](pcap.md) tool.
@@ -180,7 +176,7 @@ The `Description` field shows the optional description you may have entered duri
 
 There are a few icons in the lower left of the `Node Status` section depending on what kind of node you are looking at: 
 
-- Clicking the chart icon takes you directly to the [Metrics](#metrics) tab filtered to that particular node (or the [InfluxDB](influxdb.md) dashboard on older configurations), allowing you to view historic health metrics and trends.
+- Clicking the chart icon takes you directly to the [Metrics](#metrics) tab filtered to that particular node, allowing you to view historic health metrics and trends.
 
 - If the node is a network sensor, then there will be an additional icon for sending test traffic to the sensor.
 
@@ -212,10 +208,7 @@ The **Metrics** tab on the Grid interface provides native, interactive time-seri
 
 For the **Metrics** tab and historical performance graphs to appear on the user interface:
 
-1. **Telegraf Output Configuration (`telegraf.output`)**: The `telegraf.output` configuration parameter (located under **Administration** --> **Configuration** --> **telegraf** --> **output**) must be set to either `POSTGRES` or `BOTH` for metrics to be enabled. This enables historical metrics graphing on the grid and sets `historicalMetricsEnabled: true` on reporting nodes.
-2. **User Authorization**: To view historical metrics, the logged-in user must hold the *View all nodes in Grid* permission (`grid/read` or `nodes/read`). This permission is included by default in the `superuser`, `analyst`, `limited-analyst`, `auditor`, and `limited-auditor` roles.
-
-If historical metrics are not enabled on any node in the grid (e.g., `telegraf.output` is set to `INFLUXDB`), the **Metrics** tab remains hidden on the top navigation bar of the Grid screen.
+1. **User Authorization**: To view historical metrics, the logged-in user must hold the *View all nodes in Grid* permission (`grid/read` or `nodes/read`). This permission is included by default in the `superuser`, `analyst`, `limited-analyst`, `auditor`, and `limited-auditor` roles.
 
 ### Metrics Dashboard & Graphs
 
@@ -291,9 +284,8 @@ The **Alarms** system provides proactive, automated health monitoring and thresh
 
 For the **Alarms** tab to appear and function on the user interface:
 
-1. **Historical Metrics Enabled (`historicalMetricsEnabled`)**: Metrics must be enabled on the grid with the `telegraf.output` configuration parameter set to either `POSTGRES` or `BOTH`. Because alarm rules evaluate against recorded metrics, the Alarms tab is conditionally displayed on the Grid interface only when `historicalMetricsEnabled` is true on reporting nodes.
-2. **Read Access for Viewing**: Viewing configured alarms, their live evaluation states, and current metric values requires the *View all nodes in Grid* permission (`grid/read` or `nodes/read`), which is available to `superuser`, `analyst`, `limited-analyst`, `auditor`, and `limited-auditor` roles.
-3. **Write Access for Managing**: Creating, updating, or deleting alarm definitions modifies the system configuration and requires the `superuser` role (*Modify and synchronize Grid config* / `config/write`). Non-administrative users view the Alarms table in read-only mode without action buttons.
+1. **Read Access for Viewing**: Viewing configured alarms, their live evaluation states, and current metric values requires the *View all nodes in Grid* permission (`grid/read` or `nodes/read`), which is available to `superuser`, `analyst`, `limited-analyst`, `auditor`, and `limited-auditor` roles.
+2. **Write Access for Managing**: Creating, updating, or deleting alarm definitions modifies the system configuration and requires the `superuser` role (*Modify and synchronize Grid config* / `config/write`). Non-administrative users view the Alarms table in read-only mode without action buttons.
 
 ### Community Edition vs Pro Edition
 
@@ -388,7 +380,6 @@ Numeric metrics evaluate quantitative hardware, network, and pipeline measuremen
   - `disk`: Root (`/`) and NSM (`/nsm`) partition usage percentage
   - `system_uptime`: Operating system uptime in seconds
   - `elasticsearch_size`: Elasticsearch storage size in GB
-  - `influxdb_size`: InfluxDB storage size in GB
   - `redis_queue`: Queued events in Redis
   - `pcap_retention`: Buffer retention in days
   - `eps`: Consumption and production EPS

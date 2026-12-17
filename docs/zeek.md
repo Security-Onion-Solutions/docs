@@ -14,7 +14,7 @@ Security Onion enables Zeek's built-in support for [Community ID](community-id.m
 
 ## Packet Loss and Capture Loss
 
-Zeek reports both packet loss and capture loss and you can find graphs of these in [InfluxDB](influxdb.md). If Zeek reports packet loss, then you most likely need to adjust the number of Zeek workers as shown below or filter out traffic using [BPF](bpf.md). If Zeek is reporting capture loss but no packet loss, this usually means that the capture loss is happening upstream in the TAP or SPAN port itself.
+Zeek reports both packet loss and capture loss and you can find graphs of these on the [Grid](grid.md#metrics) page's **Metrics** tab. If Zeek reports packet loss, then you most likely need to adjust the number of Zeek workers as shown below or filter out traffic using [BPF](bpf.md). If Zeek is reporting capture loss but no packet loss, this usually means that the capture loss is happening upstream in the TAP or SPAN port itself.
 
 ## Configuration
 

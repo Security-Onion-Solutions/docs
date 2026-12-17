@@ -3543,11 +3543,6 @@ components:
             system (Elasticsearch)
           example: 386.948
           type: number
-        diskUsedInfluxDbGB:
-          description: The disk space used, in gigabytes, on the metrics data store
-            system (InfluxDB)
-          example: 1.922272
-          type: number
         diskUsedNsmPct:
           description: Percentage usage of the NSM data disk/partition
           example: 84.28509193998036
