@@ -4,11 +4,11 @@
 
 If you are upgrading to Security Onion 4.0 and have a custom Onion AI skill named `Alarms` or `ManageAlarms`, it will be deleted during the upgrade; consider renaming it prior to upgrading.
 
-If you are upgrading to Security Onion 4.0 and your grid still has InfluxDB data, then `soup` asks before it removes InfluxDB. Security Onion 4.0 stores grid metrics only in [PostgreSQL](postgresql.md), and the InfluxDB data, dashboards and checks are deleted during the upgrade, not copied. When running `soup -y` unattended, also pass `-i`. If you decline, `soup` cancels the upgrade, and `so-elasticsearch-indices-growth` and `so-elasticsearch-retention-estimate` stop working until the grid is upgraded. See [soup](soup.md#removing-influxdb).
+If you are upgrading to Security Onion 4.0 and your grid still has InfluxDB data, then `soup` asks before it removes InfluxDB. Security Onion 4.0 stores grid metrics only in [PostgreSQL](postgresql.md), and the InfluxDB data, dashboards and checks are deleted during the upgrade, not copied. When running `soup -y` unattended, also pass `-i`. If you decline, `soup` cancels the upgrade, and `so-elasticsearch-indices-growth` and `so-elasticsearch-retention-estimate` stop working until the grid is upgraded. Grids that sent [Telegraf](telegraf.md#container-metrics) metrics to both stores stop collecting the extra metrics that only InfluxDB used, because Security Onion 4.0 collects only the metrics Security Onion uses. See [soup](soup.md#removing-influxdb).
 
 If you are upgrading to Security Onion 4.0 and relied on InfluxDB's checks for nodes that stop reporting, high Redis memory, or Logstash EPS, then be aware that these three checks are removed and have no replacement.
 
-If you are upgrading to Security Onion 4.0, then your grid has no alarms until you add them. To add the recommended alarms, see [Adding Recommended Alarms](grid.md#adding-recommended-alarms).
+If you are upgrading to Security Onion 4.0 and your grid relied on InfluxDB's built-in alarm checks, then those checks are gone; add alarms on the [Grid](grid.md) page. To add the recommended alarms, see [Adding Recommended Alarms](grid.md#adding-recommended-alarms).
 
 If you are upgrading to Security Onion 4.0 and have `influxdb_size` alarms, then delete them. They are never evaluated again and keep their last state.
 

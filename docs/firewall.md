@@ -45,10 +45,10 @@ When configuring network firewalls for distributed deployments, you'll want to e
 
 | Source (SRC) | Destination (DST) | Destination Port(s) (TCP) | Description |
 |---|---|---|---|
-| Security Onion Grid nodes | Manager | 443, 4505, 4506, 5000, 5055, 8220, 8443 | Management, Registry, Salt, Updates |
+| Security Onion Grid nodes | Manager | 443, 4505, 4506, 5000, 5055, 5432, 8220, 8443 | Management, Registry, Salt, Updates, Metrics |
 | Security Onion Grid nodes | Fleet node | 5055, 8220 | Elastic Agent data and management |
 | Security Onion Grid nodes | Receiver node | 5055 | Elastic Agent data |
-| Search nodes | Manager | 443, 4505, 4506, 5000, 5055, 8220, 8443, 9696 | Management, Registry, Salt, Updates, Redis |
+| Search nodes | Manager | 443, 4505, 4506, 5000, 5055, 5432, 8220, 8443, 9696 | Management, Registry, Salt, Updates, Metrics, Redis |
 | Elastic cluster nodes | Elastic cluster nodes | 9200, 9300 | Logstash to Elasticsearch and Elasticsearch node-to-node |
 | Endpoint Elastic Agents | Manager | 8220, 8443, 5055 | Elastic Agent management, binary updates, data |
 | Endpoint Elastic Agents | Fleet node | 5055, 8220 | Elastic Agent management and data |

@@ -56,7 +56,9 @@ Infrastructure settings (TLS paths, `hba_file`, `listen_addresses`, `cron.host`,
 
 ## Firewall
 
-PostgreSQL is only reachable from the manager itself and — within the docker bridge — from container peers. Access is enforced by the Security Onion [firewall](firewall.md) via the `DOCKER-USER` iptables chain: `postgres` (5432) is granted only to the `manager`, `managerhype`, `managersearch`, `eval`, and `standalone` hostgroups. Sensors, heavynodes, search nodes, receivers, and other roles cannot reach the port.
+PostgreSQL listens on port 5432 on the manager. The Security Onion [firewall](firewall.md) opens that port to every grid node that runs Telegraf, so each node can send its metrics: the manager itself and the `sensor`, `searchnode`, `heavynode`, `receiver`, `fleet`, `idh`, `desktop`, and `hypervisor` hostgroups. Endpoints and other hosts outside the grid cannot reach the port.
+
+Connections over the network must use TLS and authenticate with SCRAM. Each node logs in with its own login role, which can only read and write metrics in the `so_telegraf` database.
 
 ## Management Commands
 

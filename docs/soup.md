@@ -60,7 +60,7 @@ On an [Airgap](airgap.md) deployment, also pass `-f` with the path to the ISO im
 
 	sudo soup -y -i -f /home/user/securityonion.iso
 
-The `soup` included with Security Onion 3.x doesn't recognize `-i`. If you automate the upgrade from 3.x, run `sudo soup -y` once first so that `soup` updates itself, and then run `sudo soup -y -i`.
+The `soup` included with Security Onion 3.x doesn't recognize `-i`. If you automate the upgrade from 3.x, run `sudo soup -y` once first so that `soup` updates itself, and then run `sudo soup -y -i`. On an airgap grid, pass `-f` with the ISO path on both runs, for example `sudo soup -y -f <iso path>` and then `sudo soup -y -i -f <iso path>`.
 
 ## Security Onion Hotfixes
 
