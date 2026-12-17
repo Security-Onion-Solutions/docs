@@ -44,7 +44,7 @@ By default, EXTERNAL_NET is set to `any` (which includes `HOME_NET`) to detect l
 
 ## Stats
 
-For Suricata statistics, see [Grid](grid.md), [InfluxDB](influxdb.md), and `/opt/so/log/suricata/stats.log`.
+For Suricata statistics, see [Grid](grid.md) and `/opt/so/log/suricata/stats.log`.
 
 ## Performance
 

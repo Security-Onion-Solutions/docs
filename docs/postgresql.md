@@ -4,7 +4,7 @@ From <https://www.postgresql.org/>:
 
 > PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.
 
-Security Onion uses PostgreSQL as its central data platform, running on manager nodes. It backs the [Onion AI](onion-ai.md) conversation store and receives [Telegraf](influxdb.md) metrics alongside [InfluxDB](influxdb.md).
+Security Onion uses PostgreSQL as its central data platform, running on manager nodes. It backs the [Onion AI](onion-ai.md) conversation store and stores the [Telegraf](telegraf.md) metrics that the [Grid](grid.md) page shows.
 
 ## Storage
 
@@ -47,24 +47,12 @@ Commonly adjusted settings:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `max_connections` | `100` | Maximum concurrent PostgreSQL connections. |
+| `max_connections` | `100` | Maximum concurrent PostgreSQL connections. Each node's Telegraf uses one connection, so raise this on grids that approach 100 nodes. |
 | `shared_buffers` | `256MB` | Memory for the shared buffer cache. Raising this improves read cache hit rate at the cost of RAM. |
 | `log_min_messages` | `warning` | Minimum severity written to the PostgreSQL log. |
-| `telegraf.retention_days` | `14` | Days of Telegraf metrics retained in the `so_telegraf` database. Older partitions are dropped hourly by pg_partman. |
+| `telegraf.retention_days` | `30` | Days of Telegraf metrics retained in the `so_telegraf` database. Older partitions are dropped hourly by pg_partman. |
 
 Infrastructure settings (TLS paths, `hba_file`, `listen_addresses`, `cron.host`, preloaded extensions, etc.) are marked **advanced** — they are Salt-managed and should not be changed in normal operation. `cron.host` tells pg_cron where to connect to run scheduled jobs; its only supported value is `/run/postgresql`, and any other value makes every scheduled job fail.
-
-### Telegraf output selector
-
-The backend(s) Telegraf writes metrics to is configured under [Administration](administration.md) --> Configuration --> telegraf --> **output**:
-
-| Value | Behavior |
-|-------|----------|
-| `INFLUXDB` | Telegraf writes only to [InfluxDB](influxdb.md). |
-| `POSTGRES` | Telegraf writes only to PostgreSQL (`so_telegraf` database) and collects only the metrics Security Onion uses. |
-| `BOTH` | Telegraf dual-writes to both (useful during migration validation) and collects the full set of metrics. |
-
-If you rely on Telegraf metrics beyond what Security Onion uses, set `telegraf.output` to `BOTH`.
 
 ## Firewall
 
@@ -127,8 +115,6 @@ sudo so-stats-show            # all hosts
 sudo so-stats-show <hostname> # a single host
 ```
 
-This tool requires `telegraf.output` to be `POSTGRES` or `BOTH`.
-
 ### Telegraf Partition Repair
 
 `so-telegraf-repair` checks and repairs the partitions that hold [Telegraf metrics](#telegraf-metrics). If the hourly maintenance job stops running, new metrics land in each table's default partition instead of a dated partition, retention can no longer drop them, and `/nsm` keeps filling.
@@ -145,7 +131,7 @@ sudo so-telegraf-repair --check
 |-----------|---------|
 | `0` | Healthy (or, without `--check`, the repair succeeded). |
 | `1` | Repair is needed (or, without `--check`, the repair failed after it started changing data). |
-| `2` | Skipped. `telegraf.output` isn't `POSTGRES` or `BOTH`, `so-postgres` isn't running, or the `so_telegraf` database or pg_partman isn't present. The output says which. |
+| `2` | Skipped. `so-postgres` isn't running, or the `so_telegraf` database or pg_partman isn't present. The output says which. |
 | `3` | Could not check, for example because of a connection error. |
 
 Run the repair:
@@ -187,13 +173,9 @@ If `/nsm` fills up, `so-postgres` can't start and the repair can't run. On a gri
     sudo so-telegraf-repair
     ```
 
-!!! note
-
-    If you switch `telegraf.output` away from `POSTGRES` or `BOTH`, the metrics already stored in the `telegraf` schema stay in the `so_telegraf` database. No tool cleans them up, and `so-telegraf-repair` skips the grid.
-
 ## Telegraf Metrics
 
-When `telegraf.output` is `POSTGRES` or `BOTH`, each grid minion writes its metrics directly to a shared `so_telegraf` database inside PostgreSQL using its own per-minion login role.
+Each grid minion writes its metrics directly to a shared `so_telegraf` database inside PostgreSQL using its own per-minion login role.
 
 - Tables live in the `telegraf` schema and are partitioned daily by [`pg_partman`](https://github.com/pgpartman/pg_partman).
 - Retention is driven by the `postgres.telegraf.retention_days` configuration value; `pg_partman` drops expired partitions hourly via [`pg_cron`](https://github.com/citusdata/pg_cron).

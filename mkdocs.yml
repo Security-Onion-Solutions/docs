@@ -106,7 +106,7 @@ nav:
     - Kibana: kibana.md
     - Elastic Fleet: elastic-fleet.md
     - Osquery Manager: osquery-manager.md
-    - InfluxDB: influxdb.md
+    - Telegraf: telegraf.md
     - PostgreSQL: postgresql.md
     - CyberChef: cyberchef.md
     - Attack Navigator: attack-navigator.md

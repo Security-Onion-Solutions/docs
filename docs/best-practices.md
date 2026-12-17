@@ -32,7 +32,7 @@ Security Onion provides lots of options and flexibility, but for best results we
 
 - Avoid installing automation tools such as Puppet and Chef as these may conflict with our existing [Salt](salt.md) automation.
 
-- Avoid installing monitoring tools such as Zabbix as this may conflict with our existing [Influxdb](influxdb.md) monitoring.
+- Avoid installing monitoring tools such as Zabbix as this may conflict with our existing [Telegraf](telegraf.md) monitoring.
 
 - Avoid installing third-party endpoint security agents as they may break functionality or introduce unacceptable performance overhead.
 
