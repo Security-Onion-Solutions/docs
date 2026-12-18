@@ -94,7 +94,7 @@ If you are using an official Security Onion Solutions appliance with RAID suppor
 
 The `Consumption EPS` field is the number of Events Per Second consumed.
 
-Managers also show `Consumption EPS`. If the [Elastic Fleet](elastic-fleet.md) setting `elasticfleet > enable_manager_output` is `False`, then EPS alarms don't trigger on manager nodes. If you customized `telegraf > scripts > manager` or `telegraf > scripts > managerhype`, then add `eps.sh` to that list so the manager reports EPS.
+Managers also show `Consumption EPS`. If the [Elastic Fleet](elastic-fleet.md) setting `elasticfleet > enable_manager_output` is `False`, then EPS alarms don't trigger on `so-manager` and `so-managerhype` nodes. If you customized `telegraf > scripts > manager` or `telegraf > scripts > managerhype`, then add `eps.sh` to that list so the manager reports EPS.
 
 ### Memory Usage
 
@@ -439,7 +439,7 @@ String metrics evaluate categorical health statuses and text states:
   - `connection_status`: Node network connectivity state
   - `raid_status`: Hardware RAID array health
   - `process_status`: Core process running state
-  - `eventstore_status`: Elasticsearch cluster health (`green`, `yellow`, `red`)
+  - `eventstore_status`: Elasticsearch cluster health (`ok` for green, `pending` for yellow, `fault` for red, or `unknown`)
   - `suri_rules_status`: Suricata rule engine status
   - `suri_rules_reload_time`: Suricata rule reload timestamp
 - **Available Operators**:
@@ -453,7 +453,7 @@ String metrics evaluate categorical health statuses and text states:
 Not every node reports every metric. For example, a manager doesn't report PCAP retention, packet loss, or monitor traffic. An alarm isn't evaluated on a node that hasn't reported the alarm's metric since SOC started, so an alarm that applies to all nodes only fires on the nodes that report its metric.
 
 - `node_status`, `connection_status`, and `process_status` are always evaluated on every node.
-- A node that stops reporting a metric reads 0 after `maxMetricAgeSeconds` (20 minutes by default), and alarms on that metric evaluate the 0.
+- A node that stops reporting a metric reads 0 after `maxMetricAgeSeconds` (20 minutes by default), and alarms on that metric evaluate the 0. Text metrics read empty (Suricata rule status) or unknown (RAID and event store status) instead, so an alarm such as `== unknown` fires on that node.
 - After SOC restarts, a node is evaluated again once it reports the metric.
 - If an alarm was already active on a node that doesn't report its metric, it stays active until the alarm is edited and saved. Saving an alarm resets its state (see [Updating an Alarm](#updating-an-alarm)).
 
