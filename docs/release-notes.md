@@ -24,6 +24,11 @@ If Onion AI shows that it needs attention after the upgrade, see [Agent Studio](
 
 ### Release History
 
+3.5.0 Hotfix [20261222] Changes
+-------------------------------
+
+- FIX: Enable IPv6 Firewall
+
 3.5.0 [20261208] Changes
 ----------------------
 
