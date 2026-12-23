@@ -7,7 +7,7 @@
 <link href="../software-bill-of-materials/" rel="prev"/>
 <link href="../appendix/" rel="next"/>
 <link href="../images/logo/favicon.ico" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.3" name="generator"/>
 <title>Release Notes - Security Onion Documentation</title>
 <link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
 <link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
 <link href="../_static/theme_overrides.css" rel="stylesheet"/>
-<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
             .gslide-title { margin-top: 0px; user-select: text; }
@@ -2678,6 +2678,10 @@
 <article class="md-content__inner md-typeset">
 <h1 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">¶</a></h1>
 <h3 id="known-issues">Known Issues<a class="headerlink" href="#known-issues" title="Permanent link">¶</a></h3>
+<p>The Security Onion 3.5.0 hotfix blocks all IPv6 traffic to, from, and through grid nodes by default. Monitoring of IPv6 traffic is not affected. If you connect to your grid nodes over IPv6, then run soup over IPv4 or the console instead. If your grid nodes must use IPv6, or you maintain your own <code>ip6tables</code> rules, then turn off the block before running soup:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>sudo so-yaml.py add /opt/so/saltstack/local/pillar/firewall/soc_firewall.sls firewall.ipv6.block false
+</code></pre></div>
+<p>For more information, see <a href="../firewall/#ipv6">Firewall</a>.</p>
 <p>If you are upgrading to Security Onion 3.5 and have grid alarms on Restart Required, GMD, LKS or FPS (<code>os_needs_restart</code>, <code>gmd_enabled</code>, <code>lks_enabled</code>, <code>fps_enabled</code>) whose threshold is <code>1</code> or <code>0</code>, then review those alarms before upgrading. They now evaluate correctly, so they may trigger or clear, and send notifications, right after the upgrade.</p>
 <p>If you are upgrading to Security Onion 3.5 and have a Monitor Packet Drops alarm, then remove that alarm and add it again with a threshold in packets per second. Its unit changed from Mbps to packets per second, and existing thresholds are not converted.</p>
 <p>If you are upgrading to Security Onion 3.5 and have custom Onion AI agents or skills then the following may apply to your grid:</p>
