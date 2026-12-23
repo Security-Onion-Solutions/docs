@@ -4,6 +4,14 @@
 
 If you are upgrading to Security Onion 4.0 and have a custom Onion AI skill named `Alarms` or `ManageAlarms`, it will be deleted during the upgrade; consider renaming it prior to upgrading.
 
+The Security Onion 3.5.0 hotfix blocks all IPv6 traffic to, from, and through grid nodes by default. Monitoring of IPv6 traffic is not affected. If you connect to your grid nodes over IPv6, then run soup over IPv4 or the console instead. If your grid nodes must use IPv6, or you maintain your own `ip6tables` rules, then turn off the block before running soup:
+
+```
+sudo so-yaml.py add /opt/so/saltstack/local/pillar/firewall/soc_firewall.sls firewall.ipv6.block false
+```
+
+For more information, see [Firewall](firewall.md#ipv6).
+
 If you are upgrading to Security Onion 3.5 and have grid alarms on Restart Required, GMD, LKS or FPS (`os_needs_restart`, `gmd_enabled`, `lks_enabled`, `fps_enabled`) whose threshold is `1` or `0`, then review those alarms before upgrading. They now evaluate correctly, so they may trigger or clear, and send notifications, right after the upgrade.
 
 If you are upgrading to Security Onion 3.5 and have a Monitor Packet Drops alarm, then remove that alarm and add it again with a threshold in packets per second. Its unit changed from Mbps to packets per second, and existing thresholds are not converted.
@@ -17,6 +25,11 @@ If you are upgrading to Security Onion 3.5 and have custom Onion AI agents or sk
 If Onion AI shows that it needs attention after the upgrade, see [Agent Studio](agent-studio.md#when-onion-ai-needs-attention).
 
 ### Release History
+
+3.5.0 Hotfix [20261222] Changes
+-------------------------------
+
+- FIX: Enable IPv6 Firewall
 
 3.5.0 [20261208] Changes
 ----------------------
