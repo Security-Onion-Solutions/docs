@@ -78,6 +78,25 @@ If for some reason you can't access [SOC](security-onion-console.md) at all, you
 sudo so-firewall includehost analyst <IP ADDRESS>
 ```
 
+## IPv6
+
+Security Onion blocks all IPv6 traffic to, from, and through each grid node by default. This does not affect monitoring of IPv6 traffic. Security Onion Desktop nodes are not included.
+
+If your grid nodes must use IPv6, you can turn off the block by going to [Administration](administration.md) --> Configuration --> firewall --> ipv6 --> block. You can change it for the entire grid or for individual nodes.
+
+!!! WARNING
+
+    When the block is turned off, Security Onion does not filter IPv6 traffic. Any service listening on an IPv6 address can be reached from the network unless you provide your own `ip6tables` rules.
+
+If you can't access [SOC](security-onion-console.md) because you were connecting over IPv6, log into the manager over IPv4 or the console and run the following commands:
+
+```
+sudo so-yaml.py add /opt/so/saltstack/local/pillar/firewall/soc_firewall.sls firewall.ipv6.block false
+sudo salt-call state.apply firewall
+```
+
+The block replaces any existing rules in `/etc/sysconfig/ip6tables`. Salt keeps a copy of the original file in `/var/cache/salt/minion/file_backup/etc/sysconfig/` on each node. Turning off the block does not restore those rules, so you would need to copy them back and then run `sudo systemctl enable --now ip6tables`.
+
 ## Reviewing Host Firewall
 
 You can view the entire firewall configuration from the command line using the `iptables` command like this:
@@ -87,9 +106,15 @@ You can view the entire firewall configuration from the command line using the `
 sudo iptables -nvL
 ```
 
+To view the IPv6 rules, use `ip6tables` instead:
+
+```
+sudo ip6tables -nvL
+```
+
 !!! WARNING
     
-    You can use this command to view the iptables configuration, but please do not modify the firewall manually using iptables as it is managed by [Salt](salt.md). You should only make changes via the Configuration screen as shown above.
+    You can use these commands to view the firewall configuration, but please do not modify the firewall manually using iptables or ip6tables as it is managed by [Salt](salt.md). You should only make changes via the Configuration screen as shown above.
 
 ## Port Groups
 
@@ -107,7 +132,7 @@ The default allow rules for each node are defined by its role (manager, searchno
 
 ## Advanced Firewall Config
 
-When you go to [Administration](administration.md) --> Configuration --> firewall, you will only see `hostgroups` by default. If you need to modify port groups, then you will need to click the `Options` menu and then enable the `Show advanced settings` option.
+When you go to [Administration](administration.md) --> Configuration --> firewall, you will only see `hostgroups` and `ipv6` by default. If you need to modify port groups, then you will need to click the `Options` menu and then enable the `Show advanced settings` option.
 
 ### Modifying a default port group
 
